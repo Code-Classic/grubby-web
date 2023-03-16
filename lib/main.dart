@@ -17,22 +17,24 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'Tijoree Current Account OnBoarding',
       debugShowCheckedModeBanner: false,
+      locale: const Locale('en', 'US'),
+      fallbackLocale: const Locale('en', 'US'),
       theme: ThemeData(
         primarySwatch: Colors.purple,
         fontFamily: "Spotify",
         scaffoldBackgroundColor: ColorUtils.backGroundColor,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: ColorUtils.whiteColor,
-          elevation: 0.0,
-          titleSpacing: 8.0,
-          iconTheme: IconThemeData(
-            color: ColorUtils.blackColor,
-            size: 28,
-          ),
-        ),
+        // appBarTheme: const AppBarTheme(
+        //   backgroundColor: ColorUtils.whiteColor,
+        //   elevation: 0.0,
+        //   titleSpacing: 8.0,
+        //   iconTheme: IconThemeData(
+        //     color: ColorUtils.blackColor,
+        //     size: 28,
+        //   ),
+        // ),
       ),
       getPages: Routes.routes,
-      initialRoute: '/:q',
+      initialRoute: '/onboard',
     );
   }
 }

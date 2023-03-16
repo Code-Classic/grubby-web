@@ -9,10 +9,22 @@ class TextStyles {
     color: ColorUtils.primaryColor,
   );
 
+  static const TextStyle mainVariantTitle = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontSize: 24,
+    color: ColorUtils.primaryColor,
+  );
+
   static const TextStyle successSubTitle = TextStyle(
     fontWeight: FontWeight.w700,
     fontSize: 16,
     color: ColorUtils.successIconColor,
+  );
+
+  static const TextStyle warningSubTitle = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontSize: 16,
+    color: ColorUtils.warningColor,
   );
 
   static const TextStyle subTitle = TextStyle(

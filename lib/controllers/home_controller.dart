@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:tijoree_current_onboard/utils/app_texts.dart';
 import 'package:tijoree_current_onboard/utils/color_utils.dart';
 import 'package:tijoree_current_onboard/utils/text_styles.dart';
 
@@ -36,19 +37,27 @@ class HomeController extends GetxController {
 
   RxBool linkExpired = false.obs;
 
+  RxBool linkInvalid = false.obs;
+
   @override
   void onInit() {
     super.onInit();
 
-    print('tokens: ${Get.parameters['q']}');
-    String yourToken = Get.parameters['q'] ?? '';
-    Map<String, dynamic> decodedToken = JwtDecoder.decode(yourToken);
+    print('tokens: ${Get.parameters['token']}');
+
+    String yourToken = Get.parameters['token'] ?? '';
+    Map<String, dynamic>? decodedToken = JwtDecoder.tryDecode(yourToken);
+    if (decodedToken == null) {
+      linkInvalid.value = true;
+    } else {
+      mobileNumberApi = decodedToken['mobile_number'];
+      emailApi = decodedToken['email'];
+      customerIdApi = '22222222';
+      acNumberApi = '1234';
+      isOnBoarded.value = false;
+    }
     // linkExpired.value = JwtDecoder.isExpired(yourToken);
-    mobileNumberApi = decodedToken['mobile_number'];
-    emailApi = decodedToken['email'];
-    customerIdApi = '222-2222-2222';
-    acNumberApi = '1234';
-    isOnBoarded.value = false;
+
     print('DecodedToken: ${decodedToken}');
   }
 
@@ -61,7 +70,7 @@ class HomeController extends GetxController {
   void onFormSubmit() {
     if (formKey.currentState!.validate()) {
       Get.defaultDialog(
-          title: "Confirm Submission!",
+          title: AppTexts.confirmSubmission.tr,
           contentPadding:
               const EdgeInsets.only(left: 100, right: 100, bottom: 50),
           titlePadding: const EdgeInsets.only(top: 50),
@@ -78,7 +87,7 @@ class HomeController extends GetxController {
                     const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5))),
-            child: const Text('Submit'),
+            child: Text(AppTexts.submit.tr),
           ),
           cancel: OutlinedButton(
             onPressed: Get.back,
@@ -88,15 +97,15 @@ class HomeController extends GetxController {
                 side: const BorderSide(color: ColorUtils.primaryComponentColor),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(5))),
-            child: const Text('Cancel'),
+            child: Text(AppTexts.cancel.tr),
           ),
           content: Column(
-            children: const [
-              SizedBox(
+            children: [
+              const SizedBox(
                 height: 15,
               ),
-              Text("Are you sure the information you provided is correct?"),
-              SizedBox(
+              Text(AppTexts.areYouSureInfoProvidedIsCorrect.tr),
+              const SizedBox(
                 height: 20,
               ),
             ],
@@ -106,28 +115,28 @@ class HomeController extends GetxController {
 
   String? mobileValidator(String? mobileNumber) {
     if (mobileNumber != mobileNumberApi) {
-      return 'Invalid mobile number';
+      return AppTexts.invalidMobileNumber;
     }
     return null;
   }
 
   String? emailValidator(String? email) {
     if (email != emailApi) {
-      return 'Invalid email';
+      return AppTexts.invalidEmail;
     }
     return null;
   }
 
   String? customerIdValidator(String? customerId) {
     if (customerId != customerIdApi) {
-      return 'Invalid customer Id';
+      return AppTexts.invalidCustomerId;
     }
     return null;
   }
 
   String? acNoValidator(String? acNumber) {
     if (acNumber != acNumberApi) {
-      return 'Invalid account number';
+      return AppTexts.invalidAccountNumber;
     }
     return null;
   }
