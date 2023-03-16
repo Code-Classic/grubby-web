@@ -1,9 +1,14 @@
-class AppTexts {
+import 'package:get/get.dart';
+
+class AppTexts extends Translations {
   static const welcome = "Welcome";
 
   static const thankYou = "Thank you";
 
   static const thisLinkExpired = "This link has expired";
+
+  static const thisLinkInvalid = "This link is invalid";
+
   static const contactTijoreeReceiveNewLink =
       "Please contact Tijoree to receive a new URL. The URL will be active for 24 hours";
 
@@ -38,4 +43,50 @@ class AppTexts {
   static const hintEmailAddress = 'XXXXXX065@gmail.com';
   static const hintCustomerId = 'XXX-XXXX-7456';
   static const hintAccountNumber = 'XXX-XXXX-XXXX-9898';
+
+  static const confirmSubmission = 'Confirm Submission!';
+
+  static const cancel = 'Cancel';
+
+  static const invalidMobileNumber = 'Invalid mobile number';
+  static const invalidEmail = 'Invalid email';
+  static const invalidCustomerId = 'Invalid customer Id';
+  static const invalidAccountNumber = 'Invalid account number';
+
+  static const areYouSureInfoProvidedIsCorrect =
+      'Are you sure the information you provided is correct?';
+  @override
+  Map<String, Map<String, String>> get keys => {
+        'en_US': {
+          welcome: welcome,
+          thankYou: thankYou,
+          thisLinkExpired: thisLinkExpired,
+          contactTijoreeReceiveNewLink: contactTijoreeReceiveNewLink,
+          accountWillBeActivatedWithin24Hours:
+              accountWillBeActivatedWithin24Hours,
+          fewClicksAwayFromVerifyingYourself:
+              fewClicksAwayFromVerifyingYourself,
+          businessName: businessName,
+          enterYourRegisteredMobileNumber: enterYourRegisteredMobileNumber,
+          enterYourRegisteredEmailAddress: enterYourRegisteredEmailAddress,
+          enterYourCustomerID: enterYourCustomerID,
+          enterYourAccountNumber: enterYourAccountNumber,
+          thisLinkWillExpireWithin24Hrs: thisLinkWillExpireWithin24Hrs,
+          iHaveReadAll: iHaveReadAll,
+          termsAndConditions: termsAndConditions,
+          submit: submit,
+          hintMobileNumber: hintMobileNumber,
+          hintEmailAddress: hintEmailAddress,
+          hintCustomerId: hintCustomerId,
+          hintAccountNumber: hintAccountNumber,
+          confirmSubmission: confirmSubmission,
+          cancel: cancel,
+          areYouSureInfoProvidedIsCorrect: areYouSureInfoProvidedIsCorrect,
+          invalidMobileNumber: invalidMobileNumber,
+          invalidEmail: invalidEmail,
+          invalidCustomerId: invalidCustomerId,
+          invalidAccountNumber: invalidAccountNumber,
+          thisLinkInvalid: thisLinkInvalid
+        },
+      };
 }
