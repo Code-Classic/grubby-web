@@ -3,15 +3,18 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "c7c63ba27c66489c1b62d017679d2105",
+  "assets/AssetManifest.json": "c3b3edf908677f9ac6e41ac3d7897787",
 "assets/assets/fonts/CircularStd-Black.otf": "14af8d5341c1f6caa80713ca822b8988",
 "assets/assets/fonts/CircularStd-Bold.otf": "efda7ebbf296c232336d2c0767b9ec5a",
 "assets/assets/fonts/CircularStd-Book.otf": "6365c40aa59d462f1cc52ccce9635cb4",
 "assets/assets/fonts/CircularStd-Light.otf": "0d87e6913e64a11189278400b4e0ed46",
 "assets/assets/fonts/CircularStd-Medium.otf": "4fcdd97fadc3a1d9887f816f2aa67f1d",
+"assets/assets/png/tijoree_yes_bank.png": "62057ffd46cebcf1320edc93124ff15b",
+"assets/assets/svg/bg.svg": "f66f91e5cffc35dc2c719c759ff58358",
+"assets/assets/svg/tijoree_yes_bank.svg": "c6b3fd3b6a7ada1eeae315264da4d250",
 "assets/FontManifest.json": "e0ac43e0bdf1c8ce6e40747c2c922c4b",
 "assets/fonts/MaterialIcons-Regular.otf": "e7069dfd19b331be16bed984668fe080",
-"assets/NOTICES": "bee8c4b638a9a7664865cb43a93db8d7",
+"assets/NOTICES": "fa747d31760a3da394d2d61f0099ad60",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "canvaskit/canvaskit.js": "97937cb4c2c2073c968525a3e08c86a3",
 "canvaskit/canvaskit.wasm": "3de12d898ec208a5f31362cc00f09b9e",
@@ -25,9 +28,9 @@ const RESOURCES = {
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "icons/tijoree_logo.png": "c1d78bc73cf56930c564233361fa7e4b",
 "icons/tijoree_logo.svg": "d98f64a3d72cdf91c3e98bbc7da3c77f",
-"index.html": "97b038c57740987358a406026bfb3a1a",
-"/": "97b038c57740987358a406026bfb3a1a",
-"main.dart.js": "df39a444919c3f2390c2be56d0986225",
+"index.html": "1518927815e4a4e195634183b14cae05",
+"/": "1518927815e4a4e195634183b14cae05",
+"main.dart.js": "7657ecf1d9cc6fc8efeb325ca79e494a",
 "manifest.json": "bf0bdce29490648a3d1099e24554e5cd",
 "version.json": "2414ce041def1eb75ac9346b52ed1b7b"
 };

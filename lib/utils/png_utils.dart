@@ -1,3 +1,3 @@
 class PngUtils {
-  static const tijoreeYesBank = 'png/tijoree_yes_bank.png';
+  static const tijoreeYesBank = 'assets/png/tijoree_yes_bank.png';
 }

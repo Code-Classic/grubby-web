@@ -7,6 +7,11 @@ class AppTexts extends Translations {
 
   static const thisLinkExpired = "This link has expired";
 
+  static const thisAccountAlreadyOnBoarded =
+      "This account has been already on-boarded. If any issue persists contact Tijoree for assistance";
+
+  static const accountAlreadyOnBoardedTitle = "Account Already On-boarded";
+
   static const thisLinkInvalid = "This link is invalid";
 
   static const contactTijoreeReceiveNewLink =
@@ -18,7 +23,7 @@ class AppTexts extends Translations {
   static const fewClicksAwayFromVerifyingYourself =
       'You are just few clicks away from verifying yourself.';
 
-  static const businessName = 'Wayne Industries';
+  static const businessName = '';
 
   static const enterYourRegisteredMobileNumber =
       'Please enter your registered mobile number';

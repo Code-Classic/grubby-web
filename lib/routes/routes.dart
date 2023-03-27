@@ -4,7 +4,9 @@ import '../bindings/data_binding.dart';
 import '../screens/home/home_screen.dart';
 
 class Routes {
+  static const homeRoute = '/';
+
   static final routes = [
-    GetPage(name: '/onboard', page: () => Home(), binding: DataBinding()),
+    GetPage(name: '/', page: () => Home(), binding: DataBinding()),
   ];
 }
