@@ -1,0 +1,106 @@
+{
+  "project_info": {
+    "project_number": "202963514726",
+    "project_id": "tijoree-new",
+    "storage_bucket": "tijoree-new.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:202963514726:android:521051f70bec9a98b844a7",
+        "android_client_info": {
+          "package_name": "com.example.tijoree_current_onboard"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "202963514726-frqqno5h7tfb5thpe3eq82mkppst1has.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAB_c5EIMQbmCerEwR1jx7CeOKi7G8_eTM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "202963514726-frqqno5h7tfb5thpe3eq82mkppst1has.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "202963514726-6q51tpu37hu3u1kl8rj14hflr66nivgc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "money.tijoree"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:202963514726:android:b243762169155a22b844a7",
+        "android_client_info": {
+          "package_name": "money.tijoree"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "202963514726-bnirpf5hu7n5uavvntc5mmg3ljgc7h6d.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "money.tijoree",
+            "certificate_hash": "332f7ebf02067ed6e71bb026a58f6dd722bb3d6f"
+          }
+        },
+        {
+          "client_id": "202963514726-g0oeqhuaufk23g8h2u1qofj6l7qci5gf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "money.tijoree",
+            "certificate_hash": "eef441d3a50c70101aa30098fab44d9264997941"
+          }
+        },
+        {
+          "client_id": "202963514726-olu0o6ueu04akiplqg62kjnql3gsm9e8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "money.tijoree",
+            "certificate_hash": "069f81cc80b379e6e780e3b8bec17c9948d660c6"
+          }
+        },
+        {
+          "client_id": "202963514726-frqqno5h7tfb5thpe3eq82mkppst1has.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAB_c5EIMQbmCerEwR1jx7CeOKi7G8_eTM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "202963514726-frqqno5h7tfb5thpe3eq82mkppst1has.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "202963514726-6q51tpu37hu3u1kl8rj14hflr66nivgc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "money.tijoree"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

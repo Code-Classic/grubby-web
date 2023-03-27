@@ -1,3 +1,3 @@
 class SvgUtils {
-  static const bgImage = 'svg/bg.svg';
+  static const bgImage = 'assets/svg/bg.svg';
 }

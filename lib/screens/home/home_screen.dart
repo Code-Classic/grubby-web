@@ -43,6 +43,39 @@ class Home extends GetResponsiveView<HomeController> {
                           height: 10,
                         ),
                         Obx(() {
+                          if (controller.loadedData.value == false) {
+                            return const CircularProgressIndicator.adaptive();
+                          }
+
+                          if (controller.alreadyActivated.value) {
+                            return SizedBox(
+                              width: screen.width > 600
+                                  ? screen.width > 1000
+                                      ? 1000 * 0.35
+                                      : screen.width * 0.35
+                                  : screen.width,
+                              height: screen.height * 0.75,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    AppTexts.accountAlreadyOnBoardedTitle.tr,
+                                    style: TextStyles.mainVariantTitle,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  const SizedBox(
+                                    height: 25,
+                                  ),
+                                  Text(
+                                    AppTexts.thisAccountAlreadyOnBoarded.tr,
+                                    style: TextStyles.warningSubTitle,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            );
+                          }
+
                           if (controller.linkInvalid.value) {
                             return SizedBox(
                               width: screen.width > 600
@@ -144,9 +177,11 @@ class Home extends GetResponsiveView<HomeController> {
                               const SizedBox(
                                 height: 10,
                               ),
-                              Text(
-                                AppTexts.businessName.tr,
-                                style: TextStyles.mutedHeader,
+                              Obx(
+                                () => Text(
+                                  controller.businessName.value,
+                                  style: TextStyles.mutedHeader,
+                                ),
                               ),
                               const SizedBox(
                                 height: 10,
@@ -169,6 +204,7 @@ class Home extends GetResponsiveView<HomeController> {
                                               AutofillHints
                                                   .telephoneNumberNational
                                             ],
+                                            obscureText: true,
                                             textFieldKey:
                                                 controller.mobileFieldKey,
                                             headerText: AppTexts
@@ -181,8 +217,8 @@ class Home extends GetResponsiveView<HomeController> {
                                                 controller.mobileValidator,
                                             isValidated: controller
                                                 .mobileValidated.value,
-                                            onChanged:
-                                                controller.mobileOnChanged,
+                                            // onChanged:
+                                            //     controller.mobileOnChanged,
                                           )),
                                       Obx(() => FormTextField(
                                             keyboardType:
@@ -202,8 +238,6 @@ class Home extends GetResponsiveView<HomeController> {
                                                 controller.emailValidator,
                                             isValidated:
                                                 controller.emailValidated.value,
-                                            onChanged:
-                                                controller.emailOnChanged,
                                           )),
                                       Obx(() => FormTextField(
                                             // maskFormatter:
@@ -331,18 +365,22 @@ class FormTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final Iterable<String>? autofillHints;
 
-  const FormTextField(
-      {super.key,
-      required this.headerText,
-      required this.hintText,
-      required this.txtCtrl,
-      this.validator,
-      this.onChanged,
-      this.isValidated = false,
-      this.textFieldKey,
-      this.maskFormatter,
-      this.keyboardType,
-      this.autofillHints});
+  final bool obscureText;
+
+  const FormTextField({
+    super.key,
+    required this.headerText,
+    required this.hintText,
+    required this.txtCtrl,
+    this.validator,
+    this.onChanged,
+    this.isValidated = false,
+    this.textFieldKey,
+    this.maskFormatter,
+    this.keyboardType,
+    this.autofillHints,
+    this.obscureText = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -365,6 +403,7 @@ class FormTextField extends StatelessWidget {
           inputFormatters: maskFormatter != null ? [maskFormatter!] : null,
           keyboardType: keyboardType,
           autofillHints: autofillHints,
+          obscureText: obscureText,
           decoration: InputDecoration(
               suffixIcon: isValidated ? const Icon(Icons.done) : null,
               suffixIconColor: isValidated ? Colors.green : null,

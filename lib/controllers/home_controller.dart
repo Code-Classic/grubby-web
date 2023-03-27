@@ -2,63 +2,77 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:tijoree_current_onboard/network/api_provider.dart';
 import 'package:tijoree_current_onboard/utils/app_texts.dart';
 import 'package:tijoree_current_onboard/utils/color_utils.dart';
 import 'package:tijoree_current_onboard/utils/text_styles.dart';
 
+import '../models/organisation_model.dart';
+
 class HomeController extends GetxController {
-  final formKey = GlobalKey<FormState>();
-
-  final mobileFieldKey = GlobalKey<FormFieldState>();
-  final emailFieldKey = GlobalKey<FormFieldState>();
-  final customerIdFieldKey = GlobalKey<FormFieldState>();
-  final acNoFieldKey = GlobalKey<FormFieldState>();
-
-  RxBool checkBoxValue = false.obs;
-
-  TextEditingController mobileCtrl = TextEditingController();
-  TextEditingController emailCtrl = TextEditingController();
-  TextEditingController customerIdCtrl = TextEditingController();
   TextEditingController acNoCtrl = TextEditingController();
-
-  RxBool isSubmitButtonEnabled = false.obs;
-
-  RxBool mobileValidated = false.obs;
-  RxBool emailValidated = false.obs;
-  RxBool customerIdValidated = false.obs;
+  final acNoFieldKey = GlobalKey<FormFieldState>();
   RxBool acNoValidated = false.obs;
-
-  String? mobileNumberApi;
-  String? emailApi;
-  String? customerIdApi;
   String? acNumberApi;
+  RxString businessName = ''.obs;
+  RxBool checkBoxValue = false.obs;
+  // String? emailApi;
+  String? customerIdApi;
 
+  TextEditingController customerIdCtrl = TextEditingController();
+  final customerIdFieldKey = GlobalKey<FormFieldState>();
+  RxBool customerIdValidated = false.obs;
+  TextEditingController emailCtrl = TextEditingController();
+  final emailFieldKey = GlobalKey<FormFieldState>();
+  RxBool emailValidated = false.obs;
+  final formKey = GlobalKey<FormState>();
   RxBool isOnBoarded = true.obs;
-
+  RxBool isSubmitButtonEnabled = false.obs;
   RxBool linkExpired = false.obs;
-
   RxBool linkInvalid = false.obs;
+  RxBool loadedData = false.obs;
+  TextEditingController mobileCtrl = TextEditingController();
+  final mobileFieldKey = GlobalKey<FormFieldState>();
+  String? mobileNumberApi;
+  RxBool mobileValidated = false.obs;
+
+  RxBool alreadyActivated = false.obs;
+
+  String? token;
+
+  OrganizationModel? org;
 
   @override
   void onInit() {
     super.onInit();
+    fetchData();
+  }
 
+  fetchData() async {
     print('tokens: ${Get.parameters['token']}');
+    token = Get.parameters['token'];
 
-    String yourToken = Get.parameters['token'] ?? '';
-    Map<String, dynamic>? decodedToken = JwtDecoder.tryDecode(yourToken);
-    if (decodedToken == null) {
+    org = token != null
+        ? await ApiProvider()
+            .getOrganizationalData(token: token!)
+            .catchError((ex) {
+            alreadyActivated.value = ex == 'org.customerId.alreadyExist.error';
+            return null;
+          })
+        : null;
+    if (org == null) {
       linkInvalid.value = true;
     } else {
-      mobileNumberApi = decodedToken['mobile_number'];
-      emailApi = decodedToken['email'];
-      customerIdApi = '22222222';
-      acNumberApi = '1234';
+      businessName.value = org!.accountName;
+      mobileNumberApi =
+          org!.mobileNumber.substring(org!.mobileNumber.length - 4);
+      customerIdApi = org!.customerId;
+      acNumberApi = org!.accountNo;
       isOnBoarded.value = false;
     }
     // linkExpired.value = JwtDecoder.isExpired(yourToken);
 
-    print('DecodedToken: ${decodedToken}');
+    loadedData.value = true;
   }
 
   void checkBoxOnChange(bool? value) {
@@ -78,8 +92,17 @@ class HomeController extends GetxController {
           barrierDismissible: false,
           radius: 50,
           confirm: FilledButton(
-            onPressed: () {
-              isOnBoarded.value = true;
+            onPressed: () async {
+              org = await ApiProvider().postData(
+                  token: token!,
+                  accountNo: acNoCtrl.text,
+                  customerId: customerIdCtrl.text,
+                  email: emailCtrl.text,
+                  mobile: mobileCtrl.text);
+              if (org != null) {
+                isOnBoarded.value = true;
+              }
+
               Get.back();
             },
             style: FilledButton.styleFrom(
@@ -114,46 +137,77 @@ class HomeController extends GetxController {
   }
 
   String? mobileValidator(String? mobileNumber) {
-    if (mobileNumber != mobileNumberApi) {
+    if (mobileNumber != null &&
+        mobileNumber.length > 4 &&
+        mobileNumber.substring(mobileNumber.length - 4) == mobileNumberApi) {
+      mobileValidated.value = true;
+      return null;
+    } else {
+      mobileValidated.value = false;
       return AppTexts.invalidMobileNumber;
     }
-    return null;
   }
 
   String? emailValidator(String? email) {
-    if (email != emailApi) {
-      return AppTexts.invalidEmail;
+    // if (email != emailApi) {
+    //   return AppTexts.invalidEmail;
+    // }
+    if (email != null) {
+      emailValidated.value = RegExp(
+              r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+          .hasMatch(email);
+      return emailValidated.value ? null : 'Invalid Email';
     }
     return null;
   }
 
   String? customerIdValidator(String? customerId) {
-    if (customerId != customerIdApi) {
+    if (customerId != null &&
+        customerId.length == 6 &&
+        customerId.substring(customerId.length - 4) == customerIdApi) {
+      customerIdValidated.value = true;
+      return null;
+    } else {
+      customerIdValidated.value = false;
       return AppTexts.invalidCustomerId;
     }
-    return null;
   }
 
   String? acNoValidator(String? acNumber) {
-    if (acNumber != acNumberApi) {
+    if (acNumber != null &&
+        acNumber.length == 15 &&
+        acNumber.substring(acNumber.length - 4) == acNumberApi) {
+      acNoValidated.value = true;
+      return null;
+    } else {
+      acNoValidated.value = false;
       return AppTexts.invalidAccountNumber;
     }
-    return null;
   }
 
   void mobileOnChanged(String? mobileNumber) {
-    mobileValidated.value = mobileNumber == mobileNumberApi;
+    mobileValidated.value = mobileNumber != null &&
+        mobileNumber.length > 4 &&
+        mobileNumber.substring(mobileNumber.length - 4) == mobileNumberApi;
   }
 
   void emailOnChanged(String? email) {
-    emailValidated.value = email == emailApi;
+    email != null
+        ? emailValidated.value = RegExp(
+                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
+            .hasMatch(email)
+        : emailValidated.value = false;
   }
 
   void customerIdOnChanged(String? customerId) {
-    customerIdValidated.value = customerId == customerIdApi;
+    customerIdValidated.value = customerId != null &&
+        customerId.length == 6 &&
+        customerId.substring(customerId.length - 4) == customerIdApi;
   }
 
   void acNoOnChanged(String? acNumber) {
-    acNoValidated.value = acNumber == acNumberApi;
+    acNoValidated.value = acNumber != null &&
+        acNumber.length == 15 &&
+        acNumber.substring(acNumber.length - 4) == acNumberApi;
   }
 }
