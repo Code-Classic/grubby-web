@@ -28,9 +28,9 @@ const RESOURCES = {
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "icons/tijoree_logo.png": "c1d78bc73cf56930c564233361fa7e4b",
 "icons/tijoree_logo.svg": "d98f64a3d72cdf91c3e98bbc7da3c77f",
-"index.html": "1518927815e4a4e195634183b14cae05",
-"/": "1518927815e4a4e195634183b14cae05",
-"main.dart.js": "7657ecf1d9cc6fc8efeb325ca79e494a",
+"index.html": "4be5e245cf47a1708cce5e6e9f33e0d8",
+"/": "4be5e245cf47a1708cce5e6e9f33e0d8",
+"main.dart.js": "881c2b2c536465bb228185a8e8cd0085",
 "manifest.json": "bf0bdce29490648a3d1099e24554e5cd",
 "version.json": "2414ce041def1eb75ac9346b52ed1b7b"
 };

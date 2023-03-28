@@ -36,6 +36,8 @@ class HomeController extends GetxController {
   String? mobileNumberApi;
   RxBool mobileValidated = false.obs;
 
+  String? accountName;
+
   RxBool alreadyActivated = false.obs;
 
   String? token;
@@ -66,8 +68,9 @@ class HomeController extends GetxController {
       businessName.value = org!.accountName;
       mobileNumberApi =
           org!.mobileNumber.substring(org!.mobileNumber.length - 4);
-      customerIdApi = org!.customerId;
-      acNumberApi = org!.accountNo;
+      customerIdApi = org!.customerId.substring(org!.customerId.length - 4);
+      acNumberApi = org!.accountNo.substring(org!.accountNo.length - 4);
+      accountName = org!.accountName;
       isOnBoarded.value = false;
     }
     // linkExpired.value = JwtDecoder.isExpired(yourToken);
@@ -98,7 +101,8 @@ class HomeController extends GetxController {
                   accountNo: acNoCtrl.text,
                   customerId: customerIdCtrl.text,
                   email: emailCtrl.text,
-                  mobile: mobileCtrl.text);
+                  mobile: mobileCtrl.text,
+                  accountName: accountName!);
               if (org != null) {
                 isOnBoarded.value = true;
               }
