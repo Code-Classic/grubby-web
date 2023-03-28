@@ -39,17 +39,19 @@ class ApiProvider extends GetConnect {
       required String mobile,
       required String accountNo,
       required String email,
-      required String customerId}) async {
+      required String customerId,
+      required String accountName}) async {
     OrganizationModel? org;
 
     var request = await post(
-        '$_baseUrl/current-account/organization/invite',
+        '$_baseUrl/current-account/organization/invite/create-invite',
         jsonEncode({
           "customerId": customerId,
           "accountNo": accountNo,
           "email": email,
           "mobileNumber": mobile,
           "inviteToken": token,
+          "accountName": accountName
         }), //"r4v44OfE"
         headers: {
           "content-type": "application/json",
