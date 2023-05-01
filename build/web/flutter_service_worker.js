@@ -14,7 +14,7 @@ const RESOURCES = {
 "assets/assets/svg/tijoree_yes_bank.svg": "c6b3fd3b6a7ada1eeae315264da4d250",
 "assets/FontManifest.json": "e0ac43e0bdf1c8ce6e40747c2c922c4b",
 "assets/fonts/MaterialIcons-Regular.otf": "e7069dfd19b331be16bed984668fe080",
-"assets/NOTICES": "fa747d31760a3da394d2d61f0099ad60",
+"assets/NOTICES": "a3ed1aef1c6cf7e29154d4323fc25f3b",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "canvaskit/canvaskit.js": "97937cb4c2c2073c968525a3e08c86a3",
 "canvaskit/canvaskit.wasm": "3de12d898ec208a5f31362cc00f09b9e",
@@ -28,9 +28,9 @@ const RESOURCES = {
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "icons/tijoree_logo.png": "c1d78bc73cf56930c564233361fa7e4b",
 "icons/tijoree_logo.svg": "d98f64a3d72cdf91c3e98bbc7da3c77f",
-"index.html": "4be5e245cf47a1708cce5e6e9f33e0d8",
-"/": "4be5e245cf47a1708cce5e6e9f33e0d8",
-"main.dart.js": "881c2b2c536465bb228185a8e8cd0085",
+"index.html": "f78839d5b89430fd883f6da99d604ac5",
+"/": "f78839d5b89430fd883f6da99d604ac5",
+"main.dart.js": "31b10140875a482d4789b1163998d8ad",
 "manifest.json": "bf0bdce29490648a3d1099e24554e5cd",
 "version.json": "2414ce041def1eb75ac9346b52ed1b7b"
 };

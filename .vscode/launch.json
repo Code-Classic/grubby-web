@@ -5,9 +5,16 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "tijoree_current_onboard",
+            "name": "tijoree_current",
             "request": "launch",
-            "type": "dart"
+            "type": "dart",
+            "flutterMode": "debug",
+            "args": [
+                "-d",
+                "chrome",
+                "--web-port",
+                "3001"
+            ],
         },
         {
             "name": "tijoree_current_onboard (profile mode)",
