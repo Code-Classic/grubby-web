@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tijoree_current_onboard/firebase_options.dart';
 import 'package:tijoree_current_onboard/routes/routes.dart';
 import 'package:tijoree_current_onboard/utils/color_utils.dart';
+import 'package:tijoree_current_onboard/utils/connectivity_state_checker.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 Future<void> main() async {
@@ -11,6 +12,7 @@ Future<void> main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  Get.put(ConnectionManagerController());
   runApp(const MyApp());
 }
 

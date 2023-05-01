@@ -35,6 +35,8 @@ class AppTexts extends Translations {
 
   static const enterYourAccountNumber = 'Please enter your Account Number';
 
+  static const enterYourIfscCode = 'Please enter your IFSC Code';
+
   static const thisLinkWillExpireWithin24Hrs =
       'NOTE: This link will expire within 24 hrs.';
 
@@ -44,10 +46,13 @@ class AppTexts extends Translations {
 
   static const submit = 'Submit';
 
-  static const hintMobileNumber = 'XXXXXX7613';
-  static const hintEmailAddress = 'XXXXXX065@gmail.com';
-  static const hintCustomerId = 'XXX-XXXX-7456';
-  static const hintAccountNumber = 'XXX-XXXX-XXXX-9898';
+  static const hintMobileNumber = 'XXXXXX';
+  static const hintEmailAddress = 'XXXXXXXXX@XXXXX.com';
+  static const hintCustomerId = 'XXX';
+  static const hintAccountNumber = 'XXXXXXXXXXX';
+  static const hintIfscCode = '0XXXX20';
+
+  static const yesbIfscPrefix = 'YESB';
 
   static const confirmSubmission = 'Confirm Submission!';
 
@@ -57,6 +62,7 @@ class AppTexts extends Translations {
   static const invalidEmail = 'Invalid email';
   static const invalidCustomerId = 'Invalid customer Id';
   static const invalidAccountNumber = 'Invalid account number';
+  static const invalidIfscCode = 'Please Enter IFSC code';
 
   static const areYouSureInfoProvidedIsCorrect =
       'Are you sure the information you provided is correct?';
@@ -91,7 +97,7 @@ class AppTexts extends Translations {
           invalidEmail: invalidEmail,
           invalidCustomerId: invalidCustomerId,
           invalidAccountNumber: invalidAccountNumber,
-          thisLinkInvalid: thisLinkInvalid
+          thisLinkInvalid: thisLinkInvalid,
         },
       };
 }

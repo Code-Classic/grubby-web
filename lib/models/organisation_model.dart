@@ -17,9 +17,9 @@ class OrganizationModel {
     required this.lastModifiedDate,
     required this.lastModifiedBy,
     required this.id,
-    required this.customerId,
+    // required this.customerId,
     required this.accountName,
-    required this.accountNo,
+    // required this.accountNo,
     required this.mobileNumber,
     required this.inviteToken,
     required this.businessType,
@@ -36,9 +36,9 @@ class OrganizationModel {
   DateTime lastModifiedDate;
   int lastModifiedBy;
   int id;
-  String customerId;
+  // String customerId;
   String accountName;
-  String accountNo;
+  // String accountNo;
   String mobileNumber;
   String inviteToken;
   String businessType;
@@ -56,9 +56,9 @@ class OrganizationModel {
         lastModifiedDate: DateTime.parse(json["lastModifiedDate"]),
         lastModifiedBy: json["lastModifiedBy"],
         id: json["id"],
-        customerId: json["customerId"],
+        // customerId: json["customerId"],
         accountName: json["accountName"],
-        accountNo: json["accountNo"],
+        // accountNo: json["accountNo"],
         mobileNumber: json["mobileNumber"],
         inviteToken: json["inviteToken"],
         businessType: json["businessType"],
@@ -76,9 +76,9 @@ class OrganizationModel {
         "lastModifiedDate": lastModifiedDate.toIso8601String(),
         "lastModifiedBy": lastModifiedBy,
         "id": id,
-        "customerId": customerId,
+        // "customerId": customerId,
         "accountName": accountName,
-        "accountNo": accountNo,
+        // "accountNo": accountNo,
         "mobileNumber": mobileNumber,
         "inviteToken": inviteToken,
         "businessType": businessType,

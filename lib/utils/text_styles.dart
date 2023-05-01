@@ -45,6 +45,12 @@ class TextStyles {
     color: ColorUtils.textfieldColor,
   );
 
+  static const TextStyle textfieldContent = TextStyle(
+    fontWeight: FontWeight.w400,
+    fontSize: 14,
+    color: ColorUtils.blackColor,
+  );
+
   static const TextStyle textFieldHint = TextStyle(
     fontWeight: FontWeight.w600,
     fontSize: 12,
