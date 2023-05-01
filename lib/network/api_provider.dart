@@ -1,0 +1,108 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tijoree_current_onboard/models/organisation_model.dart';
+
+import 'package:http/http.dart' as http;
+
+class ApiProvider extends GetConnect {
+  final _baseUrl = 'https://apistage.tijoree.money:8443';
+
+  Future<OrganizationModel?> getOrganizationalData(
+      {required String token}) async {
+    OrganizationModel? org;
+
+    var request = await post(
+        '$_baseUrl/current-account/organization/invite/fetch-invite',
+        jsonEncode({"inviteToken": token}), //"r4v44OfE"
+        headers: {
+          "content-type": "application/json",
+        });
+
+    if (request.status.isOk) {
+      org = OrganizationModel.fromJson(request.body);
+    } else if (request.statusCode == 400) {
+      print(request.statusText);
+      if (request.bodyBytes != null) {
+        throw request.body['errorCode'];
+      }
+    } else {
+      print(request.statusText);
+    }
+
+    return org;
+  }
+
+  Future<OrganizationModel?> postData(
+      {required String token,
+      required String mobile,
+      required String accountNo,
+      required String email,
+      required String customerId,
+      required String accountName,
+      required String ifscCode,
+      required String? address,
+      required String otp}) async {
+    OrganizationModel? org;
+
+    var request = await post(
+        '$_baseUrl/current-account/organization/invite/register',
+        jsonEncode({
+          "customerId": customerId,
+          "accountNo": accountNo,
+          "email": email,
+          "mobileNumber": mobile,
+          "inviteToken": token,
+          "accountName": accountName,
+          "ifscCode": ifscCode,
+          "address": address ?? "",
+          "otp": otp
+        }), //"r4v44OfE"
+        headers: {
+          "content-type": "application/json",
+        });
+
+    if (request.status.isOk) {
+      org = OrganizationModel.fromJson(request.body);
+    } else {
+      print('error: ${request.body['errorUserMsg']}');
+      Get.back();
+      Future.delayed(const Duration(milliseconds: 300)).then((value) {
+        Get.snackbar('Error!', request.body['errorUserMsg'],
+            backgroundColor: Colors.white,
+            leftBarIndicatorColor: Colors.red,
+            maxWidth: 250);
+      });
+    }
+
+    return org;
+  }
+
+  Future<String?> fetchOtp({required String mobileNumber}) async {
+    var request = await post('$_baseUrl/current-account/send-onboarding-otp',
+        jsonEncode({"mobileNumber": mobileNumber}), //"r4v44OfE"
+        headers: {
+          "content-type": "application/json",
+        });
+    String? org = request.status.isOk ? request.body : null;
+
+    if (!request.status.isOk) {
+      Get.snackbar('Error!', request.body['errorUserMsg'],
+          backgroundColor: Colors.white,
+          leftBarIndicatorColor: Colors.red,
+          maxWidth: 250);
+    }
+
+    return org;
+  }
+
+  Future<bool> verifyAcNumber({required String accountNumber}) async {
+    var request = await post('$_baseUrl/current-account/validate-org',
+        jsonEncode({"accountNo": accountNumber}),
+        headers: {
+          "content-type": "application/json",
+        });
+    return request.body != null && request.body;
+  }
+}

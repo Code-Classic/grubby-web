@@ -1,0 +1,55 @@
+name: tijoree_current_onboard
+description: A new Flutter project.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=2.19.4 <3.0.0'
+
+dependencies:
+  connectivity_plus: ^3.0.4
+  cupertino_icons: ^1.0.2
+  dio: ^5.0.3
+  firebase_core: ^2.8.0
+  flutter:
+    sdk: flutter
+  flutter_secure_storage: ^8.0.0
+  flutter_svg: ^2.0.3
+  get: ^4.6.5
+  http: ^0.13.5
+  # internet_connection_checker_plus: ^1.0.1  
+  intl: ^0.18.0
+  jwt_decoder: ^2.0.1
+  mask_text_input_formatter: ^2.4.0
+  pin_code_fields: ^7.4.0
+  url_launcher: ^6.1.10
+  url_strategy: ^0.2.0
+
+dev_dependencies:
+  flutter_lints: ^2.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/fonts/
+    - assets/png/
+    - assets/svg/
+
+  fonts:
+    - family: Spotify
+      fonts:
+        - asset: assets/fonts/CircularStd-Medium.otf
+        - asset: assets/fonts/CircularStd-Light.otf
+          weight: 200
+        - asset: assets/fonts/CircularStd-Book.otf
+          weight: 300
+        - asset: assets/fonts/CircularStd-Bold.otf
+          weight: 600
+        - asset: assets/fonts/CircularStd-Black.otf
+          weight: 700
