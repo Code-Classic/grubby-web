@@ -318,23 +318,23 @@ class Home extends GetResponsiveView<HomeController> {
                                               }))
                                         ],
                                       ),
-                                      Obx(() => FormTextField(
-                                            // maskFormatter: controller.ifscMask,
-                                            allCaps: true,
-                                            inputTextFormatter: [
-                                              LengthLimitingTextInputFormatter(
-                                                  11)
-                                            ],
-                                            prefixText: AppTexts.yesbIfscPrefix,
-                                            headerText:
-                                                AppTexts.enterYourIfscCode.tr,
-                                            hintText: AppTexts.hintIfscCode.tr,
-                                            txtCtrl: controller.ifscCtrl,
-                                            validator: controller.ifscValidator,
-                                            isValidated:
-                                                controller.ifscValidated.value,
-                                            onChanged: controller.ifscOnChanged,
-                                          )),
+                                      // Obx(() => FormTextField(
+                                      //       // maskFormatter: controller.ifscMask,
+                                      //       allCaps: true,
+                                      //       inputTextFormatter: [
+                                      //         LengthLimitingTextInputFormatter(
+                                      //             11)
+                                      //       ],
+                                      //       prefixText: AppTexts.yesbIfscPrefix,
+                                      //       headerText:
+                                      //           AppTexts.enterYourIfscCode.tr,
+                                      //       hintText: AppTexts.hintIfscCode.tr,
+                                      //       txtCtrl: controller.ifscCtrl,
+                                      //       validator: controller.ifscValidator,
+                                      //       isValidated:
+                                      //           controller.ifscValidated.value,
+                                      //       onChanged: controller.ifscOnChanged,
+                                      //     )),
                                       Text(
                                         AppTexts
                                             .thisLinkWillExpireWithin24Hrs.tr,

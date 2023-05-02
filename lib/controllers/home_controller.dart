@@ -76,16 +76,17 @@ class HomeController extends GetxController {
   String? addressApi;
 
   RxBool isFinalSubmitLoading = false.obs;
+  String? ifscApi;
 
   // MaskTextInputFormatter(
   //     mask: '###-####-####-####',
   //     filter: {"#": RegExp(r'[0-9]')},
   //     type: MaskAutoCompletionType.lazy);
 
-  final ifscMask = MaskTextInputFormatter(
-      mask: 'AAAA0######',
-      filter: {"#": RegExp(r'^[a-zA-Z0-9]'), "A": RegExp(r'[a-zA-Z]')},
-      type: MaskAutoCompletionType.lazy);
+  // final ifscMask = MaskTextInputFormatter(
+  //     mask: 'AAAA0######',
+  //     filter: {"#": RegExp(r'^[a-zA-Z0-9]'), "A": RegExp(r'[a-zA-Z]')},
+  //     type: MaskAutoCompletionType.lazy);
 
   @override
   void onInit() {
@@ -139,6 +140,8 @@ class HomeController extends GetxController {
       // acNumberApi.value = org!.accountNo.substring(org!.accountNo.length - 4);
       accountName = org!.accountName;
 
+      ifscApi = org!.ifscCode;
+
       emailHint.value = changeEmailToHint(org!.email);
 
       isOnBoarded.value = false;
@@ -190,7 +193,7 @@ class HomeController extends GetxController {
                         mobile: mobileCtrl.text,
                         accountName: accountName!,
                         address: addressApi,
-                        ifscCode: '${AppTexts.yesbIfscPrefix}${ifscCtrl.text}',
+                        ifscCode: ifscApi!,
                         otp: otpFieldController.text);
                     isFinalSubmitLoading.value = false;
                     print('otp1:: ${isOTPEntered.value}');
