@@ -30,6 +30,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.purple,
         fontFamily: "Spotify",
         scaffoldBackgroundColor: ColorUtils.backGroundColor,
+
         // appBarTheme: const AppBarTheme(
         //   backgroundColor: ColorUtils.whiteColor,
         //   elevation: 0.0,

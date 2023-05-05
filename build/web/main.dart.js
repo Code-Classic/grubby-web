@@ -24066,8 +24066,8 @@ return A.T(null,r)}})
 return A.U($async$a_w,r)},
 N9:function N9(a){this.a=a},
 aCt(a){var s=J.ax(a)
-return new A.Nu(A.aB1(s.h(a,"creationDate")),s.h(a,"createdBy"),A.aB1(s.h(a,"lastModifiedDate")),s.h(a,"lastModifiedBy"),s.h(a,"id"),s.h(a,"accountName"),s.h(a,"mobileNumber"),s.h(a,"inviteToken"),s.h(a,"businessType"),s.h(a,"businessCategory"),s.h(a,"companyPanCardNumber"),s.h(a,"GSTNumber"),s.h(a,"address"),s.h(a,"city"),s.h(a,"email"),s.h(a,"ifscCode"))},
-Nu:function Nu(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p){var _=this
+return new A.Nu(A.aB1(s.h(a,"creationDate")),s.h(a,"createdBy"),A.aB1(s.h(a,"lastModifiedDate")),s.h(a,"lastModifiedBy"),s.h(a,"id"),s.h(a,"accountName"),s.h(a,"mobileNumber"),s.h(a,"inviteToken"),s.h(a,"businessType"),s.h(a,"businessCategory"),s.h(a,"companyPanCardNumber"),s.h(a,"GSTNumber"),s.h(a,"address"),s.h(a,"city"),s.h(a,"email"),s.h(a,"ifscCode"),s.h(a,"status"))},
+Nu:function Nu(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -24083,7 +24083,8 @@ _.Q=l
 _.as=m
 _.at=n
 _.ax=o
-_.ay=p},
+_.ay=p
+_.ch=q},
 a0h(){var s=t.Wo
 s=new A.Ig(new A.j1(s),new A.j1(s),!1,!1)
 s.uY()
@@ -83244,6 +83245,9 @@ p=p.r
 q.ok.sl(0,B.c.co(p,p.length-4))
 p=q.rx
 q.p4=p.f
+q.k1.sl(0,p.ch==="EXPIRED")
+q.R8.sl(0,q.rx.ch==="ACCEPTED")
+p=q.rx
 q.dn=p.ay
 q.p3.sl(0,q.aez(p.ax))
 q.go.sl(0,!1)}q.k3.sl(0,!0)
@@ -83289,8 +83293,10 @@ agL(a){var s
 $.A.fr$.push(new A.a96(this,a))
 s=this.fr
 return s.gl(s)?null:"Invalid Email"},
-afM(a){var s=$.A
-if(a.length===6){s.fr$.push(new A.a94(this))
+afM(a){var s,r=a.length
+r=r>=6&&r<=9
+s=$.A
+if(r){s.fr$.push(new A.a94(this))
 return null}else{s.fr$.push(new A.a95(this))
 return"Invalid customer Id"}},
 adz(a){var s,r=this,q="Invalid account number",p=a.length
@@ -83423,13 +83429,15 @@ A.a92.prototype={
 $1(a){this.a.CW.sl(0,!1)},
 $S:3}
 A.a93.prototype={
-$1(a){this.a.dx.sl(0,this.b.length===6)},
+$1(a){var s=this.b.length
+s=s>=6&&s<=9
+this.a.dx.sl(0,s)},
 $S:3}
 A.N9.prototype={
 M(a){return new A.zd("/","Tijoree Current Account OnBoarding",A.ay3(null,"Spotify",B.vU,B.hR,null),B.iR,B.iR,!1,$.aHx(),null)}}
 A.Nu.prototype={
 f1(){var s=this
-return A.aM(["creationDate",s.a.Uu(),"createdBy",s.b,"lastModifiedDate",s.c.Uu(),"lastModifiedBy",s.d,"id",s.e,"accountName",s.f,"mobileNumber",s.r,"inviteToken",s.w,"businessType",s.x,"businessCategory",s.y,"companyPanCardNumber",s.z,"GSTNumber",s.Q,"address",s.as,"city",s.at,"email",s.ax,"ifscCode",s.ay],t.N,t.z)}}
+return A.aM(["creationDate",s.a.Uu(),"createdBy",s.b,"lastModifiedDate",s.c.Uu(),"lastModifiedBy",s.d,"id",s.e,"accountName",s.f,"mobileNumber",s.r,"inviteToken",s.w,"businessType",s.x,"businessCategory",s.y,"companyPanCardNumber",s.z,"GSTNumber",s.Q,"address",s.as,"city",s.at,"email",s.ax,"ifscCode",s.ay,"status",s.ch],t.N,t.z)}}
 A.Ig.prototype={
 v4(a){return this.Vv(a)},
 Vv(a){var s=0,r=A.V(t.eH),q,p=this,o,n,m,l

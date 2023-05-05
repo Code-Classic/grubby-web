@@ -140,6 +140,10 @@ class HomeController extends GetxController {
       // acNumberApi.value = org!.accountNo.substring(org!.accountNo.length - 4);
       accountName = org!.accountName;
 
+      linkExpired.value = org!.status == 'EXPIRED';
+
+      alreadyActivated.value = org!.status == 'ACCEPTED';
+
       ifscApi = org!.ifscCode;
 
       emailHint.value = changeEmailToHint(org!.email);
@@ -319,7 +323,7 @@ class HomeController extends GetxController {
   }
 
   String? customerIdValidator(String? customerId) {
-    if (customerId!.length == 6
+    if (customerId!.length >= 6 && customerId.length <= 9
         // &&
         // customerId.substring(customerId.length - 4) == customerIdApi.value
         ) {
@@ -405,7 +409,8 @@ class HomeController extends GetxController {
 
   void customerIdOnChanged(String? customerId) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      customerIdValidated.value = customerId!.length == 6
+      customerIdValidated.value =
+              customerId!.length >= 6 && customerId.length <= 9
           // &&
           // customerId.substring(customerId.length - 4) == customerIdApi.value
           ;
