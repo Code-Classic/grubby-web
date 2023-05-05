@@ -30,6 +30,7 @@ class OrganizationModel {
     required this.city,
     required this.email,
     required this.ifscCode,
+    required this.status,
   });
 
   DateTime creationDate;
@@ -50,6 +51,7 @@ class OrganizationModel {
   String city;
   String email;
   String ifscCode;
+  String status;
 
   factory OrganizationModel.fromJson(Map<String, dynamic> json) =>
       OrganizationModel(
@@ -71,6 +73,7 @@ class OrganizationModel {
         city: json["city"],
         email: json["email"],
         ifscCode: json["ifscCode"],
+        status: json["status"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -92,5 +95,6 @@ class OrganizationModel {
         "city": city,
         "email": email,
         "ifscCode": ifscCode,
+        "status": status
       };
 }
