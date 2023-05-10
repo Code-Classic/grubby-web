@@ -7,7 +7,7 @@ import 'package:tijoree_current_onboard/models/organisation_model.dart';
 import 'package:http/http.dart' as http;
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://apistage.tijoree.money:8443';
+  final _baseUrl = 'https://api.tijoree.money';
 
   Future<OrganizationModel?> getOrganizationalData(
       {required String token}) async {
