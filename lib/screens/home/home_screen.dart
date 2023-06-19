@@ -261,6 +261,9 @@ class Home extends GetResponsiveView<HomeController> {
                                                 controller.customerIdOnChanged,
                                           )),
                                       Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Expanded(
                                             child: Obx(() => FormTextField(
@@ -285,37 +288,55 @@ class Home extends GetResponsiveView<HomeController> {
                                                 )),
                                           ),
                                           const SizedBox(width: 10),
-                                          FilledButton(
-                                              onPressed: controller
-                                                  .verifyAccountNumber,
-                                              style: FilledButton.styleFrom(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(vertical: 20),
-                                                  backgroundColor: AppColorUtils
-                                                      .purpleGradientFirst,
-                                                  shape: RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              5))),
-                                              child: Obx(() {
-                                                if (controller
-                                                    .isVerifyButtonLoading
-                                                    .value) {
-                                                  return const SizedBox(
-                                                    height: 15,
-                                                    width: 15,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      strokeWidth: 2,
-                                                      valueColor:
-                                                          AlwaysStoppedAnimation<
-                                                                  Color>(
-                                                              Colors.white),
-                                                    ),
-                                                  );
-                                                }
-                                                return const Text('Verify');
-                                              }))
+                                          Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            children: [
+                                              const Text(
+                                                '',
+                                                style:
+                                                    TextStyles.textfieldHeader,
+                                              ),
+                                              const SizedBox(
+                                                height: 4,
+                                              ),
+                                              FilledButton(
+                                                  onPressed: controller
+                                                      .verifyAccountNumber,
+                                                  style: FilledButton.styleFrom(
+                                                      minimumSize: const Size(
+                                                          100, 48),
+                                                      backgroundColor:
+                                                          AppColorUtils
+                                                              .purpleGradientFirst,
+                                                      shape:
+                                                          RoundedRectangleBorder(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .circular(
+                                                                          5))),
+                                                  child: Obx(() {
+                                                    if (controller
+                                                        .isVerifyButtonLoading
+                                                        .value) {
+                                                      return const SizedBox(
+                                                        height: 15,
+                                                        width: 15,
+                                                        child:
+                                                            CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          valueColor:
+                                                              AlwaysStoppedAnimation<
+                                                                      Color>(
+                                                                  Colors.white),
+                                                        ),
+                                                      );
+                                                    }
+                                                    return const Text('Verify');
+                                                  })),
+                                            ],
+                                          )
                                         ],
                                       ),
                                       // Obx(() => FormTextField(
@@ -457,6 +478,7 @@ class FormTextField extends StatelessWidget {
   final String? prefixText;
   final Key? textFieldKey;
   final bool manualValidation;
+  final double? height;
 
   const FormTextField({
     super.key,
@@ -474,6 +496,7 @@ class FormTextField extends StatelessWidget {
     this.prefixText,
     this.textFieldKey,
     this.manualValidation = false,
+    this.height = 48,
   });
 
   @override
@@ -488,60 +511,65 @@ class FormTextField extends StatelessWidget {
         const SizedBox(
           height: 5,
         ),
-        TextFormField(
-          key: textFieldKey,
-          textCapitalization:
-              allCaps ? TextCapitalization.characters : TextCapitalization.none,
-          autovalidateMode: manualValidation
-              ? AutovalidateMode.disabled
-              : AutovalidateMode.onUserInteraction,
-          onChanged: onChanged,
-          controller: txtCtrl,
-          validator: validator,
-          inputFormatters: inputTextFormatter,
-          keyboardType: keyboardType,
-          autofillHints: autofillHints,
-          obscureText: obscureText,
-          style: TextStyles.textfieldContent,
-          decoration: InputDecoration(
-              suffixIcon: isValidated ? const Icon(Icons.done) : null,
-              suffixIconColor: isValidated ? Colors.green : null,
-              isDense: true,
-              prefixIcon: prefixText != null
-                  ? Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(prefixText!, style: TextStyles.textfieldContent),
-                        ],
-                      ),
-                    )
-                  : null,
-              prefixStyle: TextStyles.textfieldContent,
-              enabledBorder: isValidated
-                  ? OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.green),
-                      borderRadius: BorderRadius.circular(5))
-                  : OutlineInputBorder(
-                      borderSide:
-                          const BorderSide(color: ColorUtils.textfieldColor),
-                      borderRadius: BorderRadius.circular(5)),
-              focusedBorder: isValidated
-                  ? OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.green),
-                      borderRadius: BorderRadius.circular(5))
-                  : null,
-              border: isValidated
-                  ? OutlineInputBorder(
-                      borderSide: const BorderSide(color: Colors.green),
-                      borderRadius: BorderRadius.circular(5))
-                  : OutlineInputBorder(
-                      borderSide:
-                          const BorderSide(color: ColorUtils.textfieldColor),
-                      borderRadius: BorderRadius.circular(5)),
-              hintText: hintText,
-              hintStyle: TextStyles.textFieldHint),
+        SizedBox(
+          height: height,
+          child: TextFormField(
+            key: textFieldKey,
+            textCapitalization: allCaps
+                ? TextCapitalization.characters
+                : TextCapitalization.none,
+            autovalidateMode: manualValidation
+                ? AutovalidateMode.disabled
+                : AutovalidateMode.onUserInteraction,
+            onChanged: onChanged,
+            controller: txtCtrl,
+            validator: validator,
+            inputFormatters: inputTextFormatter,
+            keyboardType: keyboardType,
+            autofillHints: autofillHints,
+            obscureText: obscureText,
+            style: TextStyles.textfieldContent,
+            decoration: InputDecoration(
+                suffixIcon: isValidated ? const Icon(Icons.done) : null,
+                suffixIconColor: isValidated ? Colors.green : null,
+                isDense: true,
+                prefixIcon: prefixText != null
+                    ? Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(prefixText!,
+                                style: TextStyles.textfieldContent),
+                          ],
+                        ),
+                      )
+                    : null,
+                prefixStyle: TextStyles.textfieldContent,
+                enabledBorder: isValidated
+                    ? OutlineInputBorder(
+                        borderSide: const BorderSide(color: Colors.green),
+                        borderRadius: BorderRadius.circular(5))
+                    : OutlineInputBorder(
+                        borderSide:
+                            const BorderSide(color: ColorUtils.textfieldColor),
+                        borderRadius: BorderRadius.circular(5)),
+                focusedBorder: isValidated
+                    ? OutlineInputBorder(
+                        borderSide: const BorderSide(color: Colors.green),
+                        borderRadius: BorderRadius.circular(5))
+                    : null,
+                border: isValidated
+                    ? OutlineInputBorder(
+                        borderSide: const BorderSide(color: Colors.green),
+                        borderRadius: BorderRadius.circular(5))
+                    : OutlineInputBorder(
+                        borderSide:
+                            const BorderSide(color: ColorUtils.textfieldColor),
+                        borderRadius: BorderRadius.circular(5)),
+                hintText: hintText,
+                hintStyle: TextStyles.textFieldHint),
+          ),
         ),
         const SizedBox(
           height: 15,
