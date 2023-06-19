@@ -117,8 +117,11 @@ class HomeController extends GetxController {
   }
 
   fetchData() async {
+    var tokenParameters = Get.parameters['token'];
+    var tokenUrl = Get.currentRoute.substring(1);
     print('tokens: ${Get.parameters['token']}');
-    token = Get.parameters['token'];
+    print('tokens: ${Get.currentRoute.substring(1)}');
+    token = tokenParameters ?? tokenUrl;
 
     org = token != null
         ? await ApiProvider()
@@ -482,6 +485,7 @@ class HomeController extends GetxController {
   }
 
   Future<bool> verifyAcNoApi() async {
-    return await ApiProvider().verifyAcNumber(accountNumber: acNoCtrl.text);
+    return await ApiProvider()
+        .verifyAcNumber(accountNumber: acNoCtrl.text, inviteToken: token!);
   }
 }

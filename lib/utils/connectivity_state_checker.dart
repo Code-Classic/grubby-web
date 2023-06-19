@@ -9,7 +9,7 @@ import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 
 class ConnectionManagerController extends GetxController {
   //0 = No Internet, 1 = WIFI Connected ,2 = Mobile Data Connected.
-  var connectionType = 0.obs;
+  var connectionType = 1.obs;
 
   final Connectivity _connectivity = Connectivity();
 
@@ -41,22 +41,27 @@ class ConnectionManagerController extends GetxController {
   _updateState(ConnectivityResult result) {
     switch (result) {
       case ConnectivityResult.wifi:
+        if (connectionType.value != 1) {
+          HelperFunctions.snackBarAlert(
+              title: 'Note !!',
+              subtitle: 'Internet connection has been restored !!');
+        }
         connectionType.value = 1;
-        HelperFunctions.snackBarAlert(
-            title: 'Note !!',
-            subtitle: 'Internet connection has been restored !!');
         break;
       case ConnectivityResult.mobile:
+        if (connectionType.value != 2) {
+          HelperFunctions.snackBarAlert(
+              title: 'Note !!',
+              subtitle: 'Internet connection has been restored !!');
+        }
         connectionType.value = 2;
-        HelperFunctions.snackBarAlert(
-            title: 'Note !!',
-            subtitle: 'Internet connection has been restored !!');
-
         break;
       case ConnectivityResult.none:
+        if (connectionType.value != 0) {
+          HelperFunctions.snackBarError(
+              title: 'Alert !!', subtitle: 'Internet connection not found !!');
+        }
         connectionType.value = 0;
-        HelperFunctions.snackBarError(
-            title: 'Alert !!', subtitle: 'Internet connection not found !!');
         break;
       default:
         try {

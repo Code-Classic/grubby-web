@@ -6,8 +6,13 @@ import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
 import 'package:http/http.dart' as http;
 
+const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'prod');
+
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://api.tijoree.money';
+  final _baseUrl = buildVariant == 'staging'
+      ? 'https://apistage.tijoree.money:8443'
+      : 'https://api.tijoree.money:8443';
+  // final _baseUrl = 'https://api.tijoree.money:8443';
 
   Future<OrganizationModel?> getOrganizationalData(
       {required String token}) async {
@@ -97,9 +102,10 @@ class ApiProvider extends GetConnect {
     return org;
   }
 
-  Future<bool> verifyAcNumber({required String accountNumber}) async {
+  Future<bool> verifyAcNumber(
+      {required String accountNumber, required String inviteToken}) async {
     var request = await post('$_baseUrl/current-account/validate-org',
-        jsonEncode({"accountNo": accountNumber}),
+        jsonEncode({"accountNo": accountNumber, "inviteToken": inviteToken}),
         headers: {
           "content-type": "application/json",
         });
