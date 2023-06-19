@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tijoree_current_onboard/models/organisation_model.dart';
@@ -28,12 +29,16 @@ class ApiProvider extends GetConnect {
     if (request.status.isOk) {
       org = OrganizationModel.fromJson(request.body);
     } else if (request.statusCode == 400) {
-      print(request.statusText);
+      if (kDebugMode) {
+        print(request.statusText);
+      }
       if (request.bodyBytes != null) {
         throw request.body['errorCode'];
       }
     } else {
-      print(request.statusText);
+      if (kDebugMode) {
+        print(request.statusText);
+      }
     }
 
     return org;
@@ -71,7 +76,9 @@ class ApiProvider extends GetConnect {
     if (request.status.isOk) {
       org = OrganizationModel.fromJson(request.body);
     } else {
-      print('error: ${request.body['errorUserMsg']}');
+      if (kDebugMode) {
+        print('error: ${request.body['errorUserMsg']}');
+      }
       Get.back();
       Future.delayed(const Duration(milliseconds: 300)).then((value) {
         Get.snackbar('Error!', request.body['errorUserMsg'],
