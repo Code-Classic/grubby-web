@@ -119,8 +119,12 @@ class HomeController extends GetxController {
   fetchData() async {
     var tokenParameters = Get.parameters['token'];
     var tokenUrl = Get.currentRoute.substring(1);
-    print('tokens: ${Get.parameters['token']}');
-    print('tokens: ${Get.currentRoute.substring(1)}');
+    if (kDebugMode) {
+      print('tokens: ${Get.parameters['token']}');
+    }
+    if (kDebugMode) {
+      print('tokens: ${Get.currentRoute.substring(1)}');
+    }
     token = tokenParameters ?? tokenUrl;
 
     org = token != null
@@ -203,13 +207,19 @@ class HomeController extends GetxController {
                         ifscCode: ifscApi!,
                         otp: otpFieldController.text);
                     isFinalSubmitLoading.value = false;
-                    print('otp1:: ${isOTPEntered.value}');
+                    if (kDebugMode) {
+                      print('otp1:: ${isOTPEntered.value}');
+                    }
                     if (org != null) {
                       isOnBoarded.value = true;
                       Get.back();
-                      print('otp2:: ${isOTPEntered.value}');
+                      if (kDebugMode) {
+                        print('otp2:: ${isOTPEntered.value}');
+                      }
                     }
-                    print('otp3:: ${isOTPEntered.value}');
+                    if (kDebugMode) {
+                      print('otp3:: ${isOTPEntered.value}');
+                    }
                     //
                   }
                 : null,
@@ -442,12 +452,16 @@ class HomeController extends GetxController {
   }
 
   Future<void> sendPasswordChangeOtp() async {
-    print('response: test');
+    if (kDebugMode) {
+      print('response: test');
+    }
     final response =
         await ApiProvider().fetchOtp(mobileNumber: mobileCtrl.text.trim());
 
     if (response != null) {
-      print('response: $response');
+      if (kDebugMode) {
+        print('response: $response');
+      }
       isOTPSent.value = true;
     } else {
       isOTPSent.value = false;
@@ -457,8 +471,12 @@ class HomeController extends GetxController {
 
   static String decodeErrorMessage(Map<String, dynamic> response) {
     String errorMessage = "";
-    print("Printing response $response");
-    print("Error user message is ${response.containsKey('errorUserMsg')}");
+    if (kDebugMode) {
+      print("Printing response $response");
+    }
+    if (kDebugMode) {
+      print("Error user message is ${response.containsKey('errorUserMsg')}");
+    }
     if (response.containsKey("errors") && response['errors'].isNotEmpty) {
       List errors = response['errors'];
       for (var element in errors) {
