@@ -8,75 +8,47 @@ import 'package:get/get.dart';
 import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 
 class ConnectionManagerController extends GetxController {
-  //0 = No Internet, 1 = WIFI Connected ,2 = Mobile Data Connected.
-  var connectionType = 1.obs;
-
   final Connectivity _connectivity = Connectivity();
 
-  StreamSubscription? _streamSubscription;
+  late StreamSubscription _streamSubscription;
+
+  ConnectivityResult _connectivityResult = ConnectivityResult.wifi;
 
   @override
-  void onInit() {
-    super.onInit();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      getConnectivityType().catchError((ex) => print('error: ${ex}'));
-    });
-
+  onReady() {
+    super.onReady();
+    getConnectivityType();
     _streamSubscription =
         _connectivity.onConnectivityChanged.listen(_updateState);
   }
 
   Future<void> getConnectivityType() async {
-    ConnectivityResult connectivityResult = ConnectivityResult.none;
+    ConnectivityResult? connectivityResult;
     try {
       connectivityResult = await (_connectivity.checkConnectivity());
-    } on PlatformException catch (e) {
-      if (kDebugMode) {
-        print(e.toString());
-      }
-    }
-    return _updateState(connectivityResult);
+    } on PlatformException catch (e) {}
+    return _updateState(connectivityResult!);
   }
 
   _updateState(ConnectivityResult result) {
-    switch (result) {
-      case ConnectivityResult.wifi:
-        if (connectionType.value != 1) {
-          HelperFunctions.snackBarAlert(
-              title: 'Note !!',
-              subtitle: 'Internet connection has been restored !!');
-        }
-        connectionType.value = 1;
-        break;
-      case ConnectivityResult.mobile:
-        if (connectionType.value != 2) {
-          HelperFunctions.snackBarAlert(
-              title: 'Note !!',
-              subtitle: 'Internet connection has been restored !!');
-        }
-        connectionType.value = 2;
-        break;
-      case ConnectivityResult.none:
-        if (connectionType.value != 0) {
-          HelperFunctions.snackBarError(
-              title: 'Alert !!', subtitle: 'Internet connection not found !!');
-        }
-        connectionType.value = 0;
-        break;
-      default:
-        try {
-          HelperFunctions.snackBarError(
-              title: 'Error', subtitle: 'Failed to get connection type');
-        } catch (e) {
-          print('error:: ${e}');
-        }
-
-        break;
+    if (result != _connectivityResult) {
+      _connectivityResult = result;
+      if (_connectivityResult == ConnectivityResult.mobile ||
+          _connectivityResult == ConnectivityResult.wifi) {
+        HelperFunctions.snackBarAlert(
+            title: 'Note ', subtitle: 'Internet connection has been restored ');
+      } else if (_connectivityResult == ConnectivityResult.none) {
+        HelperFunctions.snackBarError(
+            title: 'Alert ', subtitle: 'Internet connection not found ');
+      } else {
+        HelperFunctions.snackBarError(
+            title: 'Error', subtitle: 'Failed to get connection type');
+      }
     }
   }
 
   @override
   void onClose() {
-    _streamSubscription?.cancel();
+    _streamSubscription.cancel();
   }
 }
