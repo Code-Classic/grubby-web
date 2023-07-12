@@ -6,6 +6,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:tijoree_current_onboard/network/api_provider.dart';
 import 'package:tijoree_current_onboard/utils/app_texts.dart';
 import 'package:tijoree_current_onboard/utils/color_utils.dart';
+import 'package:tijoree_current_onboard/utils/png_utils.dart';
 import 'package:tijoree_current_onboard/utils/text_styles.dart';
 import 'package:tijoree_current_onboard/widgets/custom_otp_get_resend.dart';
 
@@ -23,6 +24,7 @@ class HomeController extends GetxController {
   // RxString customerIdApi = 'XXXX'.obs;
 
   TextEditingController customerIdCtrl = TextEditingController();
+  TextEditingController relationshipManagerCtrl = TextEditingController();
   RxBool customerIdValidated = false.obs;
   TextEditingController emailCtrl = TextEditingController();
   RxBool emailValidated = false.obs;
@@ -42,6 +44,7 @@ class HomeController extends GetxController {
   RxString emailHint = 'XXXXXXXXX@XXXXXXX.XXX'.obs;
 
   String? accountName;
+  String? bankingPartner;
 
   RxBool alreadyActivated = false.obs;
 
@@ -146,6 +149,7 @@ class HomeController extends GetxController {
       //     org!.customerId.substring(org!.customerId.length - 4);
       // acNumberApi.value = org!.accountNo.substring(org!.accountNo.length - 4);
       accountName = org!.accountName;
+      bankingPartner = org!.bankingPartner;
 
       linkExpired.value = org!.status == 'EXPIRED';
 
@@ -203,8 +207,11 @@ class HomeController extends GetxController {
                         email: emailCtrl.text,
                         mobile: mobileCtrl.text,
                         accountName: accountName!,
+                        bankingPartner: bankingPartner!,
                         address: addressApi,
                         ifscCode: ifscApi!,
+                        relationshipManager:
+                            relationshipManagerCtrl.text.trim(),
                         otp: otpFieldController.text);
                     isFinalSubmitLoading.value = false;
                     if (kDebugMode) {
@@ -331,6 +338,13 @@ class HomeController extends GetxController {
             .hasMatch(email);
       });
       return emailValidated.value ? null : 'Invalid Email';
+    }
+    return null;
+  }
+
+  String? relationshipManagerValidator(String? relationshipManager) {
+    if (relationshipManager!.isEmpty) {
+      return AppTexts.invalidName;
     }
     return null;
   }
@@ -507,3 +521,9 @@ class HomeController extends GetxController {
         .verifyAcNumber(accountNumber: acNoCtrl.text, inviteToken: token!);
   }
 }
+
+const Map<String, dynamic> bankLogos = {
+  'YES_BANK': PngUtils.yesBankLogo,
+  'UNITY': PngUtils.unityLogo,
+  'KOTAK': PngUtils.kotakLogo,
+};

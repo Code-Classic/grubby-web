@@ -13,7 +13,8 @@
                 "-d",
                 "chrome",
                 "--web-port",
-                "3001"
+                "3001",
+                "--dart-define=VARIANT=dev",
             ],
         },
         {

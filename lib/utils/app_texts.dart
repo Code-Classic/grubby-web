@@ -32,6 +32,8 @@ class AppTexts extends Translations {
       'Please enter your registered Email Address';
 
   static const enterYourCustomerID = 'Please enter your Customer ID';
+  static const enterYourRelationshipManager =
+      'Please enter your Relationship Manager';
 
   static const enterYourAccountNumber = 'Please enter your Account Number';
 
@@ -49,6 +51,7 @@ class AppTexts extends Translations {
   static const hintMobileNumber = 'XXXXXX';
   static const hintEmailAddress = 'XXXXXXXXX@XXXXX.com';
   static const hintCustomerId = 'XXX';
+  static const hintRelationshipManager = 'XXXX';
   static const hintAccountNumber = 'XXXXXXXXXXX';
   static const hintIfscCode = '0XXXX20';
 
@@ -61,6 +64,7 @@ class AppTexts extends Translations {
   static const invalidMobileNumber = 'Invalid mobile number';
   static const invalidEmail = 'Invalid email';
   static const invalidCustomerId = 'Invalid customer Id';
+  static const invalidName = 'Invalid name';
   static const invalidAccountNumber = 'Invalid account number';
   static const invalidIfscCode = 'Please Enter IFSC code';
 

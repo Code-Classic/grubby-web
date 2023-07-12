@@ -10,9 +10,11 @@ import 'package:http/http.dart' as http;
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'prod');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = buildVariant == 'staging'
-      ? 'https://apistage.tijoree.money:8443'
-      : 'https://api.tijoree.money:8443';
+  final _baseUrl = buildVariant.toLowerCase() == 'dev'
+      ? 'https://apidev.tijoree.money:8443'
+      : buildVariant.toLowerCase() == 'staging'
+          ? 'https://apistage.tijoree.money:8443'
+          : 'https://api.tijoree.money:8443';
   // final _baseUrl = 'https://api.tijoree.money:8443';
 
   Future<OrganizationModel?> getOrganizationalData(
@@ -51,8 +53,10 @@ class ApiProvider extends GetConnect {
       required String email,
       required String customerId,
       required String accountName,
+      required String bankingPartner,
       required String ifscCode,
       required String? address,
+      required String relationshipManager,
       required String otp}) async {
     OrganizationModel? org;
 
@@ -67,7 +71,9 @@ class ApiProvider extends GetConnect {
           "accountName": accountName,
           "ifscCode": ifscCode,
           "address": address ?? "",
-          "otp": otp
+          "otp": otp,
+          "relationshipManager": relationshipManager,
+          "bankingPartner": bankingPartner
         }), //"r4v44OfE"
         headers: {
           "content-type": "application/json",
