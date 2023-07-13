@@ -7,9 +7,10 @@ import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
 import 'package:http/http.dart' as http;
 
-const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'prod');
+const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
+  // final _baseUrl = 'https://apistage.tijoree.money:8443';
   final _baseUrl = buildVariant.toLowerCase() == 'dev'
       ? 'https://apidev.tijoree.money:8443'
       : buildVariant.toLowerCase() == 'staging'
@@ -87,7 +88,8 @@ class ApiProvider extends GetConnect {
       }
       Get.back();
       Future.delayed(const Duration(milliseconds: 300)).then((value) {
-        Get.snackbar('Error!', request.body['errorUserMsg'],
+        Get.snackbar(
+            'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
             backgroundColor: Colors.white,
             leftBarIndicatorColor: Colors.red,
             maxWidth: 250);

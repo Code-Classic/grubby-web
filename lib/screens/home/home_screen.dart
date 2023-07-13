@@ -19,6 +19,9 @@ class Home extends GetResponsiveView<HomeController> {
 
   @override
   Widget builder() {
+    if (kDebugMode) {
+      print('Bank is ${controller.bankingPartner}');
+    }
     return Scaffold(
         body: SafeArea(
             child: Stack(children: [
@@ -39,36 +42,37 @@ class Home extends GetResponsiveView<HomeController> {
                           PngUtils.tijoreeYesBank,
                           width: 100,
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 8,
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Powered by ',
-                              style: Theme.of(Get.context!)
-                                  .textTheme
-                                  .titleSmall!
-                                  .copyWith(color: AppColorUtils.greyDark),
-                            ),
-                            if (controller.bankingPartner == 'YES_BANK')
-                              Image.asset(
-                                PngUtils.yesBankLogo,
-                                width: 100,
-                              ),
-                            if (controller.bankingPartner == 'UNITY')
-                              Image.asset(
-                                PngUtils.unityLogo,
-                                width: 100,
-                              ),
-                            if (controller.bankingPartner == 'KOTAK')
-                              Image.asset(
-                                PngUtils.kotakLogo,
-                                width: 100,
-                              ),
-                          ],
-                        ),
+                        Obx(() => Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  'Powered by ',
+                                  style: Theme.of(Get.context!)
+                                      .textTheme
+                                      .titleSmall!
+                                      .copyWith(color: AppColorUtils.greyDark),
+                                ),
+                                if (controller.bankingPartner.value ==
+                                    'YES_BANK')
+                                  Image.asset(
+                                    PngUtils.yesBankLogo,
+                                    width: 100,
+                                  ),
+                                if (controller.bankingPartner.value == 'UNITY')
+                                  Image.asset(
+                                    PngUtils.unityLogo,
+                                    width: 100,
+                                  ),
+                                if (controller.bankingPartner.value == 'KOTAK')
+                                  Image.asset(
+                                    PngUtils.kotakLogo,
+                                    width: 100,
+                                  ),
+                              ],
+                            )),
                         const SizedBox(
                           height: 10,
                         ),
@@ -290,16 +294,16 @@ class Home extends GetResponsiveView<HomeController> {
                                             onChanged:
                                                 controller.customerIdOnChanged,
                                           )),
-                                      FormTextField(
-                                        headerText: AppTexts
-                                            .enterYourRelationshipManager.tr,
-                                        hintText:
-                                            '${AppTexts.hintRelationshipManager.tr}XXX', // ${controller.customerIdApi.value}',
-                                        txtCtrl:
-                                            controller.relationshipManagerCtrl,
-                                        validator: controller
-                                            .relationshipManagerValidator,
-                                      ),
+                                      // FormTextField(
+                                      //   headerText: AppTexts
+                                      //       .enterYourRelationshipManager.tr,
+                                      //   hintText:
+                                      //       '${AppTexts.hintRelationshipManager.tr}XXX', // ${controller.customerIdApi.value}',
+                                      //   txtCtrl:
+                                      //       controller.relationshipManagerCtrl,
+                                      //   validator: controller
+                                      //       .relationshipManagerValidator,
+                                      // ),
                                       Row(
                                         mainAxisSize: MainAxisSize.min,
                                         crossAxisAlignment:

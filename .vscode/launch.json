@@ -14,7 +14,7 @@
                 "chrome",
                 "--web-port",
                 "3001",
-                "--dart-define=VARIANT=dev",
+                "--dart-define=VARIANT=staging",
             ],
         },
         {
