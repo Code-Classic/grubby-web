@@ -32,6 +32,7 @@ class OrganizationModel {
     required this.ifscCode,
     required this.status,
     required this.bankingPartner,
+    required this.relationshipManager,
   });
 
   DateTime creationDate;
@@ -54,6 +55,7 @@ class OrganizationModel {
   String ifscCode;
   String status;
   String bankingPartner;
+  String relationshipManager;
 
   factory OrganizationModel.fromJson(Map<String, dynamic> json) =>
       OrganizationModel(
@@ -77,6 +79,7 @@ class OrganizationModel {
         ifscCode: json["ifscCode"],
         status: json["status"],
         bankingPartner: json["bankingPartner"],
+        relationshipManager: json["relationshipManager"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -100,5 +103,6 @@ class OrganizationModel {
         "ifscCode": ifscCode,
         "status": status,
         "bankingPartner": bankingPartner,
+        "relationshipManager": relationshipManager,
       };
 }

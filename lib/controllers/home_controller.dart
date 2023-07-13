@@ -24,7 +24,7 @@ class HomeController extends GetxController {
   // RxString customerIdApi = 'XXXX'.obs;
 
   TextEditingController customerIdCtrl = TextEditingController();
-  TextEditingController relationshipManagerCtrl = TextEditingController();
+  // TextEditingController relationshipManagerCtrl = TextEditingController();
   RxBool customerIdValidated = false.obs;
   TextEditingController emailCtrl = TextEditingController();
   RxBool emailValidated = false.obs;
@@ -44,7 +44,8 @@ class HomeController extends GetxController {
   RxString emailHint = 'XXXXXXXXX@XXXXXXX.XXX'.obs;
 
   String? accountName;
-  String? bankingPartner;
+  String? relationshipManager;
+  RxnString bankingPartner = RxnString();
 
   RxBool alreadyActivated = false.obs;
 
@@ -149,7 +150,9 @@ class HomeController extends GetxController {
       //     org!.customerId.substring(org!.customerId.length - 4);
       // acNumberApi.value = org!.accountNo.substring(org!.accountNo.length - 4);
       accountName = org!.accountName;
-      bankingPartner = org!.bankingPartner;
+      bankingPartner.value = org!.bankingPartner;
+
+      relationshipManager = org!.relationshipManager;
 
       linkExpired.value = org!.status == 'EXPIRED';
 
@@ -207,11 +210,10 @@ class HomeController extends GetxController {
                         email: emailCtrl.text,
                         mobile: mobileCtrl.text,
                         accountName: accountName!,
-                        bankingPartner: bankingPartner!,
+                        bankingPartner: bankingPartner.value!,
                         address: addressApi,
                         ifscCode: ifscApi!,
-                        relationshipManager:
-                            relationshipManagerCtrl.text.trim(),
+                        relationshipManager: relationshipManager!,
                         otp: otpFieldController.text);
                     isFinalSubmitLoading.value = false;
                     if (kDebugMode) {
