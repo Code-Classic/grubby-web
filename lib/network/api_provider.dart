@@ -10,12 +10,12 @@ import 'package:http/http.dart' as http;
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  // final _baseUrl = 'https://apistage.tijoree.money:8443';
-  final _baseUrl = buildVariant.toLowerCase() == 'dev'
-      ? 'https://apidev.tijoree.money:8443'
-      : buildVariant.toLowerCase() == 'staging'
-          ? 'https://apistage.tijoree.money:8443'
-          : 'https://api.tijoree.money:8443';
+  final _baseUrl = 'https://api.tijoree.money:8443';
+  // final _baseUrl = buildVariant.toLowerCase() == 'dev'
+  //     ? 'https://apidev.tijoree.money:8443'
+  //     : buildVariant.toLowerCase() == 'staging'
+  //         ? 'https://apistage.tijoree.money:8443'
+  //         : 'https://api.tijoree.money:8443';
   // final _baseUrl = 'https://api.tijoree.money:8443';
 
   Future<OrganizationModel?> getOrganizationalData(
