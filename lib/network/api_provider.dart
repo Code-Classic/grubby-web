@@ -143,7 +143,6 @@ class ApiProvider extends GetConnect {
             "content-type": "application/json",
           });
     }
-    print('api:: ${request.body is bool}');
     if(request.body is bool){
       return request.body;
     }else if (request.body != null && request.body['error'] != null) {
