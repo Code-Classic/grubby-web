@@ -202,7 +202,7 @@ class HomeController extends GetxController {
             onPressed: isOTPEntered.value && !isFinalSubmitLoading.value
                 ? () async {
                     isFinalSubmitLoading.value = true;
-                    org = await ApiProvider().postData(
+                    final bool isOnboarded = await ApiProvider().postData(
                         token: token!,
                         accountNo: acNoCtrl.text,
                         customerId: customerIdCtrl.text,
@@ -218,8 +218,8 @@ class HomeController extends GetxController {
                     if (kDebugMode) {
                       print('otp1:: ${isOTPEntered.value}');
                     }
-                    if (org != null) {
-                      isOnBoarded.value = true;
+                    if (isOnboarded) {
+                      isOnBoarded.value = isOnboarded;
                       Get.back();
                       if (kDebugMode) {
                         print('otp2:: ${isOTPEntered.value}');

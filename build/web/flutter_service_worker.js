@@ -3,6 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
+<<<<<<< HEAD
   "assets/AssetManifest.json": "c961b78b4fa850dff676063d50c727c0",
 "assets/assets/fonts/CircularStd-Black.otf": "14af8d5341c1f6caa80713ca822b8988",
 "assets/assets/fonts/CircularStd-Bold.otf": "efda7ebbf296c232336d2c0767b9ec5a",
@@ -10,10 +11,33 @@ const RESOURCES = {
 "assets/assets/fonts/CircularStd-Light.otf": "0d87e6913e64a11189278400b4e0ed46",
 "assets/assets/fonts/CircularStd-Medium.otf": "4fcdd97fadc3a1d9887f816f2aa67f1d",
 "assets/assets/png/kotak_bank_logo.png": "4596f71a5c596d08995b86a68a42e6ad",
+=======
+  "version.json": "2414ce041def1eb75ac9346b52ed1b7b",
+"index.html": "6b939f6c78d4e5f84973507c4a008a68",
+"/": "6b939f6c78d4e5f84973507c4a008a68",
+"main.dart.js": "76d609b6e2138412c2b42c28ea428060",
+"flutter.js": "a85fcf6324d3c4d3ae3be1ae4931e9c5",
+"favicon.png": "a78d7ff958fa048260e55e555f26559e",
+"icons/Icon-192.png": "c4c96531315f4586df8ac5b0c57fa779",
+"icons/Icon-maskable-192.png": "c4c96531315f4586df8ac5b0c57fa779",
+"icons/tijoree_logo.svg": "d98f64a3d72cdf91c3e98bbc7da3c77f",
+"icons/Icon-maskable-512.png": "0c43c14b47b61f33391e86f3ad4bfb15",
+"icons/tijoree_logo.png": "c1d78bc73cf56930c564233361fa7e4b",
+"icons/Icon-512.png": "0c43c14b47b61f33391e86f3ad4bfb15",
+"manifest.json": "d8951cddfe58e024b1de2efd3375d91c",
+"assets/AssetManifest.json": "c961b78b4fa850dff676063d50c727c0",
+"assets/NOTICES": "81da95e3e5b2a7b39c3ffb11a205cff4",
+"assets/FontManifest.json": "e0ac43e0bdf1c8ce6e40747c2c922c4b",
+"assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
+"assets/fonts/MaterialIcons-Regular.otf": "e7069dfd19b331be16bed984668fe080",
+"assets/assets/svg/tijoree_yes_bank.svg": "c6b3fd3b6a7ada1eeae315264da4d250",
+"assets/assets/svg/bg.svg": "f66f91e5cffc35dc2c719c759ff58358",
+>>>>>>> 0f42c8d0b767e57d579a9c0d2e1c38454b8ba322
 "assets/assets/png/tijoree_brand.png": "796c9d175b71f26281c1134e92670fb0",
 "assets/assets/png/tijoree_yes_bank.png": "62057ffd46cebcf1320edc93124ff15b",
 "assets/assets/png/unity_bank_logo.png": "73d475514cca9dab8c3b9402da0538b7",
 "assets/assets/png/yes_bank_logo.png": "615aa7c4a2ab8e5a0b63f536d88b6119",
+<<<<<<< HEAD
 "assets/assets/svg/bg.svg": "f66f91e5cffc35dc2c719c759ff58358",
 "assets/assets/svg/tijoree_yes_bank.svg": "c6b3fd3b6a7ada1eeae315264da4d250",
 "assets/FontManifest.json": "e0ac43e0bdf1c8ce6e40747c2c922c4b",
@@ -37,6 +61,18 @@ const RESOURCES = {
 "main.dart.js": "481f6edd4d65a65718ec8900df8ddf8a",
 "manifest.json": "bf0bdce29490648a3d1099e24554e5cd",
 "version.json": "2414ce041def1eb75ac9346b52ed1b7b"
+=======
+"assets/assets/png/kotak_bank_logo.png": "4596f71a5c596d08995b86a68a42e6ad",
+"assets/assets/fonts/CircularStd-Book.otf": "6365c40aa59d462f1cc52ccce9635cb4",
+"assets/assets/fonts/CircularStd-Black.otf": "14af8d5341c1f6caa80713ca822b8988",
+"assets/assets/fonts/CircularStd-Bold.otf": "efda7ebbf296c232336d2c0767b9ec5a",
+"assets/assets/fonts/CircularStd-Medium.otf": "4fcdd97fadc3a1d9887f816f2aa67f1d",
+"assets/assets/fonts/CircularStd-Light.otf": "0d87e6913e64a11189278400b4e0ed46",
+"canvaskit/canvaskit.js": "97937cb4c2c2073c968525a3e08c86a3",
+"canvaskit/profiling/canvaskit.js": "c21852696bc1cc82e8894d851c01921a",
+"canvaskit/profiling/canvaskit.wasm": "371bc4e204443b0d5e774d64a046eb99",
+"canvaskit/canvaskit.wasm": "3de12d898ec208a5f31362cc00f09b9e"
+>>>>>>> 0f42c8d0b767e57d579a9c0d2e1c38454b8ba322
 };
 
 // The application shell files that are downloaded before a service worker can

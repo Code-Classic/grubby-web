@@ -11,8 +11,7 @@ import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://api.tijoree.money:8443';
-
+  final _baseUrl = 'https://apistage.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'staging'
@@ -49,7 +48,7 @@ class ApiProvider extends GetConnect {
     return org;
   }
 
-  Future<OrganizationModel?> postData(
+  Future<bool> postData(
       {required String token,
       required String mobile,
       required String accountNo,
@@ -61,7 +60,7 @@ class ApiProvider extends GetConnect {
       required String? address,
       required String relationshipManager,
       required String otp}) async {
-    OrganizationModel? org;
+    bool isOnboarded = false;
 
     var request = await post(
         '$_baseUrl/current-account/organization/invite/register',
@@ -83,7 +82,8 @@ class ApiProvider extends GetConnect {
         });
 
     if (request.status.isOk) {
-      org = OrganizationModel.fromJson(request.body);
+      isOnboarded = true;
+      
     } else {
       if (kDebugMode) {
         print('error: ${request.body['errorUserMsg']}');
@@ -98,7 +98,7 @@ class ApiProvider extends GetConnect {
       });
     }
 
-    return org;
+    return isOnboarded;
   }
 
   Future<String?> fetchOtp({required String mobileNumber}) async {
