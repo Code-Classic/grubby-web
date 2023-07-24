@@ -32,9 +32,9 @@ const RESOURCES = {
 "icons/Icon-maskable-512.png": "0c43c14b47b61f33391e86f3ad4bfb15",
 "icons/tijoree_logo.png": "c1d78bc73cf56930c564233361fa7e4b",
 "icons/tijoree_logo.svg": "2bcae9743d0f8c8bd6b37b4e45208d7a",
-"index.html": "f892e9c276456e0ebd4a58901b35966a",
-"/": "f892e9c276456e0ebd4a58901b35966a",
-"main.dart.js": "0defbaf4ac6a20d2049cd265d36bcde7",
+"index.html": "5f552014e16e1324751b5e120f08cd66",
+"/": "5f552014e16e1324751b5e120f08cd66",
+"main.dart.js": "481f6edd4d65a65718ec8900df8ddf8a",
 "manifest.json": "bf0bdce29490648a3d1099e24554e5cd",
 "version.json": "2414ce041def1eb75ac9346b52ed1b7b"
 };

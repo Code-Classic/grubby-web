@@ -55,18 +55,26 @@ class Home extends GetResponsiveView<HomeController> {
                                       .titleSmall!
                                       .copyWith(color: AppColorUtils.greyDark),
                                 ),
-                                if (controller.bankingPartner.value ==
-                                    'YES_BANK')
+                                if (controller.bankingPartner.value != null &&
+                                    controller.bankingPartner.value!
+                                        .toLowerCase()
+                                        .contains('yes'))
                                   Image.asset(
                                     PngUtils.yesBankLogo,
                                     width: 100,
                                   ),
-                                if (controller.bankingPartner.value == 'UNITY')
+                                if (controller.bankingPartner.value != null &&
+                                    controller.bankingPartner.value!
+                                        .toLowerCase()
+                                        .contains('unity'))
                                   Image.asset(
                                     PngUtils.unityLogo,
                                     width: 100,
                                   ),
-                                if (controller.bankingPartner.value == 'KOTAK')
+                                if (controller.bankingPartner.value != null &&
+                                    controller.bankingPartner.value!
+                                        .toLowerCase()
+                                        .contains('kotak'))
                                   Image.asset(
                                     PngUtils.kotakLogo,
                                     width: 100,
@@ -311,6 +319,8 @@ class Home extends GetResponsiveView<HomeController> {
                                         children: [
                                           Expanded(
                                             child: Obx(() => FormTextField(
+                                                  isEnabled: !controller
+                                                      .acNoApiValidated.value,
                                                   textFieldKey:
                                                       controller.acNoFieldKey,
                                                   inputTextFormatter: [
@@ -345,9 +355,16 @@ class Home extends GetResponsiveView<HomeController> {
                                               const SizedBox(
                                                 height: 4,
                                               ),
-                                              FilledButton(
+                                              Obx(() => FilledButton(
                                                   onPressed: controller
-                                                      .verifyAccountNumber,
+                                                              .acNoApiValidated
+                                                              .value ||
+                                                          controller
+                                                              .isVerifyButtonLoading
+                                                              .value
+                                                      ? null
+                                                      : controller
+                                                          .verifyAccountNumber,
                                                   style: FilledButton.styleFrom(
                                                       minimumSize: const Size(
                                                           100, 48),
@@ -378,7 +395,7 @@ class Home extends GetResponsiveView<HomeController> {
                                                       );
                                                     }
                                                     return const Text('Verify');
-                                                  })),
+                                                  }))),
                                             ],
                                           )
                                         ],
@@ -523,6 +540,7 @@ class FormTextField extends StatelessWidget {
   final Key? textFieldKey;
   final bool manualValidation;
   final double? height;
+  final bool? isEnabled;
 
   const FormTextField({
     super.key,
@@ -541,6 +559,7 @@ class FormTextField extends StatelessWidget {
     this.textFieldKey,
     this.manualValidation = false,
     this.height,
+    this.isEnabled,
   });
 
   @override
@@ -559,6 +578,7 @@ class FormTextField extends StatelessWidget {
           height: height,
           child: TextFormField(
             key: textFieldKey,
+            enabled: isEnabled,
             textCapitalization: allCaps
                 ? TextCapitalization.characters
                 : TextCapitalization.none,

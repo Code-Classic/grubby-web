@@ -6,11 +6,13 @@ import 'package:get/get.dart';
 import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
   final _baseUrl = 'https://api.tijoree.money:8443';
+
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'staging'
@@ -118,12 +120,40 @@ class ApiProvider extends GetConnect {
   }
 
   Future<bool> verifyAcNumber(
-      {required String accountNumber, required String inviteToken}) async {
-    var request = await post('$_baseUrl/current-account/validate-org',
-        jsonEncode({"accountNo": accountNumber, "inviteToken": inviteToken}),
-        headers: {
-          "content-type": "application/json",
-        });
+      {required String accountNumber,
+      required String inviteToken,
+      required String bankingPartner,
+      required String customerId}) async {
+    var request;
+    if (bankingPartner.toLowerCase().contains('unity')) {
+      request = await post(
+          '$_baseUrl/current-account/unity/validate-org',
+          jsonEncode({
+            "accountNo": accountNumber,
+            "inviteToken": inviteToken,
+            "customerId": customerId
+          }),
+          headers: {
+            "content-type": "application/json",
+          });
+    } else {
+      request = await post('$_baseUrl/current-account/validate-org',
+          jsonEncode({"accountNo": accountNumber, "inviteToken": inviteToken}),
+          headers: {
+            "content-type": "application/json",
+          });
+    }
+    if (request.body != null && request.body['error'] != null) {
+      Get.snackbar(
+          'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
+          backgroundColor: Colors.white,
+          leftBarIndicatorColor: Colors.red,
+          maxWidth: 250);
+      return false;
+    }
+
     return request.body != null && request.body;
   }
 }
+
+//? flutter build web --release; del build/onboard.zip;Compress-Archive build/web/* build/onboard.zip; explorer build

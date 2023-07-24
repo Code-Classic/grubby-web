@@ -170,17 +170,16 @@ class HomeController extends GetxController {
   }
 
   String changeEmailToHint(String email) {
-    int index = email.indexOf('@') -
-        4; // 4 as the number of characters to show before @
-    if (index < 4) {
-      index += 2; // if the email is too short, show 2 characters before @
+    String firstPart = email.split('@').first;
+    String lastPart = email.split('@').last;
+
+    if (firstPart.length > 2) {
+      firstPart = List.filled(firstPart.length - 2, "X").join() +
+          firstPart.substring(firstPart.length - 2);
+    } else {
+      firstPart = List.filled(firstPart.length, "X").join();
     }
-    String dummyChars = '';
-    for (int i = 0; i < index; i++) {
-      dummyChars += 'X';
-    }
-    email = email.replaceRange(0, index, dummyChars);
-    return email;
+    return '$firstPart@$lastPart';
   }
 
   void checkBoxOnChange(bool? value) {
@@ -335,9 +334,7 @@ class HomeController extends GetxController {
     // }
     if (email != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        emailValidated.value = RegExp(
-                r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-            .hasMatch(email);
+        emailValidated.value = email.isEmail;
       });
       return emailValidated.value ? null : 'Invalid Email';
     }
@@ -417,9 +414,7 @@ class HomeController extends GetxController {
   void emailOnChanged(String? email) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       email != null
-          ? emailValidated.value = RegExp(
-                  r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+")
-              .hasMatch(email)
+          ? emailValidated.value = email.isEmail
           : emailValidated.value = false;
     });
   }
@@ -519,13 +514,17 @@ class HomeController extends GetxController {
   }
 
   Future<bool> verifyAcNoApi() async {
-    return await ApiProvider()
-        .verifyAcNumber(accountNumber: acNoCtrl.text, inviteToken: token!);
+    return await ApiProvider().verifyAcNumber(
+      accountNumber: acNoCtrl.text,
+      inviteToken: token!,
+      bankingPartner: bankingPartner.value!,
+      customerId: customerIdCtrl.text.trim(),
+    );
   }
 }
 
-const Map<String, dynamic> bankLogos = {
-  'YES_BANK': PngUtils.yesBankLogo,
-  'UNITY': PngUtils.unityLogo,
-  'KOTAK': PngUtils.kotakLogo,
-};
+// const Map<String, dynamic> bankLogos = {
+//   'YES_BANK': PngUtils.yesBankLogo,
+//   'UNITY': PngUtils.unityLogo,
+//   'KOTAK': PngUtils.kotakLogo,
+// };
