@@ -1,2 +1,5 @@
+<<<<<<< HEAD
+=======
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
+>>>>>>> 0f42c8d0b767e57d579a9c0d2e1c38454b8ba322
 #include "Generated.xcconfig"

@@ -1,6 +1,9 @@
 {
     "cSpell.words": [
         "tijoree"
+<<<<<<< HEAD
+    ]
+=======
     ],
     "workbench.colorCustomizations": {
         "activityBar.activeBackground": "#ff6433",
@@ -22,4 +25,5 @@
         "titleBar.inactiveForeground": "#e7e7e799"
     },
     "peacock.color": "#ff3d00"
+>>>>>>> 0f42c8d0b767e57d579a9c0d2e1c38454b8ba322
 }
