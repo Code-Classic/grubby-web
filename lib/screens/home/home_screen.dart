@@ -345,9 +345,16 @@ class Home extends GetResponsiveView<HomeController> {
                                               const SizedBox(
                                                 height: 4,
                                               ),
-                                              FilledButton(
+                                              Obx(() => FilledButton(
                                                   onPressed: controller
-                                                      .verifyAccountNumber,
+                                                              .acNoApiValidated
+                                                              .value ||
+                                                          controller
+                                                              .isVerifyButtonLoading
+                                                              .value
+                                                      ? null
+                                                      : controller
+                                                          .verifyAccountNumber,
                                                   style: FilledButton.styleFrom(
                                                       minimumSize: const Size(
                                                           100, 48),
@@ -378,7 +385,7 @@ class Home extends GetResponsiveView<HomeController> {
                                                       );
                                                     }
                                                     return const Text('Verify');
-                                                  })),
+                                                  }))),
                                             ],
                                           )
                                         ],
