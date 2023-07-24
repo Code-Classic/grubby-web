@@ -143,7 +143,10 @@ class ApiProvider extends GetConnect {
             "content-type": "application/json",
           });
     }
-    if (request.body != null && request.body['error'] != null) {
+    print('api:: ${request.body is bool}');
+    if(request.body is bool){
+      return request.body;
+    }else if (request.body != null && request.body['error'] != null) {
       Get.snackbar(
           'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
           backgroundColor: Colors.white,

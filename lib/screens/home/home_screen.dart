@@ -62,6 +62,7 @@ class Home extends GetResponsiveView<HomeController> {
                                   Image.asset(
                                     PngUtils.yesBankLogo,
                                     width: 100,
+                                    fit: BoxFit.contain,
                                   ),
                                 if (controller.bankingPartner.value != null &&
                                     controller.bankingPartner.value!
