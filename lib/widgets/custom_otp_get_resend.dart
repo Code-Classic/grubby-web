@@ -21,7 +21,7 @@ class CustomOtpGetResend extends StatefulWidget {
     required this.otpFieldController,
     this.otpBoxFieldWidth = 40,
     this.otpButtonAlignment,
-    this.otpButtonColor,
+    this.otpButtonColor, required this.onCompleted,
   }) : super(key: key);
   final VoidCallback getOtpPressed;
   final VoidCallback resendOTPPressed;
@@ -35,6 +35,7 @@ class CustomOtpGetResend extends StatefulWidget {
   final double? otpBoxFieldWidth;
   final MainAxisAlignment? otpButtonAlignment;
   final Color? otpButtonColor;
+  final VoidCallback onCompleted;
   @override
   State<CustomOtpGetResend> createState() => _CustomOtpGetResendState();
 }
@@ -193,6 +194,9 @@ class _CustomOtpGetResendState extends State<CustomOtpGetResend>
               obscuringWidget: const Center(child: Text("*")),
               blinkWhenObscuring: true,
               animationType: AnimationType.fade,
+              onCompleted: (v) {
+                widget.onCompleted();
+              },
               pinTheme: PinTheme(
                 shape: PinCodeFieldShape.box,
                 errorBorderColor: Colors.black,
@@ -284,6 +288,7 @@ class LightSubText extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
+      textAlign: TextAlign.center,
       style: TextStyle(
           fontSize: 15,
           fontWeight: FontWeight.w400,

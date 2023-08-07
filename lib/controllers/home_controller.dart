@@ -16,6 +16,7 @@ class HomeController extends GetxController {
   TextEditingController acNoCtrl = TextEditingController();
   TextEditingController ifscCtrl = TextEditingController();
   final acNoFieldKey = GlobalKey<FormFieldState>();
+  final customerNumberFieldKey = GlobalKey<FormFieldState>();
   RxBool acNoValidated = false.obs;
   // RxString acNumberApi = 'XXXX'.obs;
   RxString businessName = ''.obs;
@@ -81,6 +82,10 @@ class HomeController extends GetxController {
 
   RxBool isFinalSubmitLoading = false.obs;
   String? ifscApi;
+
+  String? acNotVerifiedReason;
+
+  String? emailApi;
 
   // MaskTextInputFormatter(
   //     mask: '###-####-####-####',
@@ -153,6 +158,7 @@ class HomeController extends GetxController {
       bankingPartner.value = org!.bankingPartner;
 
       relationshipManager = org!.relationshipManager;
+      emailApi = org!.email;
 
       linkExpired.value = org!.status == 'EXPIRED';
 
@@ -189,105 +195,142 @@ class HomeController extends GetxController {
   }
 
   void otpDialog() {
-    Get.defaultDialog(
-        title: AppTexts.confirmSubmission.tr,
-        contentPadding:
-            const EdgeInsets.only(left: 100, right: 100, bottom: 50),
-        titlePadding: const EdgeInsets.only(top: 50),
-        titleStyle: TextStyles.mainTitle,
-        barrierDismissible: false,
-        radius: 50,
-        confirm: Obx(
-          () => FilledButton(
-            onPressed: isOTPEntered.value && !isFinalSubmitLoading.value
-                ? () async {
-                    isFinalSubmitLoading.value = true;
-                    final bool isOnboarded = await ApiProvider().postData(
-                        token: token!,
-                        accountNo: acNoCtrl.text,
-                        customerId: customerIdCtrl.text,
-                        email: emailCtrl.text,
-                        mobile: mobileCtrl.text,
-                        accountName: accountName!,
-                        bankingPartner: bankingPartner.value!,
-                        address: addressApi,
-                        ifscCode: ifscApi!,
-                        relationshipManager: relationshipManager!,
-                        otp: otpFieldController.text);
-                    isFinalSubmitLoading.value = false;
-                    if (kDebugMode) {
-                      print('otp1:: ${isOTPEntered.value}');
+    Get.dialog(
+      
+        Dialog(
+          insetPadding: const EdgeInsets.all(8),
+          child: Container(
+            width: MediaQuery.of(Get.context!).size.width>500? 500 : null,
+            child: Padding(
+              padding: MediaQuery.of(Get.context!).size.width>500?const EdgeInsets.all(16.0):const EdgeInsets.all(16.0),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                        
+                    Text(AppTexts.confirmSubmission.tr, style: TextStyles.mainTitle, textAlign: TextAlign.center,),
+                    const SizedBox(height: 20,),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Obx(
+                          () => CustomOtpGetResend(
+                            otpButtonColor: const Color(0xff7E1DBF),
+                            phoneNumber: mobileCtrl.text,
+                            otpButtonAlignment: MainAxisAlignment.center,
+                            isOtpSent: isOTPSent.value,
+                            isTimerCompleted: isTimerCompleted.value,
+                            otpFieldController: otpFieldController,
+                            startTimer: isOTPSent.value,
+                            otpCode: passwordSetOTP,
+                            getOtpPressed: sendPasswordChangeOtp,
+                            resendOTPPressed: sendPasswordChangeOtp, onCompleted: () async { 
+                              isFinalSubmitLoading.value = true;
+                              final bool isOnboarded = await ApiProvider().postData(
+                                  token: token!,
+                                  accountNo: acNoCtrl.text,
+                                  customerId: customerIdCtrl.text,
+                                  email: emailCtrl.text,
+                                  mobile: mobileCtrl.text,
+                                  accountName: accountName!,
+                                  bankingPartner: bankingPartner.value!,
+                                  address: addressApi,
+                                  ifscCode: ifscApi!,
+                                  relationshipManager: relationshipManager!,
+                                  otp: otpFieldController.text);
+                              isFinalSubmitLoading.value = false;
+                              
+                              if (isOnboarded) {
+                                isOnBoarded.value = isOnboarded;
+                                if(Get.isDialogOpen!=null && Get.isDialogOpen!){
+                                  Get.back();
+                                }
+                              }
+                             },
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                      ],
+                    ),
+                    OverflowBar(
+                      alignment: MainAxisAlignment.center,
+                      children: [
+                        Obx(
+                () => FilledButton(
+                  onPressed: isOTPEntered.value && !isFinalSubmitLoading.value
+                      ? () async {
+                          isFinalSubmitLoading.value = true;
+                          final bool isOnboarded = await ApiProvider().postData(
+                              token: token!,
+                              accountNo: acNoCtrl.text,
+                              customerId: customerIdCtrl.text,
+                              email: emailCtrl.text,
+                              mobile: mobileCtrl.text,
+                              accountName: accountName!,
+                              bankingPartner: bankingPartner.value!,
+                              address: addressApi,
+                              ifscCode: ifscApi!,
+                              relationshipManager: relationshipManager!,
+                              otp: otpFieldController.text);
+                          isFinalSubmitLoading.value = false;
+                          if (kDebugMode) {
+                            print('otp1:: ${isOTPEntered.value}');
+                          }
+                          if (isOnboarded) {
+                            isOnBoarded.value = isOnboarded;
+                            Get.back();
+                            if (kDebugMode) {
+                              print('otp2:: ${isOTPEntered.value}');
+                            }
+                          }
+                          if (kDebugMode) {
+                            print('otp3:: ${isOTPEntered.value}');
+                          }
+                          //
+                        }
+                      : null,
+                  style: FilledButton.styleFrom(
+                      padding:
+                          const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5))),
+                  child: Obx(() {
+                    if (isFinalSubmitLoading.value) {
+                      return const SizedBox(
+                        height: 20,
+                        width: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(ColorUtils.whiteColor),
+                        ),
+                      );
                     }
-                    if (isOnboarded) {
-                      isOnBoarded.value = isOnboarded;
-                      Get.back();
-                      if (kDebugMode) {
-                        print('otp2:: ${isOTPEntered.value}');
-                      }
-                    }
-                    if (kDebugMode) {
-                      print('otp3:: ${isOTPEntered.value}');
-                    }
-                    //
-                  }
-                : null,
-            style: FilledButton.styleFrom(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 10, horizontal: 50),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5))),
-            child: Obx(() {
-              if (isFinalSubmitLoading.value) {
-                return const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor:
-                        AlwaysStoppedAnimation<Color>(ColorUtils.whiteColor),
-                  ),
-                );
-              }
-              return Text(AppTexts.submit.tr);
-            }),
-          ),
-        ),
-        cancel: OutlinedButton(
-          onPressed: Get.back,
-          style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 50),
-              side: const BorderSide(color: ColorUtils.primaryComponentColor),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5))),
-          child: Text(AppTexts.cancel.tr),
-        ),
-        content: SingleChildScrollView(
-          primary: true,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(
-                height: 15,
-              ),
-              Obx(
-                () => CustomOtpGetResend(
-                  otpButtonColor: const Color(0xff7E1DBF),
-                  phoneNumber: mobileCtrl.text,
-                  otpButtonAlignment: MainAxisAlignment.center,
-                  isOtpSent: isOTPSent.value,
-                  isTimerCompleted: isTimerCompleted.value,
-                  otpFieldController: otpFieldController,
-                  startTimer: isOTPSent.value,
-                  otpCode: passwordSetOTP,
-                  getOtpPressed: sendPasswordChangeOtp,
-                  resendOTPPressed: sendPasswordChangeOtp,
+                    return Text(AppTexts.submit.tr);
+                  }),
                 ),
+                      ),
+                      SizedBox(width: 20,),
+                      OutlinedButton(
+                onPressed: Get.back,
+                style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 50),
+                    side: const BorderSide(color: ColorUtils.primaryComponentColor),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(5))),
+                child: Text(AppTexts.cancel.tr),
+                      )
+                      ],
+                    )
+                        
+                ]),
               ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+            ),
           ),
+
         ));
   }
 
@@ -336,8 +379,17 @@ class HomeController extends GetxController {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         emailValidated.value = email.isEmail;
       });
+      
+      if(email != emailApi) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+        emailValidated.value = false;
+      });
+      return AppTexts.emailMismatch;
+      }
+      
       return emailValidated.value ? null : 'Invalid Email';
     }
+
     return null;
   }
 
@@ -380,7 +432,9 @@ class HomeController extends GetxController {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         acNoValidated.value = false;
       });
-      return AppTexts.invalidAccountNumber;
+      return 
+      Get.find<HomeController>().acNotVerifiedReason ??
+      AppTexts.contactTijoreeForSolution;
     } else {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         acNoValidated.value = false;
@@ -414,7 +468,7 @@ class HomeController extends GetxController {
   void emailOnChanged(String? email) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       email != null
-          ? emailValidated.value = email.isEmail
+          ? emailValidated.value = email.isEmail && email == emailApi
           : emailValidated.value = false;
     });
   }
@@ -507,8 +561,9 @@ class HomeController extends GetxController {
 
   Future<void> verifyAccountNumber() async {
     isVerifyButtonLoading.value = true;
-    acNoApiValidated.value = await verifyAcNoApi();
-    acNoFieldKey.currentState!.validate();
+    if(customerNumberFieldKey.currentState!.validate())
+    {acNoApiValidated.value = await verifyAcNoApi();
+    acNoFieldKey.currentState!.validate();}
 
     isVerifyButtonLoading.value = false;
   }

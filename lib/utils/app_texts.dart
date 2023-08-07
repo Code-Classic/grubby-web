@@ -63,9 +63,11 @@ class AppTexts extends Translations {
 
   static const invalidMobileNumber = 'Invalid mobile number';
   static const invalidEmail = 'Invalid email';
+  static const emailMismatch = 'Email does not match';
   static const invalidCustomerId = 'Invalid customer Id';
   static const invalidName = 'Invalid name';
   static const invalidAccountNumber = 'Invalid account number';
+  static const contactTijoreeForSolution = 'Server Issue. Please contact Tijoree for assistance.';
   static const invalidIfscCode = 'Please Enter IFSC code';
 
   static const areYouSureInfoProvidedIsCorrect =

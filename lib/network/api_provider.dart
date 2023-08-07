@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tijoree_current_onboard/controllers/home_controller.dart';
 import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
 import 'package:http/http.dart' as http;
@@ -11,10 +12,10 @@ import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://apistage.tijoree.money:8443';
+  final _baseUrl = 'https://api.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
-  //     : buildVariant.toLowerCase() == 'staging'
+  //     : buildVariant.toLowerCase() == 'stage'
   //         ? 'https://apistage.tijoree.money:8443'
   //         : 'https://api.tijoree.money:8443';
   // final _baseUrl = 'https://api.tijoree.money:8443';
@@ -124,10 +125,15 @@ class ApiProvider extends GetConnect {
       required String inviteToken,
       required String bankingPartner,
       required String customerId}) async {
-    var request;
-    if (bankingPartner.toLowerCase().contains('unity')) {
-      request = await post(
-          '$_baseUrl/current-account/unity/validate-org',
+    
+    String endPoint = '/current-account/validate-org';
+    
+    if(bankingPartner.toLowerCase().contains('unity')){
+      endPoint = '/current-account/unity/validate-org';
+    }
+    
+    final request = await post(
+          '$_baseUrl$endPoint',
           jsonEncode({
             "accountNo": accountNumber,
             "inviteToken": inviteToken,
@@ -136,14 +142,9 @@ class ApiProvider extends GetConnect {
           headers: {
             "content-type": "application/json",
           });
-    } else {
-      request = await post('$_baseUrl/current-account/validate-org',
-          jsonEncode({"accountNo": accountNumber, "inviteToken": inviteToken}),
-          headers: {
-            "content-type": "application/json",
-          });
-    }
-    if(request.body is bool){
+
+    if(request.body != null && request.body is bool){
+      Get.find<HomeController>().acNotVerifiedReason = null;
       return request.body;
     }else if (request.body != null && request.body['error'] != null) {
       Get.snackbar(
@@ -151,6 +152,7 @@ class ApiProvider extends GetConnect {
           backgroundColor: Colors.white,
           leftBarIndicatorColor: Colors.red,
           maxWidth: 250);
+      Get.find<HomeController>().acNotVerifiedReason = request.body['errorUserMsg'];
       return false;
     }
 

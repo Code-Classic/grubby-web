@@ -287,6 +287,7 @@ class Home extends GetResponsiveView<HomeController> {
                                       Obx(() => FormTextField(
                                             // maskFormatter:
                                             //     accountNumberMaskFormatter,
+                                            textFieldKey: controller.customerNumberFieldKey,
                                             inputTextFormatter: [
                                               controller.customerIdMask
                                             ],
