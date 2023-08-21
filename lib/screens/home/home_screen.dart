@@ -599,6 +599,7 @@ class FormTextField extends StatelessWidget {
                 suffixIcon: isValidated ? const Icon(Icons.done) : null,
                 suffixIconColor: isValidated ? Colors.green : null,
                 isDense: true,
+                errorMaxLines: 2,
                 prefixIcon: prefixText != null
                     ? Padding(
                         padding: const EdgeInsets.only(left: 10),

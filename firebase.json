@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "stage-current-register",
+    "site": "dev-current-register",
     "public": "build/web",
     "ignore": [
       "firebase.json",

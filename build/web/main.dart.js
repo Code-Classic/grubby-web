@@ -83163,7 +83163,7 @@ Vv(a){var s=0,r=A.V(t.eH),q,p=this,o,n,m,l
 var $async$v4=A.W(function(b,c){if(b===1)return A.S(c,r)
 while(true)switch(s){case 0:m=t.N
 s=3
-return A.a0(p.zD("https://api.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aT.ty(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v4)
+return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aT.ty(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v4)
 case 3:l=c
 m=l.c
 if(new A.u3(m).xw(200,299)){m=l.r
@@ -83181,7 +83181,7 @@ while(true)switch(s){case 0:n=c==null?"":c
 m=t.N
 l=t.z
 s=3
-return A.a0(p.zD("https://api.tijoree.money:8443/current-account/organization/invite/register",B.aT.ty(A.aL(["customerId",e,"accountNo",b,"email",f,"mobileNumber",h,"inviteToken",a0,"accountName",a,"ifscCode",g,"address",n,"otp",i,"relationshipManager",j,"bankingPartner",d],m,m),null),A.aL(["content-type","application/json"],m,m),l),$async$uB)
+return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/organization/invite/register",B.aT.ty(A.aL(["customerId",e,"accountNo",b,"email",f,"mobileNumber",h,"inviteToken",a0,"accountName",a,"ifscCode",g,"address",n,"otp",i,"relationshipManager",j,"bankingPartner",d],m,m),null),A.aL(["content-type","application/json"],m,m),l),$async$uB)
 case 3:k=a2
 if(new A.u3(k.c).xw(200,299))o=!0
 else{A.a7B($.bf(),!0,!1,null,null)
@@ -83196,7 +83196,7 @@ ah9(a){var s=0,r=A.V(t.T),q,p=this,o,n,m
 var $async$yo=A.W(function(b,c){if(b===1)return A.S(c,r)
 while(true)switch(s){case 0:n=t.N
 s=3
-return A.a0(p.zD("https://api.tijoree.money:8443/current-account/send-onboarding-otp",B.aT.ty(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$yo)
+return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/send-onboarding-otp",B.aT.ty(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$yo)
 case 3:m=c
 n=m.c
 o=new A.u3(n).xw(200,299)?m.r:null
@@ -83212,7 +83212,7 @@ var $async$A9=A.W(function(e,f){if(e===1)return A.S(f,r)
 while(true)switch(s){case 0:l=B.c.A(b.toLowerCase(),"unity")?"/current-account/unity/validate-org":"/current-account/validate-org"
 k=t.N
 s=3
-return A.a0(p.zD("https://api.tijoree.money:8443"+l,B.aT.ty(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$A9)
+return A.a0(p.zD("https://apidev.tijoree.money:8443"+l,B.aT.ty(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$A9)
 case 3:k=f.r
 o=k!=null
 if(o&&A.iB(k)){$.bf()
