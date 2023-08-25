@@ -12,7 +12,7 @@ import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://apidev.tijoree.money:8443';
+  final _baseUrl = 'https://api.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'

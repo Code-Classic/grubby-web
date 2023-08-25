@@ -52373,39 +52373,41 @@ A.apb.prototype={
 $0(){},
 $S:0}
 A.zx.prototype={
-Fe(a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4){var s=this,r=c7==null?s.z:c7,q=c6==null?s.as:c6,p=b5==null?s.at:b5,o=b9==null?s.ch:b9,n=b8==null?s.CW:b8,m=d0==null?s.cx:d0,l=a5==null?s.cy:a5,k=d2==null?s.fy:d2,j=a6==null?s.p2:a6,i=a8==null?s.p1:a8,h=a7==null?s.p3:a7,g=b7==null?s.p4:b7,f=b6==null?s.R8:b6,e=c2==null?s.to:c2,d=a9==null?s.x2:a9,c=b1==null?s.xr:b1,b=a3==null?s.y1:a3,a=b0==null?s.y2:b0,a0=d3==null?s.b8:d3,a1=a2==null?s.bd:a2
-return A.axb(a1,b,s.am,l,j,h,i,d,a,c,s.ry,s.ay,s.ax,p,f,g,n,o,s.f,s.RG,e,s.x1,s.x,s.w,s.r,q,r,s.y,s.Q,s.rx,s.a,s.b,c9===!0,m,s.c,s.e,s.d,s.fr,s.dx,s.go,s.dy,k,s.fx,a0,s.k1,s.id,s.k4,s.ok,s.k3,s.k2)},
+Fe(a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2,d3,d4,d5){var s=this,r=c8==null?s.z:c8,q=c7==null?s.as:c7,p=b6==null?s.at:b6,o=b4==null?s.ay:b4,n=c0==null?s.ch:c0,m=b9==null?s.CW:b9,l=d1==null?s.cx:d1,k=a6==null?s.cy:a6,j=d3==null?s.fy:d3,i=a7==null?s.p2:a7,h=a9==null?s.p1:a9,g=a8==null?s.p3:a8,f=b8==null?s.p4:b8,e=b7==null?s.R8:b7,d=c3==null?s.to:c3,c=b0==null?s.x2:b0,b=b2==null?s.xr:b2,a=a4==null?s.y1:a4,a0=b1==null?s.y2:b1,a1=d4==null?s.b8:d4,a2=a3==null?s.bd:a3
+return A.axb(a2,a,s.am,k,i,g,h,c,a0,b,s.ry,o,s.ax,p,e,f,m,n,s.f,s.RG,d,s.x1,s.x,s.w,s.r,q,r,s.y,s.Q,s.rx,s.a,s.b,d0===!0,l,s.c,s.e,s.d,s.fr,s.dx,s.go,s.dy,j,s.fx,a1,s.k1,s.id,s.k4,s.ok,s.k3,s.k2)},
 afi(a){return this.Fe(null,null,null,null,null,null,null,null,null,null,null,null,null,a,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)},
 afs(a,b){return this.Fe(null,null,null,null,null,null,null,null,a,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,b,null,null,null,null,null,null,null,null)},
 afy(a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,a0,a1,a2,a3,a4,a5,a6,a7){return this.Fe(a,b,c,d,null,e,null,f,null,g,h,i,j,null,k,l,m,n,o,p,q,r,s,a0,null,a1,a2,a3,a4,a5,a6,null,a7)},
-EP(a){var s,r,q,p,o,n,m,l,k,j,i=this,h=null,g=i.z
-if(g==null)g=h
-s=i.ch
-if(s==null)s=B.pk
-r=i.CW
-if(r==null)r=B.eF
-q=i.cy
-if(q==null)q=h
-p=i.fy
-if(p==null)p=h
-o=i.p3
-if(o==null)o=h
-n=i.R8
-if(n==null)n=h
-m=i.to
-if(m==null)m=h
-l=i.x2
-if(l==null)l=h
-k=i.xr
-if(k==null)k=h
-j=i.y1
-if(j==null)j=h
-return i.afy(i.bd===!0,j,h,q,o,l,k,h,h,h,n,i.p4===!0,r,s,h,h,m,h,h,h,g,h,!1,i.cx===!0,h,p,h)},
+EP(a){var s,r,q,p,o,n,m,l,k,j,i,h=this,g=null,f=h.z
+if(f==null)f=g
+s=h.ay
+if(s==null)s=g
+r=h.ch
+if(r==null)r=B.pk
+q=h.CW
+if(q==null)q=B.eF
+p=h.cy
+if(p==null)p=g
+o=h.fy
+if(o==null)o=g
+n=h.p3
+if(n==null)n=g
+m=h.R8
+if(m==null)m=g
+l=h.to
+if(l==null)l=g
+k=h.x2
+if(k==null)k=g
+j=h.xr
+if(j==null)j=g
+i=h.y1
+if(i==null)i=g
+return h.afy(h.bd===!0,i,g,p,n,k,j,g,s,g,m,h.p4===!0,q,r,g,g,l,g,g,g,f,g,!1,h.cx===!0,g,o,g)},
 j(a,b){var s=this
 if(b==null)return!1
 if(s===b)return!0
 if(J.Z(b)!==A.F(s))return!1
-return b instanceof A.zx&&b.y==s.y&&J.e(b.z,s.z)&&b.as==s.as&&b.at==s.at&&b.ch==s.ch&&J.e(b.CW,s.CW)&&b.cx==s.cx&&J.e(b.cy,s.cy)&&J.e(b.dx,s.dx)&&J.e(b.fy,s.fy)&&J.e(b.id,s.id)&&J.e(b.k4,s.k4)&&J.e(b.p2,s.p2)&&b.p1==s.p1&&J.e(b.p3,s.p3)&&b.p4==s.p4&&J.e(b.R8,s.R8)&&J.e(b.to,s.to)&&b.x2==s.x2&&J.e(b.xr,s.xr)&&J.e(b.y1,s.y1)&&b.y2===s.y2&&b.b8==s.b8&&b.bd==s.bd&&!0},
+return b instanceof A.zx&&b.y==s.y&&J.e(b.z,s.z)&&b.as==s.as&&b.at==s.at&&b.ay==s.ay&&b.ch==s.ch&&J.e(b.CW,s.CW)&&b.cx==s.cx&&J.e(b.cy,s.cy)&&J.e(b.dx,s.dx)&&J.e(b.fy,s.fy)&&J.e(b.id,s.id)&&J.e(b.k4,s.k4)&&J.e(b.p2,s.p2)&&b.p1==s.p1&&J.e(b.p3,s.p3)&&b.p4==s.p4&&J.e(b.R8,s.R8)&&J.e(b.to,s.to)&&b.x2==s.x2&&J.e(b.xr,s.xr)&&J.e(b.y1,s.y1)&&b.y2===s.y2&&b.b8==s.b8&&b.bd==s.bd&&!0},
 gq(a){var s=this
 return A.bv([s.a,s.b,s.c,s.d,s.f,s.e,s.r,s.w,s.x,s.y,s.z,s.Q,s.as,s.at,s.ax,s.ay,s.ch,s.CW,s.cx,s.cy,!1,s.p4,s.R8,s.RG,s.rx,s.dx,s.go,s.fr,s.fx,s.fy,s.dy,s.id,s.k4,s.k1,s.k2,s.k3,s.ok,s.p2,s.p1,s.p3,s.ry,s.to,s.x1,s.x2,s.xr,s.y1,s.y2,s.b8,s.bd,s.am])},
 k(a){var s=this,r=A.a([],t.s),q=s.y
@@ -52414,6 +52416,8 @@ q=s.as
 if(q!=null)r.push('hintMaxLines: "'+A.h(q)+'"')
 q=s.at
 if(q!=null)r.push('errorText: "'+q+'"')
+q=s.ay
+if(q!=null)r.push('errorMaxLines: "'+A.h(q)+'"')
 q=s.ch
 if(q!=null)r.push("floatingLabelBehavior: "+q.k(0))
 q=s.CW
@@ -83163,7 +83167,7 @@ Vv(a){var s=0,r=A.V(t.eH),q,p=this,o,n,m,l
 var $async$v4=A.W(function(b,c){if(b===1)return A.S(c,r)
 while(true)switch(s){case 0:m=t.N
 s=3
-return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aT.ty(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v4)
+return A.a0(p.zD("https://api.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aT.ty(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v4)
 case 3:l=c
 m=l.c
 if(new A.u3(m).xw(200,299)){m=l.r
@@ -83181,7 +83185,7 @@ while(true)switch(s){case 0:n=c==null?"":c
 m=t.N
 l=t.z
 s=3
-return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/organization/invite/register",B.aT.ty(A.aL(["customerId",e,"accountNo",b,"email",f,"mobileNumber",h,"inviteToken",a0,"accountName",a,"ifscCode",g,"address",n,"otp",i,"relationshipManager",j,"bankingPartner",d],m,m),null),A.aL(["content-type","application/json"],m,m),l),$async$uB)
+return A.a0(p.zD("https://api.tijoree.money:8443/current-account/organization/invite/register",B.aT.ty(A.aL(["customerId",e,"accountNo",b,"email",f,"mobileNumber",h,"inviteToken",a0,"accountName",a,"ifscCode",g,"address",n,"otp",i,"relationshipManager",j,"bankingPartner",d],m,m),null),A.aL(["content-type","application/json"],m,m),l),$async$uB)
 case 3:k=a2
 if(new A.u3(k.c).xw(200,299))o=!0
 else{A.a7B($.bf(),!0,!1,null,null)
@@ -83196,7 +83200,7 @@ ah9(a){var s=0,r=A.V(t.T),q,p=this,o,n,m
 var $async$yo=A.W(function(b,c){if(b===1)return A.S(c,r)
 while(true)switch(s){case 0:n=t.N
 s=3
-return A.a0(p.zD("https://apidev.tijoree.money:8443/current-account/send-onboarding-otp",B.aT.ty(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$yo)
+return A.a0(p.zD("https://api.tijoree.money:8443/current-account/send-onboarding-otp",B.aT.ty(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$yo)
 case 3:m=c
 n=m.c
 o=new A.u3(n).xw(200,299)?m.r:null
@@ -83212,7 +83216,7 @@ var $async$A9=A.W(function(e,f){if(e===1)return A.S(f,r)
 while(true)switch(s){case 0:l=B.c.A(b.toLowerCase(),"unity")?"/current-account/unity/validate-org":"/current-account/validate-org"
 k=t.N
 s=3
-return A.a0(p.zD("https://apidev.tijoree.money:8443"+l,B.aT.ty(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$A9)
+return A.a0(p.zD("https://api.tijoree.money:8443"+l,B.aT.ty(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$A9)
 case 3:k=f.r
 o=k!=null
 if(o&&A.iB(k)){$.bf()
@@ -83472,7 +83476,7 @@ $S:47}
 A.tU.prototype={
 M(a){var s=this,r=null,q=A.bJ(s.c,r,r,r,r,B.zg,r,r),p=s.ay?B.nv:B.nw,o=s.w,n=o?B.HM:r,m=o?B.je:r,l=o?new A.fF(4,A.ez(5),B.hB):new A.fF(4,A.ez(5),B.nE),k=o?new A.fF(4,A.ez(5),B.hB):r
 o=o?new A.fF(4,A.ez(5),B.hB):new A.fF(4,A.ez(5),B.nE)
-return A.ej(A.a([q,B.Q4,A.dU(A.aDx(!0,s.z,!1,p,s.e,2,A.axb(r,o,r,r,r,r,r,r,!0,l,r,r,r,r,r,r,r,r,r,r,k,r,r,r,r,r,B.Sh,s.d,r,r,r,r,!1,!0,r,r,r,r,r,r,r,B.zi,r,r,r,n,m,r,r,r),r,s.CW,r,s.x,s.ax,r,s.y,s.as,s.r,r,r,!1,B.p3,r,B.zi,B.z8,r,s.f),r,r),B.yG],t.p),B.dw,B.a9,B.aV)}}
+return A.ej(A.a([q,B.Q4,A.dU(A.aDx(!0,s.z,!1,p,s.e,2,A.axb(r,o,r,r,r,r,r,r,!0,l,r,2,r,r,r,r,r,r,r,r,k,r,r,r,r,r,B.Sh,s.d,r,r,r,r,!1,!0,r,r,r,r,r,r,r,B.zi,r,r,r,n,m,r,r,r),r,s.CW,r,s.x,s.ax,r,s.y,s.as,s.r,r,r,!1,B.p3,r,B.zi,B.z8,r,s.f),r,r),B.yG],t.p),B.dw,B.a9,B.aV)}}
 A.tk.prototype={
 ut(){var s=this
 s.XE()
