@@ -7,12 +7,13 @@ import 'package:tijoree_current_onboard/controllers/home_controller.dart';
 import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
 import 'package:http/http.dart' as http;
+import 'package:tijoree_current_onboard/utils/encryption_helper.dart';
 import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://api.tijoree.money:8443';
+  final _baseUrl = 'https://apistage.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'
@@ -74,7 +75,7 @@ class ApiProvider extends GetConnect {
           "accountName": accountName,
           "ifscCode": ifscCode,
           "address": address ?? "",
-          "otp": otp,
+          "otp": await EncryptionHelper.encryptText(otp) ,
           "relationshipManager": relationshipManager,
           "bankingPartner": bankingPartner
         }), //"r4v44OfE"

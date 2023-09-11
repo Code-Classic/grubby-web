@@ -6,6 +6,7 @@ import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:tijoree_current_onboard/network/api_provider.dart';
 import 'package:tijoree_current_onboard/utils/app_texts.dart';
 import 'package:tijoree_current_onboard/utils/color_utils.dart';
+import 'package:tijoree_current_onboard/utils/encryption_helper.dart';
 import 'package:tijoree_current_onboard/utils/png_utils.dart';
 import 'package:tijoree_current_onboard/utils/text_styles.dart';
 import 'package:tijoree_current_onboard/widgets/custom_otp_get_resend.dart';
@@ -190,8 +191,9 @@ class HomeController extends GetxController {
 
   void checkBoxOnChange(bool? value) {
     checkBoxValue.value = value!;
-    isSubmitButtonEnabled.value =
-        formKey.currentState!.validate() && checkBoxValue.value;
+    //! removed checkbox validation
+    // isSubmitButtonEnabled.value =
+    //     formKey.currentState!.validate() && checkBoxValue.value;
   }
 
   void otpDialog() {

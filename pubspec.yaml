@@ -2,16 +2,21 @@ name: tijoree_current_onboard
 description: A new Flutter project.
 
 publish_to: 'none'
-
-version: 1.0.0+1
+#? build_number = (major * 10000) + (minor * 100) + patch
+# example: major.minor.patch+build_number
+# example: 5.2.3+50203
+# example: 2.1.0+200
+version: 1.0.0+10000
 
 environment:
   sdk: '>=2.19.4 <3.0.0'
 
 dependencies:
   connectivity_plus: ^3.0.4
+  cryptography: ^2.5.0
   cupertino_icons: ^1.0.2
   dio: ^5.0.3
+  encrypt: ^5.0.1
   firebase_core: ^2.8.0
   flutter:
     sdk: flutter
@@ -19,7 +24,6 @@ dependencies:
   flutter_svg: ^2.0.3
   get: ^4.6.5
   http: ^0.13.5
-  # internet_connection_checker_plus: ^1.0.1  
   intl: ^0.18.0
   jwt_decoder: ^2.0.1
   mask_text_input_formatter: ^2.4.0
