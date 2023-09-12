@@ -75,7 +75,7 @@ class ApiProvider extends GetConnect {
           "accountName": accountName,
           "ifscCode": ifscCode,
           "address": address ?? "",
-          "otp": await EncryptionHelper.encryptText(otp) ,
+          "otp": await EncryptionHelper.encryptOTP(otp) ,
           "relationshipManager": relationshipManager,
           "bankingPartner": bankingPartner
         }), //"r4v44OfE"
