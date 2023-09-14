@@ -83607,7 +83607,7 @@ VI(a){var s=0,r=A.U(t.eH),q,p=this,o,n,m,l
 var $async$v9=A.V(function(b,c){if(b===1)return A.R(c,r)
 while(true)switch(s){case 0:m=t.N
 s=3
-return A.Y(p.zH("https://apistage.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aU.tE(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v9)
+return A.Y(p.zH("https://api.tijoree.money:8443/current-account/organization/invite/fetch-invite",B.aU.tE(A.aL(["inviteToken",a],m,m),null),A.aL(["content-type","application/json"],m,m),t.z),$async$v9)
 case 3:l=c
 m=l.c
 if(new A.u8(m).xB(200,299)){m=l.r
@@ -83624,7 +83624,7 @@ var $async$qb=A.V(function(b5,b6){if(b5===1)return A.R(b6,r)
 while(true)switch(s){case 0:n=a6==null?"":a6
 m=t.N
 l=t.z
-j="https://apistage.tijoree.money:8443/current-account/organization/invite/register"
+j="https://api.tijoree.money:8443/current-account/organization/invite/register"
 i=B.aU
 h=A
 g=a8
@@ -83656,7 +83656,7 @@ ahs(a){var s=0,r=A.U(t.T),q,p=this,o,n,m
 var $async$ys=A.V(function(b,c){if(b===1)return A.R(c,r)
 while(true)switch(s){case 0:n=t.N
 s=3
-return A.Y(p.zH("https://apistage.tijoree.money:8443/current-account/send-onboarding-otp",B.aU.tE(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$ys)
+return A.Y(p.zH("https://api.tijoree.money:8443/current-account/send-onboarding-otp",B.aU.tE(A.aL(["mobileNumber",a],n,n),null),A.aL(["content-type","application/json"],n,n),t.z),$async$ys)
 case 3:m=c
 n=m.c
 o=new A.u8(n).xB(200,299)?m.r:null
@@ -83672,7 +83672,7 @@ var $async$Ad=A.V(function(e,f){if(e===1)return A.R(f,r)
 while(true)switch(s){case 0:l=B.c.A(b.toLowerCase(),"unity")?"/current-account/unity/validate-org":"/current-account/validate-org"
 k=t.N
 s=3
-return A.Y(p.zH("https://apistage.tijoree.money:8443"+l,B.aU.tE(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$Ad)
+return A.Y(p.zH("https://api.tijoree.money:8443"+l,B.aU.tE(A.aL(["accountNo",a,"inviteToken",d,"customerId",c],k,k),null),A.aL(["content-type","application/json"],k,k),t.z),$async$Ad)
 case 3:k=f.r
 o=k!=null
 if(o&&A.iD(k)){$.bf()
