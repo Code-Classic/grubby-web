@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -13,7 +14,23 @@ import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
 class ApiProvider extends GetConnect {
-  final _baseUrl = 'https://apistage.tijoree.money:8443';
+  @override
+  GetHttpClient get httpClient => GetHttpClient(
+    allowAutoSignedCert: super.allowAutoSignedCert,
+    baseUrl: _baseUrl,
+    findProxy: super.findProxy,
+    followRedirects: super.followRedirects,
+    maxAuthRetries: super.maxAuthRetries,
+    maxRedirects: super.maxRedirects,
+    sendUserAgent: super.sendUserAgent,
+    timeout: const Duration(seconds: 30),
+    userAgent: super.userAgent,
+    trustedCertificates: super.trustedCertificates,
+    withCredentials: super.withCredentials,
+  );
+  
+  
+  final _baseUrl = 'https://apipreprod.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'
