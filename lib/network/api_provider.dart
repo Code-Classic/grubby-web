@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -7,9 +6,7 @@ import 'package:get/get.dart';
 import 'package:tijoree_current_onboard/controllers/home_controller.dart';
 import 'package:tijoree_current_onboard/models/organisation_model.dart';
 
-import 'package:http/http.dart' as http;
 import 'package:tijoree_current_onboard/utils/encryption_helper.dart';
-import 'package:tijoree_current_onboard/utils/helper_functions.dart';
 
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
@@ -43,7 +40,7 @@ class ApiProvider extends GetConnect {
     OrganizationModel? org;
 
     var request = await post(
-        '$_baseUrl/current-account/organization/invite/fetch-invite',
+        '/current-account/organization/invite/fetch-invite',
         jsonEncode({"inviteToken": token}), //"r4v44OfE"
         headers: {
           "content-type": "application/json",
@@ -82,7 +79,7 @@ class ApiProvider extends GetConnect {
     bool isOnboarded = false;
 
     var request = await post(
-        '$_baseUrl/current-account/organization/invite/register',
+        '/current-account/organization/invite/register',
         jsonEncode({
           "customerId": customerId,
           "accountNo": accountNo,
@@ -121,7 +118,7 @@ class ApiProvider extends GetConnect {
   }
 
   Future<String?> fetchOtp({required String mobileNumber}) async {
-    var request = await post('$_baseUrl/current-account/send-onboarding-otp',
+    var request = await post('/current-account/send-onboarding-otp',
         jsonEncode({"mobileNumber": mobileNumber}), //"r4v44OfE"
         headers: {
           "content-type": "application/json",
@@ -151,7 +148,7 @@ class ApiProvider extends GetConnect {
     }
     
     final request = await post(
-          '$_baseUrl$endPoint',
+          endPoint,
           jsonEncode({
             "accountNo": accountNumber,
             "inviteToken": inviteToken,
