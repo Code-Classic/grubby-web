@@ -30,7 +30,7 @@ class ApiProvider extends GetConnect {
   );
   
   
-  final _baseUrl = 'https://apipreprod.tijoree.money:8443';
+  final _baseUrl = 'https://api.tijoree.money:8443';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'
