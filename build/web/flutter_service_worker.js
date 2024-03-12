@@ -3,10 +3,10 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"version.json": "ae73ebb1405ff0dbf36f4bf4d2eec502",
-"index.html": "65e6b23edfe48d543f9354642ca2081b",
-"/": "65e6b23edfe48d543f9354642ca2081b",
-"main.dart.js": "fd7bdfb7d899a5ad2af3efe9aad40dbf",
+const RESOURCES = {"version.json": "722f3c4b5ee45abe5ee4b7327e716ac7",
+"index.html": "dbd0d077dccc3e5961c930f69b000bf6",
+"/": "dbd0d077dccc3e5961c930f69b000bf6",
+"main.dart.js": "29424ba185a76f0484059e5aca5b5610",
 "flutter.js": "7d69e653079438abfbb24b82a655b0a4",
 "favicon.png": "a78d7ff958fa048260e55e555f26559e",
 "icons/Icon-192.png": "c4c96531315f4586df8ac5b0c57fa779",
@@ -37,13 +37,13 @@ const RESOURCES = {"version.json": "ae73ebb1405ff0dbf36f4bf4d2eec502",
 "assets/assets/fonts/CircularStd-Medium.otf": "4fcdd97fadc3a1d9887f816f2aa67f1d",
 "assets/assets/fonts/CircularStd-Light.otf": "0d87e6913e64a11189278400b4e0ed46",
 "canvaskit/skwasm.js": "87063acf45c5e1ab9565dcf06b0c18b8",
-"canvaskit/skwasm.wasm": "4124c42a73efa7eb886d3400a1ed7a06",
+"canvaskit/skwasm.wasm": "2fc47c0a0c3c7af8542b601634fe9674",
 "canvaskit/chromium/canvaskit.js": "0ae8bbcc58155679458a0f7a00f66873",
-"canvaskit/chromium/canvaskit.wasm": "f87e541501c96012c252942b6b75d1ea",
+"canvaskit/chromium/canvaskit.wasm": "143af6ff368f9cd21c863bfa4274c406",
 "canvaskit/canvaskit.js": "eb8797020acdbdf96a12fb0405582c1b",
 "canvaskit/profiling/canvaskit.js": "c21852696bc1cc82e8894d851c01921a",
 "canvaskit/profiling/canvaskit.wasm": "371bc4e204443b0d5e774d64a046eb99",
-"canvaskit/canvaskit.wasm": "64edb91684bdb3b879812ba2e48dd487",
+"canvaskit/canvaskit.wasm": "73584c1a3367e3eaf757647a8f5c5989",
 "canvaskit/skwasm.worker.js": "bfb704a6c714a75da9ef320991e88b03"};
 // The application shell files that are downloaded before a service worker can
 // start.
