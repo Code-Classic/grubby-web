@@ -1,15 +1,15 @@
 name: tijoree_current_onboard
 description: A new Flutter project.
 
-publish_to: 'none'
+publish_to: "none"
 #? build_number = (major * 10000) + (minor * 100) + patch
 # example: major.minor.patch+build_number
 # example: 5.2.3+50203
 # example: 2.1.0+200
-version: 1.1.3+10103
+version: 1.1.4+10104
 
 environment:
-  sdk: '>=2.19.4 <3.0.0'
+  sdk: ">=2.19.4 <3.0.0"
 
 dependencies:
   connectivity_plus: ^3.0.4
@@ -37,7 +37,6 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
-
   uses-material-design: true
 
   assets:

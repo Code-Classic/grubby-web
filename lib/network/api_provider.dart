@@ -13,21 +13,20 @@ const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 class ApiProvider extends GetConnect {
   @override
   GetHttpClient get httpClient => GetHttpClient(
-    allowAutoSignedCert: super.allowAutoSignedCert,
-    baseUrl: _baseUrl,
-    findProxy: super.findProxy,
-    followRedirects: super.followRedirects,
-    maxAuthRetries: super.maxAuthRetries,
-    maxRedirects: super.maxRedirects,
-    sendUserAgent: super.sendUserAgent,
-    timeout: const Duration(seconds: 30),
-    userAgent: super.userAgent,
-    trustedCertificates: super.trustedCertificates,
-    withCredentials: super.withCredentials,
-  );
-  
-  
-  final _baseUrl = 'https://api.tijoree.money:8443';
+        allowAutoSignedCert: super.allowAutoSignedCert,
+        baseUrl: _baseUrl,
+        findProxy: super.findProxy,
+        followRedirects: super.followRedirects,
+        maxAuthRetries: super.maxAuthRetries,
+        maxRedirects: super.maxRedirects,
+        sendUserAgent: super.sendUserAgent,
+        timeout: const Duration(seconds: 30),
+        userAgent: super.userAgent,
+        trustedCertificates: super.trustedCertificates,
+        withCredentials: super.withCredentials,
+      );
+
+  final _baseUrl = 'https://api.tijoree.money';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'
@@ -89,7 +88,7 @@ class ApiProvider extends GetConnect {
           "accountName": accountName,
           "ifscCode": ifscCode,
           "address": address ?? "",
-          "otp": await EncryptionHelper.encryptOTP(otp) ,
+          "otp": await EncryptionHelper.encryptOTP(otp),
           "relationshipManager": relationshipManager,
           "bankingPartner": bankingPartner
         }), //"r4v44OfE"
@@ -99,7 +98,6 @@ class ApiProvider extends GetConnect {
 
     if (request.status.isOk) {
       isOnboarded = true;
-      
     } else {
       if (kDebugMode) {
         print('error: ${request.body['errorUserMsg']}');
@@ -140,34 +138,34 @@ class ApiProvider extends GetConnect {
       required String inviteToken,
       required String bankingPartner,
       required String customerId}) async {
-    
     String endPoint = '/current-account/validate-org';
-    
-    if(bankingPartner.toLowerCase().contains('unity')){
+
+    if (bankingPartner.toLowerCase().contains('unity')) {
       endPoint = '/current-account/unity/validate-org';
     }
-    
-    final request = await post(
-          endPoint,
-          jsonEncode({
-            "accountNo": accountNumber,
-            "inviteToken": inviteToken,
-            "customerId": customerId
-          }),
-          headers: {
-            "content-type": "application/json",
-          });
 
-    if(request.body != null && request.body is bool){
+    final request = await post(
+        endPoint,
+        jsonEncode({
+          "accountNo": accountNumber,
+          "inviteToken": inviteToken,
+          "customerId": customerId
+        }),
+        headers: {
+          "content-type": "application/json",
+        });
+
+    if (request.body != null && request.body is bool) {
       Get.find<HomeController>().acNotVerifiedReason = null;
       return request.body;
-    }else if (request.body != null && request.body['error'] != null) {
+    } else if (request.body != null && request.body['error'] != null) {
       Get.snackbar(
           'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
           backgroundColor: Colors.white,
           leftBarIndicatorColor: Colors.red,
           maxWidth: 250);
-      Get.find<HomeController>().acNotVerifiedReason = request.body['errorUserMsg'];
+      Get.find<HomeController>().acNotVerifiedReason =
+          request.body['errorUserMsg'];
       return false;
     }
 
