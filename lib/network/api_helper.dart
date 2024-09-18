@@ -18,15 +18,14 @@ mixin ApiHelper {
         dynamic Function(int, int)? uploadProgress,
       });
 
-  // Future<Response> apiUpload(
-  //     String endPoint,
-  //     String fileType,
-  //     fileToUpload,
-  //     String fileName, [
-  //       Map<String, dynamic>? fields,
-  //       dynamic Function(int, int)? uploadProgress,
-  //       String servicePath = 'ccc/',
-  //     ]);
+  Future<Response> apiUpload(
+      String endPoint,
+      fileToUpload,
+      String fileName, [
+        Map<String, dynamic>? fields,
+        dynamic Function(int, int)? uploadProgress,
+        String servicePath = 'utility-mail',
+      ]);
 
   Future<Response> apiPut(
       String endPoint, {

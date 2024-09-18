@@ -1,12 +1,15 @@
 import 'package:dio/src/response.dart';
 
+import '../models/error_model.dart';
 import '../models/organisation_model.dart';
+import '../utils/snackbar_alerts.dart';
 import 'api_helper.dart';
 
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
-class ApiProvider{
+class ApiProvider {
   final ApiHelper _apiHelper = ApiHelper.to;
+
   // GetHttpClient get httpClient => GetHttpClient(
   //       allowAutoSignedCert: super.allowAutoSignedCert,
   //       baseUrl: _baseUrl,
@@ -29,39 +32,28 @@ class ApiProvider{
   //         : 'https://api.tijoree.money:8443';
   // final _baseUrl = 'https://api.tijoree.money:8443';
 
-  // Future<List<BillerReceiptsModel>?> getReceiptsByTijoreeIds({
-  //   int? page = 0,
-  //   int? size = 10,
-  //   String? search,
-  //   String? fromDate,
-  //   String? toDate,
-  // }) async {
-  //   final body = {
-  //     'page': page,
-  //     'size': size,
-  //     'sort_type': 'desc',
-  //     'sort_by': 'creationDate',
-  //     'date_from': fromDate,
-  //     'date_to': toDate,
-  //     'searchKey': search,
-  //   };
-  //   final resp = await _apiHelper
-  //       .apiPost(
-  //     '/getSuccessTransactions',
-  //     body,
-  //     servicePath: 'utility-bills/transactions',
-  //   )
-  //       .catchError((e) {
-  //     throw Exception(e);
-  //   });
-  //   if (resp.data != null && resp.data is List<dynamic>) {
-  //     return (resp.data as List<dynamic>)
-  //         .map((e) => BillerReceiptsModel.fromJson(e as Map<String, dynamic>))
-  //         .toList();
-  //   } else {
-  //     throw Exception(resp.data);
-  //   }
-  // }
+  Future getSignedUrl({
+    String? unsignedUrl,
+  }) async {
+    final body = {
+      "unsignedUrl": unsignedUrl,
+      "durationInMinutes": null
+    };
+    final resp = await _apiHelper
+        .apiPost(
+      'aws/presigned-url',
+      body,
+      servicePath: 'ccc/',
+    )
+        .catchError((e) {
+      throw Exception(e);
+    });
+    if (resp.data != null) {
+
+    } else {
+      throw Exception(resp.data);
+    }
+  }
 
   Future getOrganizationDocuments({
     required String uniqueId,
@@ -74,7 +66,28 @@ class ApiProvider{
         .catchError((e) {
       throw Exception(e);
     });
-    print('6666666666666666666666666666$resp');
     return resp.data;
+  }
+
+  Future uploadInvoice({
+    required fileToUpload,
+    required String fileName,
+    required int id,
+    required String uniqueId,
+    String? fileType = 'pdf',
+  }) async {
+    final response = await _apiHelper
+        .apiUpload('doc-collection/upload', fileToUpload, fileName, {
+      'id': id,
+      'unique': uniqueId,
+    }).catchError((e) {
+      final error = e.response?.data;
+      if (error != null && error is ErrorModel) {
+        throw error.displayError;
+      } else {
+        SnackbarAlerts().snackbarError();
+      }
+    });
+    return response.data;
   }
 }

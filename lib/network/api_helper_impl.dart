@@ -7,6 +7,7 @@ import 'package:dio/io.dart' as dioIo;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:mime/mime.dart';
 import 'package:tijoree_current_onboard/network/TJ_Transformer.dart';
 
 import 'package:tijoree_current_onboard/utils/snackbar_alerts.dart' as snack;
@@ -14,20 +15,11 @@ import 'package:tijoree_current_onboard/utils/snackbar_alerts.dart' as snack;
 import '../common/env/env_controller.dart';
 import '../models/error_model.dart';
 import 'api_helper.dart';
+import 'package:http_parser/http_parser.dart';
 
 class ApiHelperImpl with ApiHelper {
   factory ApiHelperImpl() => _singleton;
   ApiHelperImpl._internal() {
-    // if (!kIsWeb) {
-    //   rootBundle
-    //       .load(Assets.raw.tijoreeMoney)
-    //       .then((cert) => dio.httpClientAdapter = dioIo.IOHttpClientAdapter(
-    //     createHttpClient: () => io.HttpClient(
-    //       context: io.SecurityContext()
-    //         ..setTrustedCertificatesBytes(cert.buffer.asUint8List()),
-    //     ),
-    //   ));
-    // }
     dio.interceptors.add(LogInterceptor(
       requestBody: false,
       responseBody: true,
@@ -206,41 +198,40 @@ class ApiHelperImpl with ApiHelper {
     }
   }
 
-  // @override
-  // Future<Response> apiUpload(
-  //     String endPoint,
-  //     String fileType,
-  //     fileToUpload,
-  //     String fileName, [
-  //       Map<String, dynamic>? fields,
-  //       dynamic Function(int p0, int p1)? uploadProgress,
-  //       String servicePath = 'ccc/',
-  //     ]) async {
-  //   final form = FormData.fromMap({
-  //     'file': MultipartFile.fromBytes(
-  //       fileToUpload,
-  //       filename: fileName,
-  //       contentType: MediaType.parse(lookupMimeType(fileName)!),
-  //     ),
-  //     if (fields != null) ...fields,
-  //   });
-  //
-  //   final response = await dio.post(
-  //     servicePath + endPoint,
-  //     data: form,
-  //     onSendProgress: uploadProgress,
-  //     cancelToken: cancelToken,
-  //   );
-  //   if (response.statusCode == 200) {
-  //     return response;
-  //   } else if (response.statusCode == 503) {
-  //     //showUnderMaintenance();
-  //   } else if (response.statusCode == 400) {
-  //     return response;
-  //     //controller.doLogout();
-  //   }
-  //   throw response;
-  // }
+  @override
+  Future<Response> apiUpload(
+      String endPoint,
+      fileToUpload,
+      String fileName, [
+        Map<String, dynamic>? fields,
+        dynamic Function(int p0, int p1)? uploadProgress,
+        String servicePath = 'utility-mail/',
+      ]) async {
+    final form = FormData.fromMap({
+      'file': MultipartFile.fromBytes(
+        fileToUpload,
+        filename: fileName,
+        contentType: MediaType.parse(lookupMimeType(fileName)!),
+      ),
+      if (fields != null) ...fields,
+    });
+
+    final response = await dio.post(
+      servicePath + endPoint,
+      data: form,
+      onSendProgress: uploadProgress,
+      cancelToken: cancelToken,
+    );
+    if (response.statusCode == 200) {
+      return response;
+    } else if (response.statusCode == 503) {
+      //showUnderMaintenance();
+    } else if (response.statusCode == 400) {
+      return response;
+      //controller.doLogout();
+    }
+    throw response;
+  }
 
   // @override
   // Future<Response> apiDownload(
