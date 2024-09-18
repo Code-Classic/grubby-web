@@ -19,6 +19,7 @@ class AppColorUtils {
   static const Color foundationWhite400 = Color(0xff8E98A8);
   static const Color foundationWhite600 = Color(0xffE4E4E4);
   static const Color foundationWhite900 = Color(0xff696969);
+  static const Color kTableBorderColor = Color(0xffF1F1F1);
 
   static const Color purpleDark = Color(0xff290064);
   static const Color purpleLight = Color(0xff8133F1);
@@ -71,6 +72,8 @@ class AppColorUtils {
   static const Color lightTextColor = Color(0xff818597);
 
   static const Color signInButtonColor = Color(0xff5E0A96);
+
+  static const Color kFoundationPurple700 = Color(0xff4600A9);
 
   static const Color purpleButtonColor = Color.fromARGB(255, 77, 14, 117);
   static Color lightGreyColor = const Color(0xff8E98A8);

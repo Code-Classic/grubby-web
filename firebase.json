@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "prod-current-register",
+    "site": "dev-kyc-tijoree",
     "public": "build/web",
     "ignore": [
       "firebase.json",

@@ -1,108 +1,89 @@
 // To parse this JSON data, do
 //
-//     final organizationModel = organizationModelFromJson(jsonString);
+//     final orgDocumentsModel = orgDocumentsModelFromJson(jsonString);
 
 import 'dart:convert';
 
-OrganizationModel organizationModelFromJson(String str) =>
-    OrganizationModel.fromJson(json.decode(str));
+OrgDocumentsModel orgDocumentsModelFromJson(String str) => OrgDocumentsModel.fromJson(json.decode(str));
 
-String organizationModelToJson(OrganizationModel data) =>
-    json.encode(data.toJson());
+String orgDocumentsModelToJson(OrgDocumentsModel data) => json.encode(data.toJson());
 
-class OrganizationModel {
-  OrganizationModel({
-    required this.creationDate,
-    required this.createdBy,
-    required this.lastModifiedDate,
-    required this.lastModifiedBy,
-    required this.id,
-    // required this.customerId,
-    required this.accountName,
-    // required this.accountNo,
-    required this.mobileNumber,
-    required this.inviteToken,
-    required this.businessType,
-    required this.businessCategory,
-    required this.companyPanCardNumber,
-    required this.gstNumber,
-    required this.address,
-    required this.city,
-    required this.email,
-    required this.ifscCode,
-    required this.status,
-    required this.bankingPartner,
-    required this.relationshipManager,
+class OrgDocumentsModel {
+  final String? uniqueId;
+  final String? name;
+  final String? email;
+  final List<DocumentList>? documentList;
+
+  OrgDocumentsModel({
+    this.uniqueId,
+    this.name,
+    this.email,
+    this.documentList,
   });
 
-  DateTime creationDate;
-  int createdBy;
-  DateTime lastModifiedDate;
-  int lastModifiedBy;
-  int id;
-  // String customerId;
-  String accountName;
-  // String accountNo;
-  String mobileNumber;
-  String inviteToken;
-  String businessType;
-  String businessCategory;
-  String companyPanCardNumber;
-  String gstNumber;
-  String address;
-  String city;
-  String email;
-  String ifscCode;
-  String status;
-  String bankingPartner;
-  String relationshipManager;
-
-  factory OrganizationModel.fromJson(Map<String, dynamic> json) =>
-      OrganizationModel(
-        creationDate: DateTime.parse(json["creationDate"]),
-        createdBy: json["createdBy"],
-        lastModifiedDate: DateTime.parse(json["lastModifiedDate"]),
-        lastModifiedBy: json["lastModifiedBy"],
-        id: json["id"],
-        // customerId: json["customerId"],
-        accountName: json["accountName"],
-        // accountNo: json["accountNo"],
-        mobileNumber: json["mobileNumber"],
-        inviteToken: json["inviteToken"],
-        businessType: json["businessType"],
-        businessCategory: json["businessCategory"],
-        companyPanCardNumber: json["companyPanCardNumber"],
-        gstNumber: json["GSTNumber"],
-        address: json["address"],
-        city: json["city"],
-        email: json["email"],
-        ifscCode: json["ifscCode"],
-        status: json["status"],
-        bankingPartner: json["bankingPartner"],
-        relationshipManager: json["relationshipManager"],
-      );
+  factory OrgDocumentsModel.fromJson(Map<String, dynamic> json) => OrgDocumentsModel(
+    uniqueId: json["uniqueId"],
+    name: json["name"],
+    email: json["email"],
+    documentList: json["documentList"] == null ? [] : List<DocumentList>.from(json["documentList"]!.map((x) => DocumentList.fromJson(x))),
+  );
 
   Map<String, dynamic> toJson() => {
-        "creationDate": creationDate.toIso8601String(),
-        "createdBy": createdBy,
-        "lastModifiedDate": lastModifiedDate.toIso8601String(),
-        "lastModifiedBy": lastModifiedBy,
-        "id": id,
-        // "customerId": customerId,
-        "accountName": accountName,
-        // "accountNo": accountNo,
-        "mobileNumber": mobileNumber,
-        "inviteToken": inviteToken,
-        "businessType": businessType,
-        "businessCategory": businessCategory,
-        "companyPanCardNumber": companyPanCardNumber,
-        "GSTNumber": gstNumber,
-        "address": address,
-        "city": city,
-        "email": email,
-        "ifscCode": ifscCode,
-        "status": status,
-        "bankingPartner": bankingPartner,
-        "relationshipManager": relationshipManager,
-      };
+    "uniqueId": uniqueId,
+    "name": name,
+    "email": email,
+    "documentList": documentList == null ? [] : List<dynamic>.from(documentList!.map((x) => x.toJson())),
+  };
+}
+
+class DocumentList {
+  final List<FileResponse>? fileResponses;
+  final String? description;
+  final String? title;
+  final int? id;
+  final bool? formatNeeded;
+
+  DocumentList({
+    this.fileResponses,
+    this.description,
+    this.title,
+    this.id,
+    this.formatNeeded,
+  });
+
+  factory DocumentList.fromJson(Map<String, dynamic> json) => DocumentList(
+    fileResponses: json["fileResponses"] == null ? [] : List<FileResponse>.from(json["fileResponses"]!.map((x) => FileResponse.fromJson(x))),
+    description: json["description"],
+    title: json["title"],
+    id: json["id"],
+    formatNeeded: json["formatNeeded"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "fileResponses": fileResponses == null ? [] : List<dynamic>.from(fileResponses!.map((x) => x.toJson())),
+    "description": description,
+    "title": title,
+    "id": id,
+    "formatNeeded": formatNeeded,
+  };
+}
+
+class FileResponse {
+  final String? path;
+  final String? filename;
+
+  FileResponse({
+    this.path,
+    this.filename,
+  });
+
+  factory FileResponse.fromJson(Map<String, dynamic> json) => FileResponse(
+    path: json["path"],
+    filename: json["filename"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "path": path,
+    "filename": filename,
+  };
 }

@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Tijoree Current Account OnBoarding',
+      title: 'Kyc OnBoarding',
       debugShowCheckedModeBanner: false,
       locale: const Locale('en', 'US'),
       fallbackLocale: const Locale('en', 'US'),

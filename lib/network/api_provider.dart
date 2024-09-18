@@ -1,32 +1,27 @@
-import 'dart:convert';
+import 'package:dio/src/response.dart';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:tijoree_current_onboard/controllers/home_controller.dart';
-import 'package:tijoree_current_onboard/models/organisation_model.dart';
-
-import 'package:tijoree_current_onboard/utils/encryption_helper.dart';
+import '../models/organisation_model.dart';
+import 'api_helper.dart';
 
 const buildVariant = String.fromEnvironment('VARIANT', defaultValue: 'staging');
 
-class ApiProvider extends GetConnect {
-  @override
-  GetHttpClient get httpClient => GetHttpClient(
-        allowAutoSignedCert: super.allowAutoSignedCert,
-        baseUrl: _baseUrl,
-        findProxy: super.findProxy,
-        followRedirects: super.followRedirects,
-        maxAuthRetries: super.maxAuthRetries,
-        maxRedirects: super.maxRedirects,
-        sendUserAgent: super.sendUserAgent,
-        timeout: const Duration(seconds: 30),
-        userAgent: super.userAgent,
-        trustedCertificates: super.trustedCertificates,
-        withCredentials: super.withCredentials,
-      );
+class ApiProvider{
+  final ApiHelper _apiHelper = ApiHelper.to;
+  // GetHttpClient get httpClient => GetHttpClient(
+  //       allowAutoSignedCert: super.allowAutoSignedCert,
+  //       baseUrl: _baseUrl,
+  //       findProxy: super.findProxy,
+  //       followRedirects: super.followRedirects,
+  //       maxAuthRetries: super.maxAuthRetries,
+  //       maxRedirects: super.maxRedirects,
+  //       sendUserAgent: super.sendUserAgent,
+  //       timeout: const Duration(seconds: 30),
+  //       userAgent: super.userAgent,
+  //       trustedCertificates: super.trustedCertificates,
+  //       withCredentials: super.withCredentials,
+  //     );
 
-  final _baseUrl = 'https://api.tijoree.money';
+  // final _baseUrl = 'https://api.tijoree.money';
   // final _baseUrl = buildVariant.toLowerCase() == 'dev'
   //     ? 'https://apidev.tijoree.money:8443'
   //     : buildVariant.toLowerCase() == 'stage'
@@ -34,143 +29,52 @@ class ApiProvider extends GetConnect {
   //         : 'https://api.tijoree.money:8443';
   // final _baseUrl = 'https://api.tijoree.money:8443';
 
-  Future<OrganizationModel?> getOrganizationalData(
-      {required String token}) async {
-    OrganizationModel? org;
+  // Future<List<BillerReceiptsModel>?> getReceiptsByTijoreeIds({
+  //   int? page = 0,
+  //   int? size = 10,
+  //   String? search,
+  //   String? fromDate,
+  //   String? toDate,
+  // }) async {
+  //   final body = {
+  //     'page': page,
+  //     'size': size,
+  //     'sort_type': 'desc',
+  //     'sort_by': 'creationDate',
+  //     'date_from': fromDate,
+  //     'date_to': toDate,
+  //     'searchKey': search,
+  //   };
+  //   final resp = await _apiHelper
+  //       .apiPost(
+  //     '/getSuccessTransactions',
+  //     body,
+  //     servicePath: 'utility-bills/transactions',
+  //   )
+  //       .catchError((e) {
+  //     throw Exception(e);
+  //   });
+  //   if (resp.data != null && resp.data is List<dynamic>) {
+  //     return (resp.data as List<dynamic>)
+  //         .map((e) => BillerReceiptsModel.fromJson(e as Map<String, dynamic>))
+  //         .toList();
+  //   } else {
+  //     throw Exception(resp.data);
+  //   }
+  // }
 
-    var request = await post(
-        '/current-account/organization/invite/fetch-invite',
-        jsonEncode({"inviteToken": token}), //"r4v44OfE"
-        headers: {
-          "content-type": "application/json",
-        });
-
-    if (request.status.isOk) {
-      org = OrganizationModel.fromJson(request.body);
-    } else if (request.statusCode == 400) {
-      if (kDebugMode) {
-        print(request.statusText);
-      }
-      if (request.bodyBytes != null) {
-        throw request.body['errorCode'];
-      }
-    } else {
-      if (kDebugMode) {
-        print(request.statusText);
-      }
-    }
-
-    return org;
-  }
-
-  Future<bool> postData(
-      {required String token,
-      required String mobile,
-      required String accountNo,
-      required String email,
-      required String customerId,
-      required String accountName,
-      required String bankingPartner,
-      required String ifscCode,
-      required String? address,
-      required String relationshipManager,
-      required String otp}) async {
-    bool isOnboarded = false;
-
-    var request = await post(
-        '/current-account/organization/invite/register',
-        jsonEncode({
-          "customerId": customerId,
-          "accountNo": accountNo,
-          "email": email,
-          "mobileNumber": mobile,
-          "inviteToken": token,
-          "accountName": accountName,
-          "ifscCode": ifscCode,
-          "address": address ?? "",
-          "otp": await EncryptionHelper.encryptOTP(otp),
-          "relationshipManager": relationshipManager,
-          "bankingPartner": bankingPartner
-        }), //"r4v44OfE"
-        headers: {
-          "content-type": "application/json",
-        });
-
-    if (request.status.isOk) {
-      isOnboarded = true;
-    } else {
-      if (kDebugMode) {
-        print('error: ${request.body['errorUserMsg']}');
-      }
-      Get.back();
-      Future.delayed(const Duration(milliseconds: 300)).then((value) {
-        Get.snackbar(
-            'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
-            backgroundColor: Colors.white,
-            leftBarIndicatorColor: Colors.red,
-            maxWidth: 250);
-      });
-    }
-
-    return isOnboarded;
-  }
-
-  Future<String?> fetchOtp({required String mobileNumber}) async {
-    var request = await post('/current-account/send-onboarding-otp',
-        jsonEncode({"mobileNumber": mobileNumber}), //"r4v44OfE"
-        headers: {
-          "content-type": "application/json",
-        });
-    String? org = request.status.isOk ? request.body : null;
-
-    if (!request.status.isOk) {
-      Get.snackbar('Error!', request.body['errorUserMsg'],
-          backgroundColor: Colors.white,
-          leftBarIndicatorColor: Colors.red,
-          maxWidth: 250);
-    }
-
-    return org;
-  }
-
-  Future<bool> verifyAcNumber(
-      {required String accountNumber,
-      required String inviteToken,
-      required String bankingPartner,
-      required String customerId}) async {
-    String endPoint = '/current-account/validate-org';
-
-    if (bankingPartner.toLowerCase().contains('unity')) {
-      endPoint = '/current-account/unity/validate-org';
-    }
-
-    final request = await post(
-        endPoint,
-        jsonEncode({
-          "accountNo": accountNumber,
-          "inviteToken": inviteToken,
-          "customerId": customerId
-        }),
-        headers: {
-          "content-type": "application/json",
-        });
-
-    if (request.body != null && request.body is bool) {
-      Get.find<HomeController>().acNotVerifiedReason = null;
-      return request.body;
-    } else if (request.body != null && request.body['error'] != null) {
-      Get.snackbar(
-          'Error!', request.body['errorUserMsg'] ?? "Something went wrong",
-          backgroundColor: Colors.white,
-          leftBarIndicatorColor: Colors.red,
-          maxWidth: 250);
-      Get.find<HomeController>().acNotVerifiedReason =
-          request.body['errorUserMsg'];
-      return false;
-    }
-
-    return request.body != null && request.body;
+  Future getOrganizationDocuments({
+    required String uniqueId,
+  }) async {
+    final resp = await _apiHelper
+        .apiGet(
+      'doc-collection/fetch-company?uniqueId=$uniqueId',
+      servicePath: '/utility-mail/',
+    )
+        .catchError((e) {
+      throw Exception(e);
+    });
+    print('6666666666666666666666666666$resp');
+    return resp.data;
   }
 }
-
-//? flutter build web --release; del build/onboard.zip;Compress-Archive build/web/* build/onboard.zip; explorer build
