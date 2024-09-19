@@ -80,7 +80,11 @@ class HomeController extends GetxController {
   }
 
   Future<void> downloadFormat(String? formatUrl) async{
-    await ApiProvider().downloadFile(formatUrl ?? '', 'File_Format');
+    if (await canLaunchUrl(Uri.parse(formatUrl!))) {
+      await launchUrl(Uri.parse(formatUrl), webOnlyWindowName: '_blank');
+    } else {
+      throw 'Could not launch $formatUrl';
+    }
   }
 
   Future<void> deleteFile(String? fileId, String? uniqueId) async {
