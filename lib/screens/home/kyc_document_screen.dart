@@ -102,30 +102,31 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text('Document Name'),
-                  MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: SizedBox(
-                      width: 181,
-                      height: 40,
-                      child: Material(
-                        surfaceTintColor: AppColorUtils.backGroundColor,
-                        color: AppColorUtils.kFoundationPurple700,
-                        borderRadius: BorderRadius.circular(64),
-                        child: InkWell(
-                          onTap: () => controller.submitDocument(),
+                  if (controller.orgsDocs.isNotEmpty)
+                    MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: SizedBox(
+                        width: 181,
+                        height: 40,
+                        child: Material(
+                          surfaceTintColor: AppColorUtils.backGroundColor,
+                          color: AppColorUtils.kFoundationPurple700,
                           borderRadius: BorderRadius.circular(64),
-                          child: Center(
-                            child: Text(
-                              "Submit Document",
-                              style: TextStyles.subTitle.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColorUtils.whiteColor),
+                          child: InkWell(
+                            onTap: () => controller.submitDocument(),
+                            borderRadius: BorderRadius.circular(64),
+                            child: Center(
+                              child: Text(
+                                "Submit Document",
+                                style: TextStyles.subTitle.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColorUtils.whiteColor),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
