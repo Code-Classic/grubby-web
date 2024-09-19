@@ -23,32 +23,65 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
             padding: const EdgeInsets.symmetric(vertical: 32),
             child: SizedBox(
               width: Get.width > 980 ? 980 : Get.width,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(
-                    PngUtils.tijoreeLogo,
-                    width: 100,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Onboarding KYC for Tijoree',
-                    style: TextStyles.mainVariantTitle.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: AppColorUtils.blackColor),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Please note that this portal’s file sharing follows a more secure file transfer process than standard email channels with bank-grade 256-bit and 2-way SSL encryption. These documents will not be shared with any entity other than the relevant partner bank.',
-                    style: TextStyles.subTitle.copyWith(
-                        color: AppColorUtils.blackColor.withOpacity(0.8)),
-                  ),
-                  const SizedBox(
-                    height: 24,
-                  ),
-                  _buildTable(),
-                ],
+              child: Obx(
+                () => controller.isTokenValid.value == false
+                    ? Center(
+                        child: SizedBox(
+                          width: screen.width > 600
+                              ? screen.width > 1000
+                                  ? 1000 * 0.35
+                                  : screen.width * 0.35
+                              : screen.width,
+                          height: screen.height * 0.75,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'This link is invalid'.tr,
+                                style: TextStyles.mainVariantTitle,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(
+                                height: 25,
+                              ),
+                              Text(
+                                'Please contact Tijoree to receive a new URL. The URL will be active for 24 hours'
+                                    .tr,
+                                style: TextStyles.warningSubTitle,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                            Image.asset(
+                              PngUtils.tijoreeLogo,
+                              width: 100,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Onboarding KYC for Tijoree',
+                              style: TextStyles.mainVariantTitle.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColorUtils.blackColor),
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              'Please note that this portal’s file sharing follows a more secure file transfer process than standard email channels with bank-grade 256-bit and 2-way SSL encryption. These documents will not be shared with any entity other than the relevant partner bank.',
+                              style: TextStyles.subTitle.copyWith(
+                                  color: AppColorUtils.blackColor
+                                      .withOpacity(0.8)),
+                            ),
+                            const SizedBox(
+                              height: 24,
+                            ),
+                            _buildTable(),
+                          ]),
               ),
             ),
           ),
@@ -283,13 +316,18 @@ class OrgTagsTable extends DataTableSource {
                                                       .fileResponses?[e]
                                                       .filename ??
                                                   '-',
-                                              style: TextStyles.textfieldContent,
+                                              style:
+                                                  TextStyles.textfieldContent,
                                             ),
                                             const SizedBox(width: 24),
                                             InkWell(
-                                              onTap: () => controller.deleteFile(
-                                                  controller.orgsDocs[index].fileResponses?[e].fileId,
-                                                  controller.uniqueId),
+                                              onTap: () =>
+                                                  controller.deleteFile(
+                                                      controller
+                                                          .orgsDocs[index]
+                                                          .fileResponses?[e]
+                                                          .fileId,
+                                                      controller.uniqueId),
                                               borderRadius:
                                                   BorderRadius.circular(40),
                                               child: SvgPicture.asset(

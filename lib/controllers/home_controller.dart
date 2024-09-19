@@ -15,6 +15,7 @@ class HomeController extends GetxController {
   RxInt docLength = 10.obs;
   String? token;
   String? token_1;
+  RxBool isTokenValid = false.obs;
 
   @override
   void onInit() async {
@@ -31,10 +32,13 @@ class HomeController extends GetxController {
     if (kDebugMode) {
       print('tokens: ${Get.currentRoute.substring(1)}');
     }
-    token = tokenParameters ?? tokenUrl;
+    token = tokenParameters;
 
     if (token != null) {
+      isTokenValid.value = true;
       await fetchOrganizationDoc(token: token);
+    } else{
+      isTokenValid.value = false;
     }
   }
 
