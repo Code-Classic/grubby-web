@@ -35,10 +35,7 @@ class ApiProvider {
   Future getSignedUrl({
     String? unsignedUrl,
   }) async {
-    final body = {
-      "unsignedUrl": unsignedUrl,
-      "durationInMinutes": null
-    };
+    final body = {"unsignedUrl": unsignedUrl, "durationInMinutes": null};
     final resp = await _apiHelper
         .apiPost(
       'aws/presigned-url',
@@ -49,7 +46,6 @@ class ApiProvider {
       throw Exception(e);
     });
     if (resp.data != null) {
-
     } else {
       throw Exception(resp.data);
     }
@@ -67,6 +63,27 @@ class ApiProvider {
       throw Exception(e);
     });
     return resp.data;
+  }
+
+  Future<dynamic> deleteDocument({
+    required int id,
+    required String uniqueId,
+  }) async {
+    final response = await _apiHelper.apiDelete('doc-collection/delete-upload',
+        servicePath: 'utility-mail/',
+        body: {
+          'id': id,
+          'unique': uniqueId,
+        }).catchError((e) {
+      final error = e.response?.data;
+      if (error != null && error is ErrorModel) {
+        throw error.displayError;
+      } else {
+        SnackbarAlerts().snackbarError();
+      }
+    });
+
+    return response;
   }
 
   Future uploadInvoice({

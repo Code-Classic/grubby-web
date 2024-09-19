@@ -37,6 +37,15 @@ mixin ApiHelper {
         dynamic Function(dynamic)? decoder,
       });
 
+  Future<Response> apiDelete(
+      String endPoint, {
+        dynamic body,
+        String servicePath = 'ccc/',
+        Map<String, String>? headers,
+        Map<String, dynamic>? query,
+        dynamic Function(dynamic)? decoder,
+      });
+
   // Future<Response> apiPatch(
   //     String endPoint, {
   //       dynamic body,

@@ -74,6 +74,22 @@ class HomeController extends GetxController {
     }
   }
 
+  Future<void> deleteFile(int? id, String? uniqueId) async {
+    final deleteFileRes = await ApiProvider()
+        .deleteDocument(
+      id: id ?? 0,
+      uniqueId: uniqueId ?? '',
+    )
+        .catchError((e) {
+      SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
+      return null;
+    });
+
+    if(deleteFileRes != null){
+      SnackbarAlerts().snackbarAlert(title: 'Success', subtitle: 'Document removed successfully');
+    }
+  }
+
   Future<void> uploadInvoice(int id, String uniqueId) async {
     final selectedFile = await FilePicker.platform.pickFiles(
       type: FileType.custom,

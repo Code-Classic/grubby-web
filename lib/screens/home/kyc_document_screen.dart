@@ -285,7 +285,9 @@ class OrgTagsTable extends DataTableSource {
                                           ),
                                           const SizedBox(width: 24),
                                           InkWell(
-                                            onTap: () {},
+                                            onTap: () => controller.deleteFile(
+                                                controller.orgsDocs[index].id,
+                                                controller.uniqueId),
                                             borderRadius:
                                                 BorderRadius.circular(40),
                                             child: SvgPicture.asset(

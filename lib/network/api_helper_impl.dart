@@ -1,12 +1,7 @@
 // ignore_for_file: prefer_single_quotes
 
 import 'dart:async';
-import 'dart:io' as io;
 import 'package:dio/dio.dart';
-import 'package:dio/io.dart' as dioIo;
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:mime/mime.dart';
 import 'package:tijoree_current_onboard/network/TJ_Transformer.dart';
 
@@ -304,10 +299,59 @@ class ApiHelperImpl with ApiHelper {
   // }
 
   @override
-  Future<Uint8List> apiDownloadFile(String url) async {
-    final resp = await http.get(Uri.parse(url)).catchError((e) {
-      throw Exception(e);
-    });
-    return resp.bodyBytes;
+  Future<Response> apiDelete(
+      String endPoint, {
+        Map<String, String>? headers,
+        dynamic body,
+        String servicePath = 'ccc/',
+        Map<String, dynamic>? query,
+        dynamic Function(dynamic p1)? decoder,
+      }) async {
+    final response = await dio.delete(
+      servicePath + endPoint,
+      data: body,
+      options: Options(
+        headers: headers,
+      ),
+      queryParameters: query,
+      cancelToken: cancelToken,
+    );
+
+    if (response.statusCode == 200) {
+      return response;
+    } else if (response.statusCode == 500) {
+      final error = response.data;
+      if (error is ErrorModel) {
+        unawaited(
+          _snackBar.snackbarError(
+            title: 'Error',
+            subtitle: error.displayError,
+          ),
+        );
+        throw error;
+      } else {
+        throw response;
+      }
+    }
+    final error = response.data;
+    if (error is ErrorModel) {
+      unawaited(
+        _snackBar.snackbarError(
+          title: 'Error',
+          subtitle: error.displayError,
+        ),
+      );
+      throw error;
+    } else {
+      throw response;
+    }
   }
+
+  // @override
+  // Future<Uint8List> apiDownloadFile(String url) async {
+  //   final resp = await http.get(Uri.parse(url)).catchError((e) {
+  //     throw Exception(e);
+  //   });
+  //   return resp.bodyBytes;
+  // }
 }
