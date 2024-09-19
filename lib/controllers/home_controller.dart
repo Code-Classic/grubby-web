@@ -14,6 +14,7 @@ class HomeController extends GetxController {
   String? email;
   RxInt docLength = 10.obs;
   String? token;
+  String? token_1;
 
   @override
   void onInit() async {
@@ -32,8 +33,6 @@ class HomeController extends GetxController {
     }
     token = tokenParameters ?? tokenUrl;
 
-    print('yyyyyyyyyyyyyyyyyyyyyyy$token');
-
     if (token != null) {
       await fetchOrganizationDoc(token: token);
     }
@@ -42,7 +41,7 @@ class HomeController extends GetxController {
   Future<void> fetchOrganizationDoc({String? token}) async {
     final orgDoc = await ApiProvider()
         .getOrganizationDocuments(
-      uniqueId: 'aAF4JnBE1726141307297',
+      uniqueId: token!,
     )
         .catchError((e) {
       SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
@@ -55,39 +54,49 @@ class HomeController extends GetxController {
     email = jsonData.email;
     docLength.value = jsonData.documentList!.length;
     orgsDocs.value = jsonData.documentList!;
+    Uri uri = Uri.parse(jsonData.link!);
+    token_1 = uri.queryParameters['i'];
   }
 
-  Future<void> downloadFile(String unsignedUrl) async {
-    final signedUrl = await ApiProvider()
-        .getSignedUrl(
-      unsignedUrl: unsignedUrl,
-    )
-        .catchError((e) {
-      SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
-      return null;
-    });
+  Future<void> downloadFile(String preSignedUrl) async {
+    // final signedUrl = await ApiProvider()
+    //     .getSignedUrl(
+    //   unsignedUrl: unsignedUrl,
+    // )
+    //     .catchError((e) {
+    //   SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
+    //   return null;
+    // });
 
-    if (await canLaunchUrl(signedUrl)) {
-      await launchUrl(signedUrl, webOnlyWindowName: '_blank');
+    if (await canLaunchUrl(Uri.parse(preSignedUrl))) {
+      await launchUrl(Uri.parse(preSignedUrl), webOnlyWindowName: '_blank');
     } else {
-      throw 'Could not launch $signedUrl';
+      throw 'Could not launch $preSignedUrl';
     }
   }
 
-  Future<void> deleteFile(int? id, String? uniqueId) async {
-    final deleteFileRes = await ApiProvider()
-        .deleteDocument(
-      id: id ?? 0,
-      uniqueId: uniqueId ?? '',
-    )
-        .catchError((e) {
-      SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
-      return null;
-    });
+  Future<void> downloadFormat(String? formatUrl) async{
+    await ApiProvider().downloadFile(formatUrl ?? '', 'File_Format');
+  }
 
-    if(deleteFileRes != null){
-      SnackbarAlerts().snackbarAlert(title: 'Success', subtitle: 'Document removed successfully');
-    }
+  Future<void> deleteFile(String? fileId, String? uniqueId) async {
+    try{
+      final deleteFileRes = await ApiProvider()
+          .deleteDocument(
+        fileId: fileId ?? '',
+        uniqueId: uniqueId ?? '',
+      )
+          .catchError((e) {
+        SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
+        return null;
+      });
+
+      if (deleteFileRes.toString() == 'Deleted Successfully') {
+        await fetchOrganizationDoc(token: token_1);
+        SnackbarAlerts().snackbarAlert(
+            title: 'Success', subtitle: 'Document removed successfully');
+      }
+    } catch(e){}
   }
 
   Future<void> uploadInvoice(int id, String uniqueId) async {
@@ -113,7 +122,7 @@ class HomeController extends GetxController {
         )
             .then((value) async {
           if (value != null) {
-            await fetchOrganizationDoc(token: token);
+            await fetchOrganizationDoc(token: token_1);
             SnackbarAlerts().snackbarAlert(
                 title: 'Success', subtitle: 'File uploaded successfully');
           }

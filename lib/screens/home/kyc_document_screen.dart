@@ -232,72 +232,75 @@ class OrgTagsTable extends DataTableSource {
                           children: [
                             ...List.generate(
                               controller.orgsDocs[index].fileResponses!.length,
-                              (e) => SizedBox(
-                                height: 36,
-                                child: Material(
-                                  surfaceTintColor:
-                                      AppColorUtils.backGroundColor,
-                                  color: AppColorUtils.kTableBorderColor,
-                                  borderRadius: BorderRadius.circular(72),
-                                  child: InkWell(
-                                    onTap: () => controller.downloadFile(
-                                        controller.orgsDocs[index]
-                                                .fileResponses?[e].path ??
-                                            ''),
+                              (e) => Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: SizedBox(
+                                  height: 36,
+                                  child: Material(
+                                    surfaceTintColor:
+                                        AppColorUtils.backGroundColor,
+                                    color: AppColorUtils.kTableBorderColor,
                                     borderRadius: BorderRadius.circular(72),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(
-                                          left: 8, right: 10),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            height: 20,
-                                            width: 24,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(50),
-                                              color: AppColorUtils.whiteColor,
-                                            ),
-                                            child: Center(
-                                              child: Text(
-                                                '#${e + 1}',
-                                                style: TextStyles
-                                                    .warningTextStyle
-                                                    .copyWith(
-                                                        color: AppColorUtils
-                                                            .blackColor),
+                                    child: InkWell(
+                                      onTap: () => controller.downloadFile(
+                                          controller.orgsDocs[index]
+                                                  .fileResponses?[e].path ??
+                                              ''),
+                                      borderRadius: BorderRadius.circular(72),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                            left: 8, right: 10),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              height: 20,
+                                              width: 24,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(50),
+                                                color: AppColorUtils.whiteColor,
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  '#${e + 1}',
+                                                  style: TextStyles
+                                                      .warningTextStyle
+                                                      .copyWith(
+                                                          color: AppColorUtils
+                                                              .blackColor),
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                          const SizedBox(width: 8),
-                                          Text(
-                                            controller
-                                                    .orgsDocs[index]
-                                                    .fileResponses?[e]
-                                                    .filename ??
-                                                '-',
-                                            style: TextStyles.textfieldContent,
-                                          ),
-                                          const SizedBox(width: 24),
-                                          InkWell(
-                                            onTap: () => controller.deleteFile(
-                                                controller.orgsDocs[index].id,
-                                                controller.uniqueId),
-                                            borderRadius:
-                                                BorderRadius.circular(40),
-                                            child: SvgPicture.asset(
-                                              SvgUtils.deleteMinusIcon,
-                                              height: 16,
-                                              width: 16,
-                                              fit: BoxFit.fill,
+                                            const SizedBox(width: 8),
+                                            Text(
+                                              controller
+                                                      .orgsDocs[index]
+                                                      .fileResponses?[e]
+                                                      .filename ??
+                                                  '-',
+                                              style: TextStyles.textfieldContent,
                                             ),
-                                          ),
-                                        ],
+                                            const SizedBox(width: 24),
+                                            InkWell(
+                                              onTap: () => controller.deleteFile(
+                                                  controller.orgsDocs[index].fileResponses?[e].fileId,
+                                                  controller.uniqueId),
+                                              borderRadius:
+                                                  BorderRadius.circular(40),
+                                              child: SvgPicture.asset(
+                                                SvgUtils.deleteMinusIcon,
+                                                height: 16,
+                                                width: 16,
+                                                fit: BoxFit.fill,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -306,8 +309,8 @@ class OrgTagsTable extends DataTableSource {
                             ),
                           ],
                         ),
-                      if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
-                        const SizedBox(width: 12),
+                      // if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
+                      //   const SizedBox(width: 12),
                       if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
                         SizedBox(
                           width: 56,
@@ -337,7 +340,8 @@ class OrgTagsTable extends DataTableSource {
                       const SizedBox(width: 24),
                       if (controller.orgsDocs[index].formatNeeded == true)
                         InkWell(
-                          onTap: () {},
+                          onTap: () => controller.downloadFormat(
+                              controller.orgsDocs[index].formatPath),
                           child: MouseRegion(
                             cursor: SystemMouseCursors.click,
                             child: Row(

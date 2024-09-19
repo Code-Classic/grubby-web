@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:dio/src/response.dart';
 
 import '../models/error_model.dart';
@@ -65,14 +68,38 @@ class ApiProvider {
     return resp.data;
   }
 
+  Future<void> downloadFile(String url, String filename) async {
+    try {
+      Directory? directory;
+      if (Platform.isWindows) {
+        directory = Directory('${Platform.environment['USERPROFILE']}\\Desktop');
+      } else if (Platform.isLinux || Platform.isMacOS) {
+        directory = Directory('${Platform.environment['HOME']}/Desktop');
+      }
+
+      if (directory != null) {
+        String savePath = '${directory.path}/$filename';
+
+        Dio dio = Dio();
+        await dio.download(url, savePath);
+
+        print("File downloaded to: $savePath");
+      } else {
+        print("Couldn't find the desktop directory.");
+      }
+    } catch (e) {
+      print("Error while downloading: $e");
+    }
+  }
+
   Future<dynamic> deleteDocument({
-    required int id,
+    required String fileId,
     required String uniqueId,
   }) async {
     final response = await _apiHelper.apiDelete('doc-collection/delete-upload',
         servicePath: 'utility-mail/',
-        body: {
-          'id': id,
+        query: {
+          'fileId': fileId,
           'unique': uniqueId,
         }).catchError((e) {
       final error = e.response?.data;

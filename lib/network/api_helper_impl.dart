@@ -312,6 +312,7 @@ class ApiHelperImpl with ApiHelper {
       data: body,
       options: Options(
         headers: headers,
+        contentType: 'application/json'
       ),
       queryParameters: query,
       cancelToken: cancelToken,
