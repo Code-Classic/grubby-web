@@ -336,24 +336,39 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                                   style: TextStyles
                                                       .textfieldContent,
                                                 ),
+                                                if (controller
+                                                    .orgsDocs[index]
+                                                    .fileResponses?[e]
+                                                    .kycDocStatus
+                                                    ?.toLowerCase() !=
+                                                    'approve')
                                                 const SizedBox(width: 24),
-                                                InkWell(
-                                                  onTap: () =>
-                                                      controller.deleteFile(
-                                                          controller
-                                                              .orgsDocs[index]
-                                                              .fileResponses?[e]
-                                                              .fileId,
-                                                          controller.uniqueId),
-                                                  borderRadius:
-                                                      BorderRadius.circular(40),
-                                                  child: SvgPicture.asset(
-                                                    SvgUtils.deleteMinusIcon,
-                                                    height: 16,
-                                                    width: 16,
-                                                    fit: BoxFit.fill,
+                                                if (controller
+                                                        .orgsDocs[index]
+                                                        .fileResponses?[e]
+                                                        .kycDocStatus
+                                                        ?.toLowerCase() !=
+                                                    'approve')
+                                                  InkWell(
+                                                    onTap: () =>
+                                                        controller.deleteFile(
+                                                            controller
+                                                                .orgsDocs[index]
+                                                                .fileResponses?[
+                                                                    e]
+                                                                .fileId,
+                                                            controller
+                                                                .uniqueId),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            40),
+                                                    child: SvgPicture.asset(
+                                                      SvgUtils.deleteMinusIcon,
+                                                      height: 16,
+                                                      width: 16,
+                                                      fit: BoxFit.fill,
+                                                    ),
                                                   ),
-                                                ),
                                               ],
                                             ),
                                           ),
