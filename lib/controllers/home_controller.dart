@@ -16,6 +16,7 @@ class HomeController extends GetxController {
   String? token;
   String? token_1;
   RxBool isTokenValid = false.obs;
+  RxBool isLoading = false.obs;
 
   @override
   void onInit() async {
@@ -37,7 +38,7 @@ class HomeController extends GetxController {
     if (token != null) {
       isTokenValid.value = true;
       await fetchOrganizationDoc(token: token);
-    } else{
+    } else {
       isTokenValid.value = false;
     }
   }
@@ -79,7 +80,7 @@ class HomeController extends GetxController {
     }
   }
 
-  Future<void> downloadFormat(String? formatUrl) async{
+  Future<void> downloadFormat(String? formatUrl) async {
     if (await canLaunchUrl(Uri.parse(formatUrl!))) {
       await launchUrl(Uri.parse(formatUrl), webOnlyWindowName: '_blank');
     } else {
@@ -88,7 +89,7 @@ class HomeController extends GetxController {
   }
 
   Future<void> deleteFile(String? fileId, String? uniqueId) async {
-    try{
+    try {
       final deleteFileRes = await ApiProvider()
           .deleteDocument(
         fileId: fileId ?? '',
@@ -104,10 +105,11 @@ class HomeController extends GetxController {
         SnackbarAlerts().snackbarAlert(
             title: 'Success', subtitle: 'Document removed successfully');
       }
-    } catch(e){}
+    } catch (e) {}
   }
 
   Future<void> uploadInvoice(int id, String uniqueId) async {
+    isLoading.value = true;
     final selectedFile = await FilePicker.platform.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf'],
@@ -120,26 +122,33 @@ class HomeController extends GetxController {
       final fileSize = fileBytes.lengthInBytes;
 
       if (fileType == 'pdf') {
-        await ApiProvider()
-            .uploadInvoice(
-          fileToUpload: fileBytes,
-          fileName: fileName,
-          fileType: fileType,
-          id: id,
-          uniqueId: uniqueId,
-        )
-            .then((value) async {
-          if (value != null) {
-            await fetchOrganizationDoc(token: token_1);
-            SnackbarAlerts().snackbarAlert(
-                title: 'Success', subtitle: 'File uploaded successfully');
-          }
-        }).catchError((e) {
+        if (fileSize <= 4 * 1024 * 1024) {
+          await ApiProvider()
+              .uploadInvoice(
+            fileToUpload: fileBytes,
+            fileName: fileName,
+            fileType: fileType,
+            id: id,
+            uniqueId: uniqueId,
+          )
+              .then((value) async {
+            if (value != null) {
+              await fetchOrganizationDoc(token: token_1);
+              SnackbarAlerts().snackbarAlert(
+                  title: 'Success', subtitle: 'File uploaded successfully');
+            }
+          }).catchError((e) {
+            SnackbarAlerts().snackbarError(
+              title: 'Error',
+              subtitle: 'Please upload a pdf of less than 4MB',
+            );
+          });
+        } else {
           SnackbarAlerts().snackbarError(
             title: 'Error',
-            subtitle: e.toString(),
+            subtitle: 'Please upload a pdf of less than 4MB',
           );
-        });
+        }
       } else {
         SnackbarAlerts().snackbarError(
           title: 'Alert',
@@ -147,10 +156,17 @@ class HomeController extends GetxController {
         );
       }
     }
+    isLoading.value = false;
   }
 
   void submitDocument() {
-    SnackbarAlerts().snackbarAlert(
-        title: 'Success', subtitle: 'Documents are submitted successfully');
+    final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
+    if(title == null){
+      SnackbarAlerts().snackbarAlert(
+          title: 'Success', subtitle: 'Documents are submitted successfully');
+    } else{
+      SnackbarAlerts().snackbarAlert(
+          title: 'Alert', subtitle: 'Please upload $title document.');
+    }
   }
 }
