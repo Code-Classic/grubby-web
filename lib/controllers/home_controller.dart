@@ -161,12 +161,12 @@ class HomeController extends GetxController {
 
   void submitDocument() {
     final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
-    if (title == null) {
+    if (title == null || title.toLowerCase() == 'other documents') {
       SnackbarAlerts().snackbarAlert(
           title: 'Success', subtitle: 'Documents are submitted successfully');
     } else {
       SnackbarAlerts().snackbarAlert(
-          title: 'Alert', subtitle: 'Please upload $title document.');
+          title: 'Alert', subtitle: 'Upload all documents before submitting.');
     }
   }
 }

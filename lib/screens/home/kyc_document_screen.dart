@@ -176,6 +176,7 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                               controller.orgsDocs[index].title ?? '-',
                               style: TextStyles.textfieldContent.copyWith(
                                   fontSize: 15,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColorUtils.blackColor),
                             ),
                             const SizedBox(width: 24),
