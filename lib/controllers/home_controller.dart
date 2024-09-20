@@ -15,13 +15,12 @@ class HomeController extends GetxController {
   RxInt docLength = 10.obs;
   String? token;
   String? token_1;
-  RxBool isTokenValid = true.obs;
+  RxBool isTokenValid = false.obs;
   RxBool isLoading = false.obs;
 
   @override
   void onInit() async {
-    await fetchOrganizationDoc(token: 'CwxXIMWP1726641610215');
-    //await fetchData();
+    await fetchData();
     super.onInit();
   }
 
@@ -47,7 +46,7 @@ class HomeController extends GetxController {
   Future<void> fetchOrganizationDoc({String? token}) async {
     final orgDoc = await ApiProvider()
         .getOrganizationDocuments(
-      uniqueId: 'CwxXIMWP1726641610215',
+      uniqueId: token!,
     )
         .catchError((e) {
       SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
@@ -162,10 +161,10 @@ class HomeController extends GetxController {
 
   void submitDocument() {
     final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
-    if(title == null){
+    if (title == null) {
       SnackbarAlerts().snackbarAlert(
           title: 'Success', subtitle: 'Documents are submitted successfully');
-    } else{
+    } else {
       SnackbarAlerts().snackbarAlert(
           title: 'Alert', subtitle: 'Please upload $title document.');
     }
