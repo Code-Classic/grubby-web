@@ -102,7 +102,7 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                       MouseRegion(
                                         cursor: SystemMouseCursors.click,
                                         child: SizedBox(
-                                          width: 181,
+                                          width: 141,
                                           height: 40,
                                           child: Material(
                                             surfaceTintColor:
@@ -118,7 +118,7 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                                   BorderRadius.circular(64),
                                               child: Center(
                                                 child: Text(
-                                                  "Submit Document",
+                                                  "Submit",
                                                   style: TextStyles.subTitle
                                                       .copyWith(
                                                           fontWeight:
@@ -168,14 +168,56 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          controller.orgsDocs[index].title ?? '-',
-                          style: TextStyles.textfieldContent.copyWith(
-                              fontSize: 15, color: AppColorUtils.blackColor),
-                        ),
-                        const SizedBox(
-                          width: 16,
+                        Row(
+                          children: [
+                            Text(
+                              controller.orgsDocs[index].title ?? '-',
+                              style: TextStyles.textfieldContent.copyWith(
+                                  fontSize: 15,
+                                  color: AppColorUtils.blackColor),
+                            ),
+                            const SizedBox(width: 24),
+                            if (controller.orgsDocs[index].formatNeeded == true)
+                              SizedBox(
+                                width: 140,
+                                child: InkWell(
+                                  onTap: () => controller.downloadFormat(
+                                      controller.orgsDocs[index].formatPath),
+                                  child: MouseRegion(
+                                    cursor: SystemMouseCursors.click,
+                                    child: Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.file_download_outlined,
+                                          color: AppColorUtils
+                                              .kFoundationPurple700,
+                                          size: 16,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          "Download Format",
+                                          style: TextStyles.textfieldContent
+                                              .copyWith(
+                                                  color: AppColorUtils
+                                                      .kFoundationPurple700),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            if (controller.orgsDocs[index].formatNeeded == true)
+                              const SizedBox(width: 8),
+                            if (controller.orgsDocs[index].formatNeeded == true)
+                              Text(
+                                "(Please use format before uploading)",
+                                style: TextStyles.textfieldContent.copyWith(
+                                    fontWeight: FontWeight.w300,
+                                    color: AppColorUtils.blackColor),
+                              ),
+                          ],
                         ),
                         if (controller
                             .orgsDocs[index].fileResponses!.isNotEmpty)
@@ -337,12 +379,12 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                                       .textfieldContent,
                                                 ),
                                                 if (controller
-                                                    .orgsDocs[index]
-                                                    .fileResponses?[e]
-                                                    .kycDocStatus
-                                                    ?.toLowerCase() !=
+                                                        .orgsDocs[index]
+                                                        .fileResponses?[e]
+                                                        .kycDocStatus
+                                                        ?.toLowerCase() !=
                                                     'approve')
-                                                const SizedBox(width: 24),
+                                                  const SizedBox(width: 24),
                                                 if (controller
                                                         .orgsDocs[index]
                                                         .fileResponses?[e]
@@ -404,49 +446,6 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                         ),
                                       ),
                                     ),
-                                  ),
-                                const SizedBox(width: 24),
-                                if (controller.orgsDocs[index].formatNeeded ==
-                                    true)
-                                  SizedBox(
-                                    width: 140,
-                                    child: InkWell(
-                                      onTap: () => controller.downloadFormat(
-                                          controller
-                                              .orgsDocs[index].formatPath),
-                                      child: MouseRegion(
-                                        cursor: SystemMouseCursors.click,
-                                        child: Row(
-                                          children: [
-                                            const Icon(
-                                              Icons.file_download_outlined,
-                                              color: AppColorUtils
-                                                  .kFoundationPurple700,
-                                              size: 16,
-                                            ),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              "Download Format",
-                                              style: TextStyles.textfieldContent
-                                                  .copyWith(
-                                                      color: AppColorUtils
-                                                          .kFoundationPurple700),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                if (controller.orgsDocs[index].formatNeeded ==
-                                    true)
-                                  const SizedBox(width: 8),
-                                if (controller.orgsDocs[index].formatNeeded ==
-                                    true)
-                                  Text(
-                                    "(Please use format before uploading)",
-                                    style: TextStyles.textfieldContent.copyWith(
-                                        fontWeight: FontWeight.w300,
-                                        color: AppColorUtils.blackColor),
                                   ),
                               ],
                             ),
