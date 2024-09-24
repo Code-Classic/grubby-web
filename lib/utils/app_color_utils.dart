@@ -57,7 +57,7 @@ class AppColorUtils {
   static const Color borderShadowColouredButton = Color.fromRGBO(0, 0, 0, 0.25);
   static const Color dividerColor =
       Color(0xffBCBCBC); // currently used in calendar divider
-
+  static const Color lightRedColor = Color(0xffFFDDD6);
   static const Color tileBackgroundColor = Color(0xffF8F9FF);
   // static const Color tableHeaderColor = Color.fromRGBO(233, 235, 248, 0.7);
   static final Color tableHeaderColor = Colors.deepPurple[50]!;

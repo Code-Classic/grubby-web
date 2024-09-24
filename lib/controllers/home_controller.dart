@@ -1,11 +1,14 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tijoree_current_onboard/utils/app_color_utils.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/organisation_model.dart';
 import '../network/api_provider.dart';
 import '../utils/snackbar_alerts.dart';
+import '../utils/text_styles.dart';
 
 class HomeController extends GetxController {
   RxList<DocumentList> orgsDocs = <DocumentList>[].obs;
@@ -15,12 +18,15 @@ class HomeController extends GetxController {
   RxInt docLength = 10.obs;
   String? token;
   String? token_1;
-  RxBool isTokenValid = false.obs;
+  RxString orgStatus = ''.obs;
+  RxBool isTokenValid = true.obs;
   RxBool isLoading = false.obs;
+  RxBool isFileUploaded = false.obs;
 
   @override
   void onInit() async {
-    await fetchData();
+    //await fetchData();
+    await fetchOrganizationDoc();
     super.onInit();
   }
 
@@ -46,7 +52,7 @@ class HomeController extends GetxController {
   Future<void> fetchOrganizationDoc({String? token}) async {
     final orgDoc = await ApiProvider()
         .getOrganizationDocuments(
-      uniqueId: token!,
+      uniqueId: 'CwxXIMWP1726641610215',
     )
         .catchError((e) {
       SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
@@ -57,6 +63,7 @@ class HomeController extends GetxController {
     uniqueId = jsonData.uniqueId;
     OrgName = jsonData.name;
     email = jsonData.email;
+    orgStatus.value = jsonData.orgStatus ?? '';
     docLength.value = jsonData.documentList!.length;
     orgsDocs.value = jsonData.documentList!;
     Uri uri = Uri.parse(jsonData.link!);
@@ -136,6 +143,10 @@ class HomeController extends GetxController {
               await fetchOrganizationDoc(token: token_1);
               SnackbarAlerts().snackbarAlert(
                   title: 'Success', subtitle: 'File uploaded successfully');
+              isFileUploaded.value = true;
+              await Future.delayed(const Duration(seconds: 2), () {
+                isFileUploaded.value = false;
+              });
             }
           }).catchError((e) {
             SnackbarAlerts().snackbarError(
@@ -159,14 +170,102 @@ class HomeController extends GetxController {
     isLoading.value = false;
   }
 
+  void openWarningDialog() {
+    Get.dialog(Dialog(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: Container(
+        width: 400,
+        height: 208,
+        decoration: BoxDecoration(
+          color: AppColorUtils.whiteColor,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Submit Documents',
+                style: TextStyles.mainVariantTitle.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AppColorUtils.blackColor),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Are you sure you want to submit the documents? Changes cannot be made after confirming.',
+                style: TextStyles.subTitle
+                    .copyWith(fontSize: 15, fontWeight: FontWeight.w300),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: Container(
+                      width: 100,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(72),
+                        color: AppColorUtils.backGroundColor,
+                      ),
+                      child: InkWell(
+                        onTap: () => Get.back(),
+                        borderRadius: BorderRadius.circular(72),
+                        child: Center(
+                          child: Text(
+                            'Cancel',
+                            style: TextStyles.subTitle
+                                .copyWith(color: AppColorUtils.blackColor),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: Container(
+                      width: 110,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(72),
+                        color: AppColorUtils.kFoundationPurple700,
+                      ),
+                      child: InkWell(
+                        onTap: () {
+                          Get.back();
+                          SnackbarAlerts().snackbarAlert(
+                              title: 'Success', subtitle: 'Documents are submitted successfully');
+                        },
+                        borderRadius: BorderRadius.circular(72),
+                        child: Center(
+                          child: Text(
+                            'Confirm',
+                            style: TextStyles.subTitle
+                                .copyWith(color: AppColorUtils.whiteColor),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    ));
+  }
+
   void submitDocument() {
     final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
     if (title == null || title.toLowerCase() == 'other documents') {
-      SnackbarAlerts().snackbarAlert(
-          title: 'Success', subtitle: 'Documents are submitted successfully');
+      openWarningDialog();
     } else {
       SnackbarAlerts().snackbarAlert(
-          title: 'Alert', subtitle: 'Upload all documents before submitting.');
+          title: 'Error', subtitle: 'Upload all documents before submitting.');
     }
   }
 }
