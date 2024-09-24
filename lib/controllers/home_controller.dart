@@ -69,6 +69,23 @@ class HomeController extends GetxController {
     token_1 = uri.queryParameters['i'];
   }
 
+  Future<void> submitDocsApi({String? uniqueId}) async {
+    final submitResponse = await ApiProvider()
+        .submitDocument(
+      uniqueId: uniqueId!,
+    )
+        .catchError((e) {
+      SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
+      return null;
+    });
+
+    if (submitResponse == 'KYC Submitted Send Successfully !') {
+      Get.back();
+      SnackbarAlerts().snackbarAlert(
+          title: 'Success', subtitle: 'Documents are submitted successfully');
+    }
+  }
+
   Future<void> downloadFile(String preSignedUrl) async {
     // final signedUrl = await ApiProvider()
     //     .getSignedUrl(
@@ -234,9 +251,7 @@ class HomeController extends GetxController {
                       ),
                       child: InkWell(
                         onTap: () {
-                          Get.back();
-                          SnackbarAlerts().snackbarAlert(
-                              title: 'Success', subtitle: 'Documents are submitted successfully');
+                          submitDocsApi(uniqueId: uniqueId);
                         },
                         borderRadius: BorderRadius.circular(72),
                         child: Center(
@@ -259,12 +274,18 @@ class HomeController extends GetxController {
   }
 
   void submitDocument() {
-    final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
-    if (title == null || title.toLowerCase() == 'other documents') {
-      openWarningDialog();
+    final isDocEmpty = orgsDocs.any((e) => e.fileResponses!.isEmpty);
+    if (isDocEmpty == true) {
+      final title = orgsDocs.firstWhere((e) => e.fileResponses!.isEmpty).title;
+      if (title?.toLowerCase() == 'other documents') {
+        openWarningDialog();
+      } else {
+        SnackbarAlerts().snackbarAlert(
+            title: 'Error',
+            subtitle: 'Upload all documents before submitting.');
+      }
     } else {
-      SnackbarAlerts().snackbarAlert(
-          title: 'Error', subtitle: 'Upload all documents before submitting.');
+      openWarningDialog();
     }
   }
 }

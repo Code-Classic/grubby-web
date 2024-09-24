@@ -72,7 +72,8 @@ class ApiProvider {
     try {
       Directory? directory;
       if (Platform.isWindows) {
-        directory = Directory('${Platform.environment['USERPROFILE']}\\Desktop');
+        directory =
+            Directory('${Platform.environment['USERPROFILE']}\\Desktop');
       } else if (Platform.isLinux || Platform.isMacOS) {
         directory = Directory('${Platform.environment['HOME']}/Desktop');
       }
@@ -133,5 +134,32 @@ class ApiProvider {
       }
     });
     return response.data;
+  }
+
+  Future submitDocument({
+    String? uniqueId,
+  }) async {
+    final payload = {
+      'uniqueId': uniqueId,
+    };
+    payload.removeWhere((key, value) => value == null);
+    final resp = await _apiHelper
+        .apiPut('/utility-mail/doc-collection/submit',
+            servicePath: '', query: payload, contentType: 'application/json')
+        .catchError(
+      (e) {
+        final error = e.response?.data;
+        if (error != null && error is ErrorModel) {
+          throw error.displayError;
+        } else {
+          SnackbarAlerts().snackbarError();
+        }
+      },
+    );
+    if (resp.data != null) {
+      return resp.data;
+    } else {
+      return null;
+    }
   }
 }
