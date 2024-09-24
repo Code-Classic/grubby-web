@@ -19,14 +19,13 @@ class HomeController extends GetxController {
   String? token;
   String? token_1;
   RxString orgStatus = ''.obs;
-  RxBool isTokenValid = true.obs;
+  RxBool isTokenValid = false.obs;
   RxBool isLoading = false.obs;
   RxBool isFileUploaded = false.obs;
 
   @override
   void onInit() async {
-    //await fetchData();
-    await fetchOrganizationDoc();
+    await fetchData();
     super.onInit();
   }
 
@@ -52,7 +51,7 @@ class HomeController extends GetxController {
   Future<void> fetchOrganizationDoc({String? token}) async {
     final orgDoc = await ApiProvider()
         .getOrganizationDocuments(
-      uniqueId: 'CwxXIMWP1726641610215',
+      uniqueId: token!,
     )
         .catchError((e) {
       SnackbarAlerts().snackbarError(title: 'Error', subtitle: e.toString());
