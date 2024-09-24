@@ -98,39 +98,67 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                               color: AppColorUtils.blackColor,
                                               fontSize: 18),
                                     ),
-                                    if (controller.orgsDocs.isNotEmpty)
-                                      MouseRegion(
-                                        cursor: SystemMouseCursors.click,
-                                        child: SizedBox(
-                                          width: 141,
-                                          height: 40,
-                                          child: Material(
-                                            surfaceTintColor:
-                                                AppColorUtils.backGroundColor,
-                                            color: AppColorUtils
-                                                .kFoundationPurple700,
-                                            borderRadius:
-                                                BorderRadius.circular(64),
-                                            child: InkWell(
-                                              onTap: () =>
-                                                  controller.submitDocument(),
-                                              borderRadius:
-                                                  BorderRadius.circular(64),
-                                              child: Center(
-                                                child: Text(
-                                                  "Submit",
-                                                  style: TextStyles.subTitle
-                                                      .copyWith(
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: AppColorUtils
-                                                              .whiteColor),
+                                    Obx(
+                                      () => Row(
+                                        children: [
+                                          if (controller.isFileUploaded.value ==
+                                              true)
+                                            Text(
+                                              'Your progress has been saved to draft',
+                                              style: TextStyles.textfieldContent
+                                                  .copyWith(
+                                                      color: AppColorUtils
+                                                          .blackColor
+                                                          .withOpacity(0.75),
+                                                      fontWeight:
+                                                          FontWeight.w300),
+                                            ),
+                                          const SizedBox(width: 24),
+                                          if (controller.orgsDocs.isNotEmpty)
+                                            if (controller.orgStatus
+                                                    .toLowerCase() !=
+                                                'approve')
+                                              MouseRegion(
+                                                cursor:
+                                                    SystemMouseCursors.click,
+                                                child: SizedBox(
+                                                  width: 141,
+                                                  height: 40,
+                                                  child: Material(
+                                                    surfaceTintColor:
+                                                        AppColorUtils
+                                                            .backGroundColor,
+                                                    color: AppColorUtils
+                                                        .kFoundationPurple700,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            64),
+                                                    child: InkWell(
+                                                      onTap: () => controller
+                                                          .submitDocument(),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              64),
+                                                      child: Center(
+                                                        child: Text(
+                                                          "Submit",
+                                                          style: TextStyles
+                                                              .subTitle
+                                                              .copyWith(
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  color: AppColorUtils
+                                                                      .whiteColor),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
-                                            ),
-                                          ),
-                                        ),
+                                        ],
                                       ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -329,7 +357,14 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                       child: Material(
                                         surfaceTintColor:
                                             AppColorUtils.backGroundColor,
-                                        color: AppColorUtils.kTableBorderColor,
+                                        color: controller
+                                                    .orgsDocs[index]
+                                                    .fileResponses?[e]
+                                                    .kycDocStatus
+                                                    ?.toLowerCase() ==
+                                                'reject'
+                                            ? AppColorUtils.lightRedColor
+                                            : AppColorUtils.kTableBorderColor,
                                         borderRadius: BorderRadius.circular(72),
                                         child: InkWell(
                                           onTap: () => controller.downloadFile(
@@ -432,17 +467,37 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                       elevation: 4,
                                       borderRadius: BorderRadius.circular(64),
                                       child: InkWell(
-                                        onTap: () => controller.uploadInvoice(
-                                            controller.orgsDocs[index].id!,
-                                            controller.uniqueId!),
+                                        onTap: () {
+                                          if (controller
+                                              .orgsDocs[index].fileResponses!
+                                              .every((h) =>
+                                                  h.kycDocStatus
+                                                      ?.toLowerCase() ==
+                                                  'approve')) {
+                                          } else {
+                                            controller.uploadInvoice(
+                                                controller.orgsDocs[index].id!,
+                                                controller.uniqueId!);
+                                          }
+                                        },
                                         borderRadius: BorderRadius.circular(64),
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 19, vertical: 9),
-                                          child: SvgPicture.asset(
-                                            SvgUtils.addFileIcon,
-                                            height: 16,
-                                            width: 16,
+                                          child: Opacity(
+                                            opacity: controller.orgsDocs[index]
+                                                    .fileResponses!
+                                                    .every((h) =>
+                                                        h.kycDocStatus
+                                                            ?.toLowerCase() ==
+                                                        'approve')
+                                                ? 0.3
+                                                : 1,
+                                            child: SvgPicture.asset(
+                                              SvgUtils.addFileIcon,
+                                              height: 16,
+                                              width: 16,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -453,6 +508,22 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                           ),
                       ],
                     ),
+                    if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
+                      if (controller
+                              .orgsDocs[index].fileResponses?.first.kycDocStatus
+                              ?.toLowerCase() ==
+                          'reject')
+                        const SizedBox(height: 16),
+                    if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
+                      if (controller
+                              .orgsDocs[index].fileResponses?.first.kycDocStatus
+                              ?.toLowerCase() ==
+                          'reject')
+                        Text(
+                          'Document not satisfactory, please review and replace.',
+                          style: TextStyles.textfieldContent
+                              .copyWith(color: AppColorUtils.mediumRed),
+                        ),
                   ],
                 ),
               ),
