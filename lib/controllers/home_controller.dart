@@ -135,7 +135,7 @@ class HomeController extends GetxController {
     isLoading.value = true;
     final selectedFile = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['pdf'],
+      allowedExtensions: ['pdf', 'xls', 'png', 'jpg', 'webp', 'doc'],
     );
 
     if (selectedFile != null) {
@@ -144,7 +144,7 @@ class HomeController extends GetxController {
       final fileType = selectedFile.files.first.extension!;
       final fileSize = fileBytes.lengthInBytes;
 
-      if (fileType == 'pdf') {
+      // if (fileType == 'pdf') {
         if (fileSize <= 4 * 1024 * 1024) {
           await ApiProvider()
               .uploadInvoice(
@@ -167,21 +167,21 @@ class HomeController extends GetxController {
           }).catchError((e) {
             SnackbarAlerts().snackbarError(
               title: 'Error',
-              subtitle: 'Please upload a pdf of less than 4MB',
+              subtitle: 'Please upload a file of less than 4MB',
             );
           });
         } else {
           SnackbarAlerts().snackbarError(
             title: 'Error',
-            subtitle: 'Please upload a pdf of less than 4MB',
+            subtitle: 'Please upload a file of less than 4MB',
           );
         }
-      } else {
-        SnackbarAlerts().snackbarError(
-          title: 'Alert',
-          subtitle: 'Please select a pdf file',
-        );
-      }
+      // } else {
+      //   SnackbarAlerts().snackbarError(
+      //     title: 'Alert',
+      //     subtitle: 'Please select a pdf file',
+      //   );
+      // }
     }
     isLoading.value = false;
   }
