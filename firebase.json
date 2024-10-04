@@ -1,8 +1,8 @@
 {
   "hosting": [
     {
-      "site": "dev-kyc-tijoree",
       "public": "build/web",
+      "site": "dev-kyc-tijoree",
       "ignore": [
         "firebase.json",
         "**/.*",
@@ -16,8 +16,8 @@
       ]
     },
     {
-      "site": "stage-kyc-tijoree",
       "public": "build/web",
+      "site": "stage-kyc-tijoree",
       "ignore": [
         "firebase.json",
         "**/.*",
@@ -30,5 +30,28 @@
         }
       ]
     }
-  ]
+  ],
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "tijoree-ccc-2bec9",
+          "appId": "1:675201298033:android:a958c01bc292982025f5d0",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "tijoree-ccc-2bec9",
+          "configurations": {
+            "android": "1:675201298033:android:a958c01bc292982025f5d0",
+            "ios": "1:675201298033:ios:ae63e9f4c829856d25f5d0",
+            "macos": "1:675201298033:ios:ae63e9f4c829856d25f5d0",
+            "web": "1:675201298033:web:10df01a098116ba725f5d0",
+            "windows": "1:675201298033:web:d6148ce722eb7d0f25f5d0"
+          }
+        }
+      }
+    }
+  }
 }
