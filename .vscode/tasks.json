@@ -2,7 +2,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "flutter",
+			"type": "shell",
 			"command": "flutter build web --release ; firebase deploy --only hosting:stage-kyc-tijoree",
 			"group": "build",
 			"problemMatcher": [],
