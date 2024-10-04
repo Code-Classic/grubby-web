@@ -8,6 +8,22 @@
 			"problemMatcher": [],
 			"label": "Build & Deploy -dev",
 			"detail": ""
-		}
+		},
+		{
+            "label": "Build Open Web --prod",
+            "type": "shell",
+            "command": "flutter build web --release --csp --pwa-strategy=none && cd build && zip \"client_ccc_$(date +\"%d_%m\").zip\" web && open .",
+            "windows": {
+                "command": "flutter build web --release --csp --pwa-strategy=none; cd build; $version = (Select-String -Path ../pubspec.yaml -Pattern '^version:') -replace '.*version: (\\d+\\.\\d+\\.\\d+)(\\+.*)?', '$1'; Compress-Archive -Path web -DestinationPath \"client_ccc_v$($version).zip\"; start .; git tag v$($version) ; git push --tags"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
 	]
 }
