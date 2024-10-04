@@ -9,7 +9,6 @@ import 'package:tijoree_current_onboard/utils/connectivity_state_checker.dart';
 import 'package:url_strategy/url_strategy.dart';
 
 Future<void> main() async {
-  setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -18,6 +17,6 @@ Future<void> main() async {
     name: EnvConstants.stage,
     color: Colors.blueAccent,
   );
-  Get.put(ConnectionManagerController());
+  Get.put(ConnectivityStateService());
   runApp(const MyApp());
 }
