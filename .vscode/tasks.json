@@ -3,10 +3,26 @@
 	"tasks": [
 		{
 			"type": "shell",
-			"command": "flutter build web --release ; firebase deploy --only hosting:stage-kyc-tijoree",
+			"command": "flutter build web --release ; firebase deploy --only hosting:dev-kyc-tijoree",
 			"group": "build",
 			"problemMatcher": [],
 			"label": "Build & Deploy -dev",
+			"detail": ""
+		},
+		{
+			"type": "shell",
+			"command": "flutter build web --release ; firebase deploy --only hosting:stage-kyc-tijoree",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "Build & Deploy -stage",
+			"detail": ""
+		},
+		{
+			"type": "shell",
+			"command": "flutter build web --release ; firebase deploy --only hosting:prod-kyc-tijoree",
+			"group": "build",
+			"problemMatcher": [],
+			"label": "Build & Deploy -pre-prod",
 			"detail": ""
 		}
 	]
