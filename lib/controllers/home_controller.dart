@@ -149,9 +149,10 @@ class HomeController extends GetxController {
     });
 
     if (submitResponse == 'KYC Submitted Send Successfully !') {
-      Get.back();
+      Get.close();
       SnackbarAlerts().snackbarAlert(
           title: 'Success', subtitle: 'Documents are submitted successfully');
+      await fetchOrganizationDoc(token: token_1);
     }
   }
 
@@ -296,7 +297,9 @@ class HomeController extends GetxController {
                         color: AppColorUtils.backGroundColor,
                       ),
                       child: InkWell(
-                        onTap: () => Get.back(),
+                        onTap: () {
+                          Get.close();
+                        },
                         borderRadius: BorderRadius.circular(72),
                         child: Center(
                           child: Text(
