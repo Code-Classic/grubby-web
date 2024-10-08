@@ -71,7 +71,7 @@ class HomeController extends GetxController {
     Uri uri = Uri.parse(jsonData.link!);
     token_1 = uri.queryParameters['i'];
 
-    timer = Timer(const Duration(minutes: 1), () {
+    timer = Timer(const Duration(minutes: 5), () {
       timer?.cancel();
       Get.dialog(
           Dialog(
