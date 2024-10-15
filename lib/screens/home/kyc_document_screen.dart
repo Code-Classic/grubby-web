@@ -117,7 +117,7 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                                           if (controller.orgsDocs.isNotEmpty)
                                             if (controller.orgStatus.value
                                                     .toLowerCase() !=
-                                                'approve' && controller.orgStatus.value
+                                                'approved' && controller.orgStatus.value
                                                 .toLowerCase() !=
                                                 'uploaded')
                                               MouseRegion(
