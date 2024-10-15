@@ -1,54 +1,72 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:tijoree_current_onboard/utils/helper_functions.dart';
+import 'package:get/get.dart' hide Response;
 
-class ConnectionManagerController extends GetxController {
+class ConnectivityStateService extends GetxService {
+  late StreamSubscription<List<ConnectivityResult>> _connectivitySubscription;
   final Connectivity _connectivity = Connectivity();
+  bool _isConnected = true;
+  bool _previousResult = true;
 
-  late StreamSubscription _streamSubscription;
-
-  ConnectivityResult _connectivityResult = ConnectivityResult.wifi;
+  // String get ipAddress => _connectivity.i
 
   @override
-  onReady() {
+  void onReady() {
     super.onReady();
-    getConnectivityType();
-    _streamSubscription =
-        _connectivity.onConnectivityChanged.listen(_updateState);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      initConnectivity();
+      _connectivitySubscription =
+          _connectivity.onConnectivityChanged.listen(_updateState);
+    });
   }
 
-  Future<void> getConnectivityType() async {
-    ConnectivityResult? connectivityResult;
-    try {
-      connectivityResult = await (_connectivity.checkConnectivity());
-    } on PlatformException catch (e) {}
-    return _updateState(connectivityResult!);
+  Future<void> initConnectivity() async {
+    List<ConnectivityResult> connectivityResult;
+    connectivityResult = await _connectivity.checkConnectivity();
+    return _updateState(connectivityResult);
   }
 
-  _updateState(ConnectivityResult result) {
-    if (result != _connectivityResult) {
-      _connectivityResult = result;
-      if (_connectivityResult == ConnectivityResult.mobile ||
-          _connectivityResult == ConnectivityResult.wifi) {
-        HelperFunctions.snackBarAlert(
-            title: 'Note ', subtitle: 'Internet connection has been restored ');
-      } else if (_connectivityResult == ConnectivityResult.none) {
-        HelperFunctions.snackBarError(
-            title: 'Alert ', subtitle: 'Internet connection not found ');
-      } else {
-        HelperFunctions.snackBarError(
-            title: 'Error', subtitle: 'Failed to get connection type');
-      }
+  void _updateState(List<ConnectivityResult> result) {
+    _isConnected = !result.contains(ConnectivityResult.none);
+    if (!(Get.context?.mounted ?? false)) return;
+    if (_isConnected) {
+      if (_previousResult) return;
+      _previousResult = true;
+      Get
+        ..closeAllSnackbars()
+        ..showSnackbar(
+          const GetSnackBar(
+            title: 'Note',
+            message: 'Internet connection has been restored',
+            duration: Duration(milliseconds: 1500),
+            backgroundColor: Colors.green,
+            icon: Icon(
+              Icons.check_circle_outline,
+              color: Colors.white,
+            ),
+          ),
+        );
+    } else {
+      _previousResult = false;
+      Get.showSnackbar(
+        const GetSnackBar(
+          title: 'Alert ',
+          message: 'Internet connection not found',
+          backgroundColor: Colors.red,
+          icon: Icon(
+            Icons.error_outline,
+            color: Colors.white,
+          ),
+        ),
+      );
     }
   }
 
   @override
   void onClose() {
-    _streamSubscription.cancel();
+    _connectivitySubscription.cancel();
+    super.onClose();
   }
 }

@@ -57,7 +57,8 @@ class HelperFunctions {
         // icon: Icon(Icons.error, color: AppColorUtils.mediumRed),
         leftBarIndicatorColor: AppColorUtils.mediumRed,
         // instantInit: false,
-        snackPosition: SnackPosition.TOP,
+              snackPosition: SnackPosition.top,
+
         backgroundColor: AppColorUtils.whiteColor,
         borderRadius: 20,
         margin: const EdgeInsets.all(15),
@@ -72,7 +73,8 @@ class HelperFunctions {
   static void snackBarAlert({required String title, required String subtitle}) {
     Get.snackbar(title, subtitle,
         // instantInit: false,
-        snackPosition: SnackPosition.TOP,
+              snackPosition: SnackPosition.top,
+
         backgroundColor: AppColorUtils.whiteColor,
         leftBarIndicatorColor: AppColorUtils.blueColor,
         maxWidth: 250,
