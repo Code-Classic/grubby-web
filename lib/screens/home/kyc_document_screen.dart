@@ -35,19 +35,26 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
-                                'This link is invalid'.tr,
-                                style: TextStyles.mainVariantTitle,
-                                textAlign: TextAlign.center,
+                              Semantics(
+                                label: 'Invalid Link Message',
+                                hint: 'Displays the message when the link is invalid',
+                                child: Text(
+                                  'This link is invalid'.tr,
+                                  style: TextStyles.mainVariantTitle,
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                               const SizedBox(
                                 height: 25,
                               ),
-                              Text(
-                                'Please contact Tijoree to receive a new URL. The URL will be active for 24 hours'
-                                    .tr,
-                                style: TextStyles.warningSubTitle,
-                                textAlign: TextAlign.center,
+                              Semantics(
+                                label: 'Link Expiry Information',
+                                child: Text(
+                                  'Please contact Tijoree to receive a new URL. The URL will be active for 24 hours'
+                                      .tr,
+                                  style: TextStyles.warningSubTitle,
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                             ],
                           ),
@@ -56,112 +63,137 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                     : Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                            Image.asset(
-                              PngUtils.tijoreeLogo,
-                              width: 100,
+                        children: <Widget>[
+                            Semantics(
+                              label: 'Tijoree Logo',
+                              hint: 'Tijoree company logo',
+                              child: Image.asset(
+                                PngUtils.tijoreeLogo,
+                                width: 100,
+                              ),
                             ),
                             const SizedBox(height: 16),
-                            Text(
-                              'Onboarding KYC for Tijoree',
-                              style: TextStyles.mainVariantTitle.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColorUtils.blackColor),
+                            Semantics(
+                              label: 'KYC Onboarding Title',
+                              child: Text(
+                                'Onboarding KYC for Tijoree',
+                                style: TextStyles.mainVariantTitle.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColorUtils.blackColor),
+                              ),
                             ),
                             const SizedBox(height: 16),
-                            Text(
-                              'Please note that this portal’s file sharing follows a more secure file transfer process than standard email channels with bank-grade 256-bit and 2-way SSL encryption. These documents will not be shared with any entity other than the relevant partner bank.',
-                              style: TextStyles.subTitle.copyWith(
-                                  color: AppColorUtils.blackColor
-                                      .withOpacity(0.8)),
+                            Semantics(
+                              label: 'File Sharing Security Information',
+                              child: Text(
+                                'Please note that this portal’s file sharing follows a more secure file transfer process than standard email channels with bank-grade 256-bit and 2-way SSL encryption. These documents will not be shared with any entity other than the relevant partner bank.',
+                                style: TextStyles.subTitle.copyWith(
+                                    color: AppColorUtils.blackColor
+                                        .withOpacity(0.8)),
+                              ),
                             ),
                             const SizedBox(
                               height: 24,
                             ),
-                            Container(
-                              decoration: BoxDecoration(
-                                  borderRadius: const BorderRadius.only(
-                                      topLeft: Radius.circular(20),
-                                      topRight: Radius.circular(20)),
-                                  border: Border.all(
-                                      color: AppColorUtils.kTableBorderColor)),
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Document Name',
-                                      style: TextStyles.successSubTitle
-                                          .copyWith(
-                                              color: AppColorUtils.blackColor,
-                                              fontSize: 18),
-                                    ),
-                                    Obx(
-                                      () => Row(
-                                        children: [
-                                          if (controller.isFileUploaded.value ==
-                                              true)
-                                            Text(
-                                              'Your progress has been saved to draft',
-                                              style: TextStyles.textfieldContent
-                                                  .copyWith(
+                            Semantics(
+                              label: 'Document Submission Section',
+                              hint: 'Shows document submission options',
+                              child: Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(20),
+                                        topRight: Radius.circular(20)),
+                                    border: Border.all(
+                                        color: AppColorUtils.kTableBorderColor)),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Semantics(
+                                        label: 'Document Name Title',
+                                        child: Text(
+                                          'Document Name',
+                                          style: TextStyles.successSubTitle
+                                              .copyWith(
+                                                  color: AppColorUtils.blackColor,
+                                                  fontSize: 18),
+                                        ),
+                                      ),
+                                      Obx(
+                                        () => Row(
+                                          children: [
+                                            if (controller.isFileUploaded.value ==
+                                                true)
+                                              Semantics(
+                                                label: 'Draft Save Message',
+                                                child: Text(
+                                                  'Your progress has been saved to draft',
+                                                  style: TextStyles.textfieldContent
+                                                      .copyWith(
+                                                          color: AppColorUtils
+                                                              .blackColor
+                                                              .withOpacity(0.75),
+                                                          fontWeight:
+                                                              FontWeight.w300),
+                                                ),
+                                              ),
+                                            const SizedBox(width: 24),
+                                            if (controller.orgsDocs.isNotEmpty)
+                                              if (controller.orgStatus.value
+                                                          .toLowerCase() !=
+                                                      'approved' &&
+                                                  controller.orgStatus.value
+                                                          .toLowerCase() !=
+                                                      'uploaded')
+                                                MouseRegion(
+                                                  cursor:
+                                                      SystemMouseCursors.click,
+                                                  child: SizedBox(
+                                                    width: 141,
+                                                    height: 40,
+                                                    child: Material(
+                                                      surfaceTintColor:
+                                                          AppColorUtils
+                                                              .backGroundColor,
                                                       color: AppColorUtils
-                                                          .blackColor
-                                                          .withOpacity(0.75),
-                                                      fontWeight:
-                                                          FontWeight.w300),
-                                            ),
-                                          const SizedBox(width: 24),
-                                          if (controller.orgsDocs.isNotEmpty)
-                                            if (controller.orgStatus.value
-                                                    .toLowerCase() !=
-                                                'approved' && controller.orgStatus.value
-                                                .toLowerCase() !=
-                                                'uploaded')
-                                              MouseRegion(
-                                                cursor:
-                                                    SystemMouseCursors.click,
-                                                child: SizedBox(
-                                                  width: 141,
-                                                  height: 40,
-                                                  child: Material(
-                                                    surfaceTintColor:
-                                                        AppColorUtils
-                                                            .backGroundColor,
-                                                    color: AppColorUtils
-                                                        .kFoundationPurple700,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            64),
-                                                    child: InkWell(
-                                                      onTap: () => controller
-                                                          .submitDocument(),
+                                                          .kFoundationPurple700,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               64),
-                                                      child: Center(
-                                                        child: Text(
-                                                          "Submit",
-                                                          style: TextStyles
-                                                              .subTitle
-                                                              .copyWith(
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500,
-                                                                  color: AppColorUtils
-                                                                      .whiteColor),
+                                                      child: InkWell(
+                                                        onTap: () => controller
+                                                            .submitDocument(),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                64),
+                                                        child: Center(
+                                                          child: Semantics(
+                                                            label: 'Submit Button',
+                                                            hint: 'Submit the KYC documents',
+                                                            child: Text(
+                                                              "Submit",
+                                                              style: TextStyles
+                                                                  .subTitle
+                                                                  .copyWith(
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                      color: AppColorUtils
+                                                                          .whiteColor),
+                                                            ),
+                                                          ),
                                                         ),
                                                       ),
                                                     ),
                                                   ),
                                                 ),
-                                              ),
-                                        ],
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -181,352 +213,393 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
         () => ListView.builder(
           itemCount: controller.orgsDocs.length,
           itemBuilder: (context, index) {
-            return Material(
-              color: AppColorUtils.whiteColor,
-              borderRadius: BorderRadius.circular(8),
-              borderOnForeground: true,
-              child: Container(
-                padding: const EdgeInsets.all(16.0),
-                decoration: const BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(color: AppColorUtils.kTableBorderColor),
-                    left: BorderSide(color: AppColorUtils.kTableBorderColor),
-                    right: BorderSide(color: AppColorUtils.kTableBorderColor),
+            return Semantics(
+              label: 'Document item ${index + 1}',
+              child: Material(
+                color: AppColorUtils.whiteColor,
+                borderRadius: BorderRadius.circular(8),
+                borderOnForeground: true,
+                child: Container(
+                  padding: const EdgeInsets.all(16.0),
+                  decoration: const BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(color: AppColorUtils.kTableBorderColor),
+                      left: BorderSide(color: AppColorUtils.kTableBorderColor),
+                      right: BorderSide(color: AppColorUtils.kTableBorderColor),
+                    ),
                   ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              controller.orgsDocs[index].title ?? '-',
-                              style: TextStyles.textfieldContent.copyWith(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColorUtils.blackColor),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Semantics(
+                                label: 'Document title',
+                                child: Text(
+                                  controller.orgsDocs[index].title ?? '-',
+                                  style: TextStyles.textfieldContent.copyWith(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColorUtils.blackColor),
+                                ),
+                              ),
+                              const SizedBox(width: 24),
+                              if (controller.orgsDocs[index].formatNeeded == true)
+                                Semantics(
+                                  label: 'Download format link',
+                                  child: SizedBox(
+                                    width: 140,
+                                    child: InkWell(
+                                      onTap: () => controller.downloadFormat(
+                                          controller.orgsDocs[index].formatPath),
+                                      child: MouseRegion(
+                                        cursor: SystemMouseCursors.click,
+                                        child: Semantics(
+                                          label: 'Document uploaded status',
+                                          child: Row(
+                                            children: [
+                                              const Icon(
+                                                Icons.file_download_outlined,
+                                                color: AppColorUtils
+                                                    .kFoundationPurple700,
+                                                size: 16,
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                "Download Format",
+                                                style: TextStyles.textfieldContent
+                                                    .copyWith(
+                                                        color: AppColorUtils
+                                                            .kFoundationPurple700),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              if (controller.orgsDocs[index].formatNeeded == true)
+                                const SizedBox(width: 8),
+                              if (controller.orgsDocs[index].formatNeeded == true)
+                                Semantics(
+                                  label: 'Format instruction',
+                                  child: Text(
+                                    "(Please use format before uploading)",
+                                    style: TextStyles.textfieldContent.copyWith(
+                                        fontWeight: FontWeight.w300,
+                                        color: AppColorUtils.blackColor),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          if (controller
+                              .orgsDocs[index].fileResponses!.isNotEmpty)
+                            Semantics(
+                              label: 'Uploaded status indicator',
+                              child: SizedBox(
+                                width: 85,
+                                height: 24,
+                                child: Material(
+                                  surfaceTintColor: AppColorUtils.backGroundColor,
+                                  color: AppColorUtils.whiteColor,
+                                  borderRadius: BorderRadius.circular(72),
+                                  elevation: 2,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      const Icon(
+                                        Icons.check_circle,
+                                        size: 14,
+                                        color: AppColorUtils.successColor,
+                                      ),
+                                      const SizedBox(width: 4),
+                                      Text(
+                                        "Uploaded",
+                                        style: TextStyles.textfieldHeader.copyWith(
+                                            color: AppColorUtils.blackColor),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                            const SizedBox(width: 24),
-                            if (controller.orgsDocs[index].formatNeeded == true)
-                              SizedBox(
-                                width: 140,
-                                child: InkWell(
-                                  onTap: () => controller.downloadFormat(
-                                      controller.orgsDocs[index].formatPath),
-                                  child: MouseRegion(
-                                    cursor: SystemMouseCursors.click,
+                        ],
+                      ),
+                      if (controller.orgsDocs[index].description != null)
+                        const SizedBox(
+                          height: 8,
+                        ),
+                      if (controller.orgsDocs[index].description != null)
+                        Semantics(
+                          label: 'Document description',
+                          child: Padding(
+                            padding: const EdgeInsets.only(right: 150),
+                            child: Text(
+                              controller.orgsDocs[index].description!,
+                              style: TextStyles.textfieldContent.copyWith(
+                                  fontWeight: FontWeight.w300,
+                                  color: AppColorUtils.mediumRed),
+                              overflow: TextOverflow.ellipsis,
+                              maxLines: 3,
+                            ),
+                          ),
+                        ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      Row(
+                        children: [
+                          if (controller.orgsDocs[index].fileResponses!.isEmpty)
+                            Semantics(
+                              label: 'Upload file button',
+                              child: SizedBox(
+                                width: 124,
+                                height: 36,
+                                child: Material(
+                                  surfaceTintColor: AppColorUtils.backGroundColor,
+                                  color: AppColorUtils.whiteColor,
+                                  borderRadius: BorderRadius.circular(72),
+                                  elevation: 4,
+                                  child: InkWell(
+                                    onTap: () => controller.uploadInvoice(
+                                        controller.orgsDocs[index].id!,
+                                        controller.uniqueId!),
+                                    borderRadius: BorderRadius.circular(72),
                                     child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        const Icon(
-                                          Icons.file_download_outlined,
-                                          color: AppColorUtils
-                                              .kFoundationPurple700,
-                                          size: 16,
+                                        SvgPicture.asset(
+                                          SvgUtils.addFileIcon,
+                                          height: 18,
+                                          width: 18,
+                                          //fit: BoxFit.scaleDown,
                                         ),
                                         const SizedBox(width: 4),
                                         Text(
-                                          "Download Format",
-                                          style: TextStyles.textfieldContent
-                                              .copyWith(
-                                                  color: AppColorUtils
-                                                      .kFoundationPurple700),
-                                        ),
+                                          "Upload File",
+                                          style: Get.textTheme.bodyMedium?.copyWith(
+                                              fontSize: 15,
+                                              height: 0,
+                                              color: AppColorUtils
+                                                  .kFoundationPurple700),
+                                        )
                                       ],
                                     ),
                                   ),
                                 ),
                               ),
-                            if (controller.orgsDocs[index].formatNeeded == true)
-                              const SizedBox(width: 8),
-                            if (controller.orgsDocs[index].formatNeeded == true)
-                              Text(
-                                "(Please use format before uploading)",
-                                style: TextStyles.textfieldContent.copyWith(
-                                    fontWeight: FontWeight.w300,
-                                    color: AppColorUtils.blackColor),
-                              ),
-                          ],
-                        ),
-                        if (controller
-                            .orgsDocs[index].fileResponses!.isNotEmpty)
-                          SizedBox(
-                            width: 85,
-                            height: 24,
-                            child: Material(
-                              surfaceTintColor: AppColorUtils.backGroundColor,
-                              color: AppColorUtils.whiteColor,
-                              borderRadius: BorderRadius.circular(72),
-                              elevation: 2,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.check_circle,
-                                    size: 14,
-                                    color: AppColorUtils.successColor,
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    "Uploaded",
-                                    style: TextStyles.textfieldHeader.copyWith(
-                                        color: AppColorUtils.blackColor),
-                                  ),
-                                ],
-                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                    if (controller.orgsDocs[index].description != null)
-                      const SizedBox(
-                        height: 8,
-                      ),
-                    if (controller.orgsDocs[index].description != null)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 150),
-                        child: Text(
-                          controller.orgsDocs[index].description!,
-                          style: TextStyles.textfieldContent.copyWith(
-                              fontWeight: FontWeight.w300,
-                              color: AppColorUtils.mediumRed),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 3,
-                        ),
-                      ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    Row(
-                      children: [
-                        if (controller.orgsDocs[index].fileResponses!.isEmpty)
-                          SizedBox(
-                            width: 124,
-                            height: 36,
-                            child: Material(
-                              surfaceTintColor: AppColorUtils.backGroundColor,
-                              color: AppColorUtils.whiteColor,
-                              borderRadius: BorderRadius.circular(72),
-                              elevation: 4,
-                              child: InkWell(
-                                onTap: () => controller.uploadInvoice(
-                                    controller.orgsDocs[index].id!,
-                                    controller.uniqueId!),
-                                borderRadius: BorderRadius.circular(72),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
+                          if (controller
+                              .orgsDocs[index].fileResponses!.isNotEmpty)
+                            Expanded(
+                              child: Semantics(
+                                label: 'Uploaded files list',
+                                child: Wrap(
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  runSpacing: 16,
                                   children: [
-                                    SvgPicture.asset(
-                                      SvgUtils.addFileIcon,
-                                      height: 18,
-                                      width: 18,
-                                      //fit: BoxFit.scaleDown,
+                                    ...List.generate(
+                                      controller
+                                          .orgsDocs[index].fileResponses!.length,
+                                      (e) => Padding(
+                                        padding: const EdgeInsets.only(right: 12),
+                                        child: SizedBox(
+                                          height: 36,
+                                          child: Material(
+                                            surfaceTintColor:
+                                                AppColorUtils.backGroundColor,
+                                            color: controller
+                                                        .orgsDocs[index]
+                                                        .fileResponses?[e]
+                                                        .kycDocStatus
+                                                        ?.toLowerCase() ==
+                                                    'reject'
+                                                ? AppColorUtils.lightRedColor
+                                                : AppColorUtils.kTableBorderColor,
+                                            borderRadius: BorderRadius.circular(72),
+                                            child: InkWell(
+                                              onTap: () => controller.downloadFile(
+                                                  controller.orgsDocs[index]
+                                                          .fileResponses?[e].path ??
+                                                      ''),
+                                              borderRadius:
+                                                  BorderRadius.circular(72),
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                    left: 8, right: 10),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  mainAxisSize: MainAxisSize.min,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Container(
+                                                      height: 20,
+                                                      width: 24,
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                50),
+                                                        color: AppColorUtils
+                                                            .whiteColor,
+                                                      ),
+                                                      child: Center(
+                                                        child: Text(
+                                                          '#${e + 1}',
+                                                          style: TextStyles
+                                                              .warningTextStyle
+                                                              .copyWith(
+                                                                  color: AppColorUtils
+                                                                      .blackColor),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 8),
+                                                    Text(
+                                                      controller
+                                                              .orgsDocs[index]
+                                                              .fileResponses?[e]
+                                                              .filename ??
+                                                          '-',
+                                                      style: TextStyles
+                                                          .textfieldContent,
+                                                    ),
+                                                    if (controller
+                                                                .orgsDocs[index]
+                                                                .fileResponses?[e]
+                                                                .kycDocStatus
+                                                                ?.toLowerCase() !=
+                                                            'approve' &&
+                                                        controller.orgStatus.value
+                                                                .toLowerCase() !=
+                                                            'uploaded')
+                                                      const SizedBox(width: 24),
+                                                    if (controller
+                                                                .orgsDocs[index]
+                                                                .fileResponses?[e]
+                                                                .kycDocStatus
+                                                                ?.toLowerCase() !=
+                                                            'approve' &&
+                                                        controller.orgStatus.value
+                                                                .toLowerCase() !=
+                                                            'uploaded')
+                                                      Semantics(
+                                                        label: 'Delete file button',
+                                                        child: InkWell(
+                                                          onTap: () =>
+                                                              controller.deleteFile(
+                                                                  controller
+                                                                      .orgsDocs[index]
+                                                                      .fileResponses?[
+                                                                          e]
+                                                                      .fileId,
+                                                                  controller
+                                                                      .uniqueId),
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                  40),
+                                                          child: SvgPicture.asset(
+                                                            SvgUtils.deleteMinusIcon,
+                                                            height: 16,
+                                                            width: 16,
+                                                            fit: BoxFit.fill,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                     ),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      "Upload File",
-                                      style: Get.textTheme.bodyMedium?.copyWith(
-                                          fontSize: 15,
-                                          height: 0,
-                                          color: AppColorUtils
-                                              .kFoundationPurple700),
-                                    )
+                                    if (controller.orgsDocs[index].fileResponses!
+                                            .isNotEmpty &&
+                                        controller.orgStatus.value.toLowerCase() !=
+                                            'uploaded')
+                                      Semantics(
+                                        label: 'Add more file button',
+                                        child: SizedBox(
+                                          width: 56,
+                                          height: 36,
+                                          child: Material(
+                                            surfaceTintColor:
+                                                AppColorUtils.backGroundColor,
+                                            color: AppColorUtils.whiteColor,
+                                            elevation: 4,
+                                            borderRadius: BorderRadius.circular(64),
+                                            child: InkWell(
+                                              onTap: () {
+                                                if (controller
+                                                    .orgsDocs[index].fileResponses!
+                                                    .every((h) =>
+                                                        h.kycDocStatus
+                                                            ?.toLowerCase() ==
+                                                        'approve')) {
+                                                } else {
+                                                  controller.uploadInvoice(
+                                                      controller.orgsDocs[index].id!,
+                                                      controller.uniqueId!);
+                                                }
+                                              },
+                                              borderRadius: BorderRadius.circular(64),
+                                              child: Padding(
+                                                padding: const EdgeInsets.symmetric(
+                                                    horizontal: 19, vertical: 9),
+                                                child: Opacity(
+                                                  opacity: controller.orgsDocs[index]
+                                                          .fileResponses!
+                                                          .every((h) =>
+                                                              h.kycDocStatus
+                                                                  ?.toLowerCase() ==
+                                                              'approve')
+                                                      ? 0.3
+                                                      : 1,
+                                                  child: SvgPicture.asset(
+                                                    SvgUtils.addFileIcon,
+                                                    height: 16,
+                                                    width: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),
                             ),
-                          ),
+                        ],
+                      ),
+                      if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
                         if (controller
-                            .orgsDocs[index].fileResponses!.isNotEmpty)
-                          Expanded(
-                            child: Wrap(
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              runSpacing: 16,
-                              children: [
-                                ...List.generate(
-                                  controller
-                                      .orgsDocs[index].fileResponses!.length,
-                                  (e) => Padding(
-                                    padding: const EdgeInsets.only(right: 12),
-                                    child: SizedBox(
-                                      height: 36,
-                                      child: Material(
-                                        surfaceTintColor:
-                                            AppColorUtils.backGroundColor,
-                                        color: controller
-                                                    .orgsDocs[index]
-                                                    .fileResponses?[e]
-                                                    .kycDocStatus
-                                                    ?.toLowerCase() ==
-                                                'reject'
-                                            ? AppColorUtils.lightRedColor
-                                            : AppColorUtils.kTableBorderColor,
-                                        borderRadius: BorderRadius.circular(72),
-                                        child: InkWell(
-                                          onTap: () => controller.downloadFile(
-                                              controller.orgsDocs[index]
-                                                      .fileResponses?[e].path ??
-                                                  ''),
-                                          borderRadius:
-                                              BorderRadius.circular(72),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                left: 8, right: 10),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              mainAxisSize: MainAxisSize.min,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  height: 20,
-                                                  width: 24,
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            50),
-                                                    color: AppColorUtils
-                                                        .whiteColor,
-                                                  ),
-                                                  child: Center(
-                                                    child: Text(
-                                                      '#${e + 1}',
-                                                      style: TextStyles
-                                                          .warningTextStyle
-                                                          .copyWith(
-                                                              color: AppColorUtils
-                                                                  .blackColor),
-                                                    ),
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Text(
-                                                  controller
-                                                          .orgsDocs[index]
-                                                          .fileResponses?[e]
-                                                          .filename ??
-                                                      '-',
-                                                  style: TextStyles
-                                                      .textfieldContent,
-                                                ),
-                                                if (controller
-                                                        .orgsDocs[index]
-                                                        .fileResponses?[e]
-                                                        .kycDocStatus
-                                                        ?.toLowerCase() !=
-                                                    'approve')
-                                                  const SizedBox(width: 24),
-                                                if (controller
-                                                        .orgsDocs[index]
-                                                        .fileResponses?[e]
-                                                        .kycDocStatus
-                                                        ?.toLowerCase() !=
-                                                    'approve')
-                                                  InkWell(
-                                                    onTap: () =>
-                                                        controller.deleteFile(
-                                                            controller
-                                                                .orgsDocs[index]
-                                                                .fileResponses?[
-                                                                    e]
-                                                                .fileId,
-                                                            controller
-                                                                .uniqueId),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            40),
-                                                    child: SvgPicture.asset(
-                                                      SvgUtils.deleteMinusIcon,
-                                                      height: 16,
-                                                      width: 16,
-                                                      fit: BoxFit.fill,
-                                                    ),
-                                                  ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                if (controller
-                                    .orgsDocs[index].fileResponses!.isNotEmpty)
-                                  SizedBox(
-                                    width: 56,
-                                    height: 36,
-                                    child: Material(
-                                      surfaceTintColor:
-                                          AppColorUtils.backGroundColor,
-                                      color: AppColorUtils.whiteColor,
-                                      elevation: 4,
-                                      borderRadius: BorderRadius.circular(64),
-                                      child: InkWell(
-                                        onTap: () {
-                                          if (controller
-                                              .orgsDocs[index].fileResponses!
-                                              .every((h) =>
-                                                  h.kycDocStatus
-                                                      ?.toLowerCase() ==
-                                                  'approve')) {
-                                          } else {
-                                            controller.uploadInvoice(
-                                                controller.orgsDocs[index].id!,
-                                                controller.uniqueId!);
-                                          }
-                                        },
-                                        borderRadius: BorderRadius.circular(64),
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 19, vertical: 9),
-                                          child: Opacity(
-                                            opacity: controller.orgsDocs[index]
-                                                    .fileResponses!
-                                                    .every((h) =>
-                                                        h.kycDocStatus
-                                                            ?.toLowerCase() ==
-                                                        'approve')
-                                                ? 0.3
-                                                : 1,
-                                            child: SvgPicture.asset(
-                                              SvgUtils.addFileIcon,
-                                              height: 16,
-                                              width: 16,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
+                                .orgsDocs[index].fileResponses?.first.kycDocStatus
+                                ?.toLowerCase() ==
+                            'reject')
+                          const SizedBox(height: 16),
+                      if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
+                        if (controller
+                                .orgsDocs[index].fileResponses?.first.kycDocStatus
+                                ?.toLowerCase() ==
+                            'reject')
+                          Text(
+                            'Document not satisfactory, please review and replace.',
+                            style: TextStyles.textfieldContent
+                                .copyWith(color: AppColorUtils.mediumRed),
                           ),
-                      ],
-                    ),
-                    if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
-                      if (controller
-                              .orgsDocs[index].fileResponses?.first.kycDocStatus
-                              ?.toLowerCase() ==
-                          'reject')
-                        const SizedBox(height: 16),
-                    if (controller.orgsDocs[index].fileResponses!.isNotEmpty)
-                      if (controller
-                              .orgsDocs[index].fileResponses?.first.kycDocStatus
-                              ?.toLowerCase() ==
-                          'reject')
-                        Text(
-                          'Document not satisfactory, please review and replace.',
-                          style: TextStyles.textfieldContent
-                              .copyWith(color: AppColorUtils.mediumRed),
-                        ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             );
