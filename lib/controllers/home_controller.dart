@@ -71,70 +71,72 @@ class HomeController extends GetxController {
     Uri uri = Uri.parse(jsonData.link!);
     token_1 = uri.queryParameters['i'];
 
-    timer = Timer(const Duration(minutes: 5), () {
+    timer = Timer(const Duration(minutes: 15), () {
       timer?.cancel();
-      Get.dialog(
-          Dialog(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            child: Container(
-              width: 300,
-              height: 180,
-              decoration: BoxDecoration(
-                color: AppColorUtils.whiteColor,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Session Expired',
-                      style: TextStyles.mainVariantTitle.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: AppColorUtils.blackColor),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Please refresh this page to continue.',
-                      style: TextStyles.subTitle
-                          .copyWith(fontSize: 15, fontWeight: FontWeight.w300),
-                    ),
-                    const SizedBox(height: 24),
-                    Center(
-                      child: MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: Container(
-                          width: 110,
-                          height: 48,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(72),
-                            color: AppColorUtils.kFoundationPurple700,
-                          ),
-                          child: InkWell(
-                            onTap: () {
-                              Get.close();
-                              fetchOrganizationDoc(token: token_1);
-                            },
-                            borderRadius: BorderRadius.circular(72),
-                            child: Center(
-                              child: Text(
-                                'Refresh',
-                                style: TextStyles.subTitle
-                                    .copyWith(color: AppColorUtils.whiteColor),
+      if (orgsDocs.value.any((e) => e.fileResponses!.isNotEmpty)) {
+        Get.dialog(
+            Dialog(
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20)),
+              child: Container(
+                width: 300,
+                height: 180,
+                decoration: BoxDecoration(
+                  color: AppColorUtils.whiteColor,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Session Expired',
+                        style: TextStyles.mainVariantTitle.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColorUtils.blackColor),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Please refresh this page to continue.',
+                        style: TextStyles.subTitle.copyWith(
+                            fontSize: 15, fontWeight: FontWeight.w300),
+                      ),
+                      const SizedBox(height: 24),
+                      Center(
+                        child: MouseRegion(
+                          cursor: SystemMouseCursors.click,
+                          child: Container(
+                            width: 110,
+                            height: 48,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(72),
+                              color: AppColorUtils.kFoundationPurple700,
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                Get.close();
+                                fetchOrganizationDoc(token: token_1);
+                              },
+                              borderRadius: BorderRadius.circular(72),
+                              child: Center(
+                                child: Text(
+                                  'Refresh',
+                                  style: TextStyles.subTitle.copyWith(
+                                      color: AppColorUtils.whiteColor),
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          barrierDismissible: false);
+            barrierDismissible: false);
+      }
     });
   }
 
