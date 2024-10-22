@@ -3,7 +3,7 @@
 	"tasks": [
 		{
 			"type": "shell",
-			"command": "flutter build web --release ; firebase deploy --only hosting:stage-kyc-tijoree",
+			"command": "flutter build web --release --web-renderer html ; firebase deploy --only hosting:dev-kyc-tijoree",
 			"group": "build",
 			"problemMatcher": [],
 			"label": "Build & Deploy -dev",
