@@ -362,50 +362,48 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                       children: [
                         if (controller.orgsDocs[index].fileResponses!.isEmpty)
                           Semantics(
-                            label: 'Upload file button',
-                            hint: 'Tap to upload file.',
-                            button: true,
-                            enabled: true,
+                            label: 'Upload file input',
+                            hint: 'Tap to select a file to upload.',
                             onTapHint: 'Opens file picker.',
-                            container: true,
-                            child: SizedBox(
-                              width: 124,
-                              height: 36,
-                              child: Material(
-                                surfaceTintColor: AppColorUtils.backGroundColor,
-                                color: AppColorUtils.whiteColor,
-                                borderRadius: BorderRadius.circular(72),
-                                elevation: 4,
-                                child: InkWell(
-                                  onTap: () => controller.uploadInvoice(
-                                      controller.orgsDocs[index].id!,
-                                      controller.uniqueId!),
+                            button: true,
+                            child: TextButton(
+                              isSemanticButton: true,
+                              style: TextButton.styleFrom(
+                                fixedSize: Size(124, 36),
+                                shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(72),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      SvgPicture.asset(
-                                        SvgUtils.addFileIcon,
-                                        height: 18,
-                                        width: 18,
-                                        //fit: BoxFit.scaleDown,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Text(
-                                        "Upload File",
-                                        style: Get.textTheme.bodyMedium
-                                            ?.copyWith(
-                                                fontSize: 15,
-                                                height: 0,
-                                                color: AppColorUtils
-                                                    .kFoundationPurple700),
-                                      )
-                                    ],
-                                  ),
                                 ),
+                                elevation: 4,
+                                backgroundColor: AppColorUtils.whiteColor,
+                              ),
+                              onPressed: () {
+                                controller.uploadInvoice(
+                                    controller.orgsDocs[index].id!,
+                                    controller.uniqueId!);
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment:
+                                    CrossAxisAlignment.center,
+                                children: [
+                                  SvgPicture.asset(
+                                    SvgUtils.addFileIcon,
+                                    height: 18,
+                                    width: 18,
+                                    //fit: BoxFit.scaleDown,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    "Upload File",
+                                    style: Get.textTheme.bodyMedium
+                                        ?.copyWith(
+                                            fontSize: 15,
+                                            height: 0,
+                                            color: AppColorUtils
+                                                .kFoundationPurple700),
+                                  )
+                                ],
                               ),
                             ),
                           ),
