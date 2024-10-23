@@ -364,6 +364,9 @@ class KycDocumentScreen extends GetResponsiveView<HomeController> {
                           Semantics(
                             label: 'Upload file button',
                             hint: 'Tap to upload file.',
+                            button: true,
+                            enabled: true,
+                            onTapHint: 'Opens file picker.',
                             container: true,
                             child: SizedBox(
                               width: 124,
