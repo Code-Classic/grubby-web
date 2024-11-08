@@ -25,15 +25,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -47,31 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyA2BftON2Dn2DvjowM10RiVsiWlZ8hwSrA',
-    appId: '1:202963514726:web:00e16806aac457bcb844a7',
-    messagingSenderId: '202963514726',
-    projectId: 'tijoree-new',
-    authDomain: 'tijoree-new.firebaseapp.com',
-    storageBucket: 'tijoree-new.appspot.com',
-    measurementId: 'G-37CZT43ESM',
+    apiKey: 'AIzaSyB18RjQnuntC-7s5OzwzGSknb6gn6_vPaE',
+    appId: '1:675201298033:web:10df01a098116ba725f5d0',
+    messagingSenderId: '675201298033',
+    projectId: 'tijoree-ccc-2bec9',
+    authDomain: 'tijoree-ccc-2bec9.firebaseapp.com',
+    storageBucket: 'tijoree-ccc-2bec9.appspot.com',
+    measurementId: 'G-DPQ8WREHWD',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAB_c5EIMQbmCerEwR1jx7CeOKi7G8_eTM',
-    appId: '1:202963514726:android:521051f70bec9a98b844a7',
-    messagingSenderId: '202963514726',
-    projectId: 'tijoree-new',
-    storageBucket: 'tijoree-new.appspot.com',
+    apiKey: 'AIzaSyAZz5_YQxBwwhkW8rpZ79NDLf1Pi2myEU0',
+    appId: '1:675201298033:android:a958c01bc292982025f5d0',
+    messagingSenderId: '675201298033',
+    projectId: 'tijoree-ccc-2bec9',
+    storageBucket: 'tijoree-ccc-2bec9.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCqzPRgK7RtGRnEVlO3iZsmMUfzSrRZztg',
-    appId: '1:202963514726:ios:86b0b451d5c59249b844a7',
-    messagingSenderId: '202963514726',
-    projectId: 'tijoree-new',
-    storageBucket: 'tijoree-new.appspot.com',
-    androidClientId: '202963514726-bnirpf5hu7n5uavvntc5mmg3ljgc7h6d.apps.googleusercontent.com',
-    iosClientId: '202963514726-jqj4s7d1b6l0s8g2g1ui77crdiknsi7u.apps.googleusercontent.com',
+    apiKey: 'AIzaSyBw2_iL3TYtB5dwVXozPeUrw5bR9v3RyCI',
+    appId: '1:675201298033:ios:ae63e9f4c829856d25f5d0',
+    messagingSenderId: '675201298033',
+    projectId: 'tijoree-ccc-2bec9',
+    storageBucket: 'tijoree-ccc-2bec9.appspot.com',
     iosBundleId: 'com.example.tijoreeCurrentOnboard',
   );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyBw2_iL3TYtB5dwVXozPeUrw5bR9v3RyCI',
+    appId: '1:675201298033:ios:ae63e9f4c829856d25f5d0',
+    messagingSenderId: '675201298033',
+    projectId: 'tijoree-ccc-2bec9',
+    storageBucket: 'tijoree-ccc-2bec9.appspot.com',
+    iosBundleId: 'com.example.tijoreeCurrentOnboard',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyDnKVUXbv5Q8W2f-x7EPfnR7rFw5uXrkkM',
+    appId: '1:675201298033:web:d6148ce722eb7d0f25f5d0',
+    messagingSenderId: '675201298033',
+    projectId: 'tijoree-ccc-2bec9',
+    authDomain: 'tijoree-ccc-2bec9.firebaseapp.com',
+    storageBucket: 'tijoree-ccc-2bec9.appspot.com',
+    measurementId: 'G-YD2B948GN6',
+  );
+
 }
