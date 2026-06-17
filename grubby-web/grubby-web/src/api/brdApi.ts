@@ -179,14 +179,65 @@ export async function disconnectGithub(): Promise<void> {
   await request<void>('/api/v1/auth/github/disconnect', { method: 'DELETE' });
 }
 
+// ── Multipart helper (for file uploads) ───────────────────────────────────
+
+async function requestMultipart<T>(path: string, body: FormData): Promise<T> {
+  const token = getStoredToken();
+  const headers: Record<string, string> = {};
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  const res = await fetch(`${BASE}${path}`, {
+    method: 'POST',
+    headers, // intentionally omit Content-Type — browser sets multipart/form-data + boundary
+    body,
+    credentials: 'include',
+  });
+
+  if (res.status === 401) {
+    if (!isRefreshing) {
+      isRefreshing = true;
+      try {
+        const newToken = await tryRefresh();
+        pendingQueue.forEach(p => p.resolve(newToken));
+        pendingQueue = [];
+        isRefreshing = false;
+        return requestMultipart<T>(path, body);
+      } catch (err) {
+        pendingQueue.forEach(p => p.reject(err));
+        pendingQueue = [];
+        isRefreshing = false;
+        localStorage.removeItem('grubby:token');
+        localStorage.removeItem('grubby:username');
+        localStorage.removeItem('grubby:expiry');
+        throw new ApiError(401, 'Session expired — please log in again');
+      }
+    }
+  }
+
+  if (!res.ok) {
+    let msg = `HTTP ${res.status}`;
+    try {
+      const err = await res.json();
+      msg = err.message ?? msg;
+    } catch {}
+    throw new ApiError(res.status, msg);
+  }
+  return res.json() as Promise<T>;
+}
+
 // ── BRD API ────────────────────────────────────────────────────────────────
 
-// POST /api/v1/brd/generate
-export async function generateBrd(req: GenerateBrdRequest): Promise<GenerateBrdResponse> {
-  return request<GenerateBrdResponse>('/api/v1/brd/generate', {
-    method: 'POST',
-    body: JSON.stringify(req),
-  });
+// POST /api/v1/brd/generate (multipart/form-data)
+export async function generateBrd(req: GenerateBrdRequest, files: File[] = []): Promise<GenerateBrdResponse> {
+  const formData = new FormData();
+  formData.append('request', JSON.stringify(req));
+  files.forEach(file => formData.append('files', file));
+  return requestMultipart<GenerateBrdResponse>('/api/v1/brd/generate', formData);
+}
+
+// GET /api/v1/brd/:id/context-documents
+export async function listContextDocuments(id: string): Promise<import('../types').BrdContextDocument[]> {
+  return request<import('../types').BrdContextDocument[]>(`/api/v1/brd/${id}/context-documents`);
 }
 
 // GET /api/v1/brd/:id/status
@@ -350,6 +401,20 @@ export async function getPublicTimeline(token: string): Promise<import('../types
   const res = await fetch(`${BASE}/api/v1/timeline/public/${token}`);
   if (!res.ok) throw new ApiError(res.status, `HTTP ${res.status}`);
   return res.json() as Promise<import('../types').TimelinePublicData>;
+}
+
+export async function getTimelineFeatureProgress(id: string): Promise<import('../types').FeatureProgressResult> {
+  const raw = await request<string>(`/api/v1/timeline/${id}/feature-progress`);
+  return typeof raw === 'string' ? JSON.parse(raw) : (raw as unknown as import('../types').FeatureProgressResult);
+}
+
+export async function getTimelineFeatureProgressNarrative(id: string): Promise<string> {
+  const token = getStoredToken();
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+  const res = await fetch(`${BASE}/api/v1/timeline/${id}/feature-progress/narrative`, { headers, credentials: 'include' });
+  if (!res.ok) throw new ApiError(res.status, `HTTP ${res.status}`);
+  return res.text();
 }
 
 // ── Changelog API ──────────────────────────────────────────────────────────

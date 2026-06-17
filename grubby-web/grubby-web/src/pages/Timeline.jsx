@@ -4,21 +4,24 @@ import {
   generateTimeline, getTimelinePreview, getTimelineDownloadUrl,
   listTimelines, shareTimeline,
   getTimelineVisualData, getTimelineContribution, getTimelineArchitecture,
+  getTimelineFeatureProgress, getTimelineFeatureProgressNarrative,
   ApiError,
 } from '../api/brdApi';
 import { useTimelineStatus } from '../hooks/useTimelineStatus';
 import { useToast } from '../components/Toast';
 import TimelineVisual from '../components/TimelineVisual';
+import FeatureProgressVisual from '../components/FeatureProgressVisual';
 
 // ── Constants ────────────────────────────────────────────────────────────────
 
 const STAGE_LABELS = {
-  QUEUED:               'Waiting in queue…',
-  CLONING_REPO:         'Cloning repository…',
-  EXTRACTING_COMMITS:   'Extracting & filtering commit history…',
-  GENERATING_DOCUMENT:  'Generating timeline with AI…',
-  COMPLETED:            'Timeline ready',
-  FAILED:               'Generation failed',
+  QUEUED:                       'Waiting in queue…',
+  CLONING_REPO:                 'Cloning repository…',
+  EXTRACTING_COMMITS:           'Extracting & filtering commit history…',
+  GENERATING_DOCUMENT:          'Generating timeline with AI…',
+  GENERATING_FEATURE_PROGRESS:  'Mapping feature progression…',
+  COMPLETED:                    'Timeline ready',
+  FAILED:                       'Generation failed',
 };
 
 const STAGE_PCT = {
@@ -106,7 +109,7 @@ export default function Timeline() {
 
   // Active job
   const [activeId, setActiveId]   = useState(null);
-  const [activeTab, setActiveTab] = useState('document'); // 'document' | 'visual' | 'stats'
+  const [activeTab, setActiveTab] = useState('document'); // 'document' | 'visual' | 'stats' | 'features'
 
   // Document tab
   const [preview, setPreview]     = useState(null);
@@ -121,6 +124,12 @@ export default function Timeline() {
   const [contribution, setContribution] = useState(null);
   const [architecture, setArchitecture] = useState([]);
   const [statsLoading, setStatsLoading] = useState(false);
+
+  // Features tab
+  const [featureProgress, setFeatureProgress] = useState(null);
+  const [fpNarrative, setFpNarrative]         = useState(null);
+  const [fpLoading, setFpLoading]             = useState(false);
+  const [fpView, setFpView]                   = useState('visual'); // 'visual' | 'narrative'
 
   // Share
   const [shareUrl, setShareUrl]   = useState(null);
@@ -143,9 +152,10 @@ export default function Timeline() {
   // When job completes, load all data for all tabs
   useEffect(() => {
     if (status?.status === 'COMPLETED' && activeId) {
-      if (!preview)        loadPreview(activeId);
-      if (!commits.length) loadVisualData(activeId);
-      if (!contribution)   loadStatsData(activeId);
+      if (!preview)          loadPreview(activeId);
+      if (!commits.length)   loadVisualData(activeId);
+      if (!contribution)     loadStatsData(activeId);
+      if (!featureProgress)  loadFeatureProgress(activeId);
     }
   }, [status?.status]);
 
@@ -176,6 +186,19 @@ export default function Timeline() {
     finally { setStatsLoading(false); }
   }
 
+  async function loadFeatureProgress(id) {
+    setFpLoading(true);
+    try {
+      const [fp, narrative] = await Promise.all([
+        getTimelineFeatureProgress(id),
+        getTimelineFeatureProgressNarrative(id),
+      ]);
+      setFeatureProgress(fp);
+      setFpNarrative(narrative);
+    } catch { /* non-fatal */ }
+    finally { setFpLoading(false); }
+  }
+
   function validate() {
     if (!repoUrl.trim()) { setUrlError('Repository URL is required'); return false; }
     try {
@@ -192,6 +215,7 @@ export default function Timeline() {
     if (!validate()) return;
     setSubmitting(true);
     setPreview(null); setCommits([]); setContribution(null); setArchitecture([]);
+    setFeatureProgress(null); setFpNarrative(null);
     setActiveId(null); setShareUrl(null);
     try {
       const res = await generateTimeline({
@@ -211,11 +235,13 @@ export default function Timeline() {
   function openHistoryJob(job) {
     setActiveId(job.id);
     setPreview(null); setCommits([]); setContribution(null); setArchitecture([]);
+    setFeatureProgress(null); setFpNarrative(null);
     setShareUrl(null); setActiveTab('document');
     if (job.status === 'COMPLETED') {
       loadPreview(job.id);
       loadVisualData(job.id);
       loadStatsData(job.id);
+      loadFeatureProgress(job.id);
     }
   }
 
@@ -319,6 +345,7 @@ export default function Timeline() {
               {[
                 ['⏱', 'Interactive visual timeline of commits'],
                 ['◈', 'AI narrative: phases, features, milestones'],
+                ['✦', 'Feature progress: how each area evolved stage by stage'],
                 ['📊', 'Contributor stats & knowledge silos'],
                 ['🏗', 'Architecture evolution signals'],
                 ['🔗', 'Shareable public link'],
@@ -408,6 +435,7 @@ export default function Timeline() {
                   { key: 'document', label: '⎙ Document' },
                   { key: 'visual',   label: '◈ Visual' },
                   { key: 'stats',    label: '📊 Stats' },
+                  { key: 'features', label: '✦ Features' },
                 ].map(({ key, label }) => (
                   <button key={key}
                     onClick={() => setActiveTab(key)}
@@ -542,6 +570,62 @@ export default function Timeline() {
                 {!statsLoading && !architecture.length && !contribution && (
                   <div className="panel" style={{ padding: 32, textAlign: 'center', color: 'var(--dimmed)' }}>
                     No statistics available for this timeline.
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* ── Features tab ── */}
+            {activeTab === 'features' && (
+              <>
+                {fpLoading && (
+                  <div className="panel" style={{ padding: 32, textAlign: 'center', color: 'var(--dimmed)' }}>
+                    <span className="spinner" style={{ marginRight: 8 }} />Mapping feature progression…
+                  </div>
+                )}
+
+                {!fpLoading && (featureProgress || fpNarrative) && (
+                  <>
+                    {/* Sub-toggle: Visual / Narrative */}
+                    <div style={{ display: 'flex', gap: 6, marginBottom: 16, padding: '4px', background: 'var(--bg)', borderRadius: 8, border: '1px solid var(--border)', width: 'fit-content' }}>
+                      {[
+                        { key: 'visual',    label: '◈ Clusters' },
+                        { key: 'narrative', label: '⎙ Narrative' },
+                      ].map(({ key, label }) => (
+                        <button key={key}
+                          onClick={() => setFpView(key)}
+                          style={{ padding: '5px 14px', borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: 'pointer', border: 'none',
+                            background: fpView === key ? 'var(--surface)' : 'transparent',
+                            color: fpView === key ? 'var(--text)' : 'var(--dimmed)',
+                            boxShadow: fpView === key ? '0 1px 3px rgba(0,0,0,0.2)' : 'none' }}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+
+                    {fpView === 'visual' && (
+                      <FeatureProgressVisual data={featureProgress} />
+                    )}
+
+                    {fpView === 'narrative' && fpNarrative && (
+                      <div className="panel" style={{ padding: 28 }}>
+                        <div className="markdown-body">
+                          <ReactMarkdown>{fpNarrative}</ReactMarkdown>
+                        </div>
+                      </div>
+                    )}
+
+                    {fpView === 'narrative' && !fpNarrative && (
+                      <div className="panel" style={{ padding: 32, textAlign: 'center', color: 'var(--dimmed)' }}>
+                        Feature narrative not available for this timeline.
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {!fpLoading && !featureProgress && !fpNarrative && (
+                  <div className="panel" style={{ padding: 32, textAlign: 'center', color: 'var(--dimmed)' }}>
+                    Feature progress data not available for this timeline.
                   </div>
                 )}
               </>

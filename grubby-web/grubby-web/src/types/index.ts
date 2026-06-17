@@ -5,6 +5,14 @@ export interface GenerateBrdRequest {
   branch?: string;
   commitSha?: string;
   featureContext?: string;
+  /** Optional: user-supplied context summary — AI skips its own pass and uses this verbatim. */
+  contextSummary?: string;
+  /** Optional: user-supplied gap analysis — AI skips its own pass and uses this verbatim. */
+  gapAnalysis?: string;
+  /** Optional: user-supplied requirements — AI skips its own pass and uses this verbatim. */
+  requirementsInput?: string;
+  /** Optional: user-supplied risks/assumptions — AI skips its own pass and uses this verbatim. */
+  risksInput?: string;
   projectType?: string;
   authType?: 'none' | 'token';
   authToken?: string;
@@ -254,6 +262,34 @@ export interface TimelinePublicData {
   createdAt: string;
 }
 
+// ── Feature Progress types ───────────────────────────────────────────────────
+
+export type FeatureStage = 'FOUNDATION' | 'CORE_LOGIC' | 'STABILIZATION' | 'ENHANCEMENT';
+
+export interface FeatureStageBlock {
+  stage: FeatureStage;
+  label: string;
+  startDate: string;
+  endDate: string;
+  commitCount: number;
+  commitHashes: string[];
+}
+
+export interface FeatureCluster {
+  name: string;
+  displayName: string;
+  firstSeen: string;
+  lastModified: string;
+  commitCount: number;
+  stageBlocks: FeatureStageBlock[];
+}
+
+export interface FeatureProgressResult {
+  features: FeatureCluster[];
+  totalFeatures: number;
+  analysisNote: string;
+}
+
 // ── Changelog types ──────────────────────────────────────────────────────────
 
 export type ChangelogStatusStage =
@@ -282,6 +318,17 @@ export interface ChangelogListItem {
   progressPct: number;
   commitCount: number;
   createdAt: string;
+}
+
+// ── BRD Context Documents ────────────────────────────────────────────────────
+
+export interface BrdContextDocument {
+  id: number;
+  originalName: string;
+  mimeType: string | null;
+  sizeBytes: number;
+  processingStatus: 'PENDING' | 'PROCESSED' | 'FAILED';
+  uploadedAt: string;
 }
 
 // ── Confluence push ──────────────────────────────────────────────────────────
